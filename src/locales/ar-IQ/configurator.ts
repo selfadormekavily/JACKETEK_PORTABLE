@@ -23,8 +23,8 @@ const configurator: Messages<typeof en> = {
     previousAreaAria: "المكان السابق: {zone}",
     areaOf: "المكان {n} من {total}",
     prompts: {
-      body: "اختار لون وخامة الجسم.",
-      sleeves: "اختار لون وخامة الردن.",
+      body: "اختار لون جسم الجوخ.",
+      sleeves: "اختار لون ردن الجلد.",
       trim: "الياخة والأساور وحزام الخصر.",
       closure: "لون الدُكَم، وسحّاب مخفي إذا تريد.",
       embroidery: "اختار مكان، وبعدين ضيف تصميم أو كتابة.",
@@ -64,7 +64,7 @@ const configurator: Messages<typeof en> = {
     gestureHint: "اسحب حتى تدوّره · افتح إصبعين حتى تقرّب · اسحب بإصبعين حتى تحرّكه",
     gestureHelp: "شلون تحرّك الجاكيت",
     chip: {
-      felt: { material: "قماش قطن", finish: "لمسة مطفية" },
+      felt: { material: "جوخ", finish: "لمسة مطفية" },
       leather: { material: "جلد", finish: "لمعة ناعمة" },
       madeToOrder: "ينسوّى بالطلب",
     },
@@ -79,6 +79,7 @@ const configurator: Messages<typeof en> = {
   material: {
     bodyLabel: "خامة الجسم",
     sleevesLabel: "خامة الردن",
+    fixed: "ثابتة بكل جاكيت JACKETEK",
   },
   closure: {
     buttons: "الدُكَم",
@@ -114,6 +115,11 @@ const configurator: Messages<typeof en> = {
       hint: "اضغط على مكان هنا أو على الجاكيت.",
       filled: "{zone} — بيه تصميم",
       sleevePart: { upper: "فوق", middle: "وسط", lower: "جوّه" },
+    },
+    price: {
+      free: "مجاني",
+      addsAria: "يضيف {amount} د.ع",
+      note: "الصدر والظهر ضمن السعر. بالردن: فوق (ووسط الردن اليمين) مجاني، والباقي كل واحد يضيف 10,000 د.ع بس إذا استخدمته.",
     },
     replace: "بدّل",
     preparing: "دنجهّز الصورة…",
@@ -231,6 +237,8 @@ const configurator: Messages<typeof en> = {
     none: "ماكو",
     edit: "تعديل",
     editAria: "عدّل {label}",
+    price: "السعر",
+    groupNote: "بالطلب الجماعي من {min} جاكيتات أو أكثر، سعر الجاكيت يصير",
     size: "القياس",
     sizeSelect: "اختار",
     fit: "القصّة",

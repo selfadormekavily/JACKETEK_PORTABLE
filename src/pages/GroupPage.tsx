@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { authUrl } from "@/features/auth/returnTo";
 import { PatchChip, ProductStage, Receipt } from "@/features/cart/components/editorial";
-import { ArrowRight, PageShell, PageTitle } from "@/features/cart/components/ui";
+import { ArrowRight, PageShell, PageTitle, Price } from "@/features/cart/components/ui";
 import { useCart } from "@/features/cart/context";
 import { groupsApi, isGroupId } from "@/features/groups/api";
 import { GroupJacketCard } from "@/features/groups/components/GroupJacketCard";
@@ -204,6 +204,7 @@ function Group({ groupId }: { groupId: string }) {
           )}
           <Receipt title={t("group.page.pricingTitle")}>
             <p className="text-[14px] leading-[1.5] text-jk-ink">{tp("group.count.jackets", view.totals.jackets)}</p>
+            {view.quote && <GroupQuotePanel quote={view.quote} myMemberId={viewer.memberId} />}
             <p className="jk-receipt__note">{t("group.page.pricingBody")}</p>
           </Receipt>
           <HostPanel view={view} run={run} />
@@ -396,3 +397,45 @@ async function previewDataUrl(url: string): Promise<string | null> {
   }
 }
 
+/**
+ * The group's price, as the server quoted it: whether the group price
+ * (85,000 IQD from 8 jackets) is active, how many jackets it still needs,
+ * the base per jacket, the viewer's own share and the group's total.
+ */
+function GroupQuotePanel({ quote, myMemberId }: { quote: NonNullable<GroupView["quote"]>; myMemberId: string }) {
+  const { t, tp } = useI18n();
+  const mine = quote.members.find((m) => m.memberId === myMemberId);
+  const progress = Math.min(1, quote.totalJackets / quote.minimum);
+  return (
+    <div className="jk-group-quote" data-qualifies={quote.qualifies ? "" : undefined} data-testid="group-quote">
+      <p className="jk-label-xs text-jk-muted">{t("group.quote.groupPrice", { min: formatNumber(quote.minimum) })}</p>
+      <p className="jk-group-quote__price">
+        <Price amount={quote.groupBase} />
+        <span className="jk-group-quote__per">{t("group.quote.perJacket")}</span>
+      </p>
+      <div className="jk-group-quote__meter" aria-hidden="true">
+        <span style={{ inlineSize: `${progress * 100}%` }} />
+      </div>
+      <p className="text-[13px] leading-[1.5] text-jk-ink" data-testid="group-quote-status">
+        {quote.qualifies ? t("group.quote.active") : tp("group.quote.needMore", quote.jacketsToGroupPrice)}
+      </p>
+      <dl className="mt-3">
+        <div className="flex items-baseline justify-between gap-4 py-1.5">
+          <dt className="text-[13px] text-jk-muted">{t("group.quote.basePerJacket")}</dt>
+          <dd className="text-[13px] text-jk-ink" data-testid="group-unit-price"><Price amount={quote.unitPrice} /></dd>
+        </div>
+        {mine && (
+          <div className="flex items-baseline justify-between gap-4 py-1.5">
+            <dt className="text-[13px] text-jk-muted">{t("group.quote.yourShare")}</dt>
+            <dd className="text-[13px] text-jk-ink"><Price amount={mine.total} /></dd>
+          </div>
+        )}
+        <div className="flex items-baseline justify-between gap-4 border-t border-jk-rule py-2">
+          <dt className="jk-label text-jk-ink">{t("group.quote.total")}</dt>
+          <dd className="text-[15px] font-medium text-jk-ink" data-testid="group-total"><Price amount={quote.total} /></dd>
+        </div>
+      </dl>
+      <p className="jk-receipt__note">{t("group.quote.surchargeNote")}</p>
+    </div>
+  );
+}

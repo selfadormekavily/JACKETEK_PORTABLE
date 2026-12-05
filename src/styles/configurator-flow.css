@@ -845,3 +845,55 @@ html:has(.jk-cfg :is(textarea, input[type="text"], input[type="search"]):focus) 
   font-size: 14.5px;
   letter-spacing: 0;
 }
+
+/* ===================== Embroidery: sleeve zone prices ===================== */
+.jk-zonemap__pricing {
+  color: rgb(var(--t-muted));
+  font-size: 12px;
+  line-height: 1.55;
+  padding-inline-start: 10px;
+  border-inline-start: 2px dashed rgb(var(--brand-crimson) / 0.55);
+}
+/* Sleeve chips: the price on its own row under the area's name (the chips are narrow). */
+.jk-zonechip:has(.jk-zonechip__price) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding-block: 7px;
+}
+.jk-zonechip__price {
+  display: flex;
+  flex-basis: 100%;
+  min-width: 0;
+}
+.jk-zonechip__price .jk-pricebadge {
+  max-width: 100%;
+  white-space: normal;
+}
+.jk-pricebadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(var(--brand-navy) / 0.28);
+  color: rgb(var(--t-head));
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: none;
+  white-space: nowrap;
+}
+/* Free: the positive one — crimson thread on cream, a stitched outline. */
+.jk-pricebadge[data-free] {
+  background: rgb(var(--brand-cream-raised));
+  box-shadow: none;
+  outline: 1px dashed rgb(var(--brand-crimson) / 0.7);
+  outline-offset: -3px;
+  padding: 2px 8px;
+  color: rgb(var(--brand-crimson));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+:root[lang="ar-IQ"] .jk-pricebadge[data-free] {
+  letter-spacing: 0;
+}

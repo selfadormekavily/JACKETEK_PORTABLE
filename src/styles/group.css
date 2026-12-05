@@ -475,3 +475,47 @@
     transform: none;
   }
 }
+
+/* The group's price: the 85,000 group base, a stitched meter to 8 jackets. */
+.jk-group-quote {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgb(var(--brand-navy) / 0.22);
+}
+.jk-group-quote__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-top: 6px;
+  color: rgb(var(--brand-crimson));
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.05;
+}
+.jk-group-quote__per {
+  color: rgb(var(--t-muted));
+  font-family: inherit;
+  font-size: 12px;
+}
+:root[lang="ar-IQ"] .jk-group-quote__per {
+  font-family: var(--font-sans, inherit);
+}
+.jk-group-quote__meter {
+  position: relative;
+  height: 6px;
+  margin-block: 12px 10px;
+  border-radius: 3px;
+  background: rgb(var(--brand-navy) / 0.1);
+  overflow: hidden;
+}
+.jk-group-quote__meter > span {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: repeating-linear-gradient(90deg, rgb(var(--brand-crimson)) 0 8px, rgb(var(--brand-crimson) / 0.55) 8px 11px);
+  transition: inline-size 400ms var(--ease-out-expo);
+}
+.jk-group-quote[data-qualifies] .jk-group-quote__meter > span {
+  background: rgb(var(--brand-crimson));
+}

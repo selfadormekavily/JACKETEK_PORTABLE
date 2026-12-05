@@ -167,16 +167,21 @@ export function validateConfig(raw, S) {
   if (issues.length) throw new DesignError(issues);
   unknownFields(config, CONFIG_KEYS, "", issues);
 
+  // Today's choices only: fixed materials, the five colours, black / silver
+  // snaps. A design made with retired options (an older cart line) is brought
+  // to the closest offered ones, exactly as the website does on load.
+  if (isObject(config.colours) && isObject(config.materials) && typeof config.buttons === "string") Object.assign(config, S.normalizeChoices(config));
+
   const ids = (list) => new Set(list.map((x) => (typeof x === "string" ? x : x.id)));
-  const colourIds = ids(S.ALL_COLOURS);
+  const zoneColourIds = (z) => ids(S.paletteFor(z === "trim" ? "rib" : S.FIXED_MATERIALS[z]));
   const need = (cond, path, message) => {
     if (!cond) issues.push({ path, message });
   };
 
   need(isObject(config.colours), "colours", "is missing.");
-  if (isObject(config.colours)) for (const z of ["body", "sleeves", "trim"]) need(colourIds.has(config.colours[z]), `colours.${z}`, "is not a catalog colour.");
+  if (isObject(config.colours)) for (const z of ["body", "sleeves", "trim"]) need(zoneColourIds(z).has(config.colours[z]), `colours.${z}`, "is not a catalog colour.");
   need(isObject(config.materials), "materials", "is missing.");
-  if (isObject(config.materials)) for (const z of ["body", "sleeves"]) need(ids(S.MATERIALS).has(config.materials[z]), `materials.${z}`, "is not a catalog material.");
+  if (isObject(config.materials)) for (const z of ["body", "sleeves"]) need(config.materials[z] === S.FIXED_MATERIALS[z], `materials.${z}`, "is not the jacket's material.");
   need(ids(S.BUTTON_FINISHES).has(config.buttons), "buttons", "is not a catalog finish.");
   need(typeof config.zipper === "boolean", "zipper", "must be true or false.");
   need(ids(S.SIZES).has(config.size), "size", "select a size.");

@@ -155,7 +155,7 @@ describe("configurator mapping", () => {
     const s = spec();
     assert.equal(s.garment.size.value, "M");
     assert.equal(s.garment.size.status, "CUSTOMER_SELECTED");
-    assert.equal(s.garment.bodyMaterial.value, "Cotton Fabric"); // customer-facing name, internal id kept in the note
+    assert.equal(s.garment.bodyMaterial.value, "Wool Melton"); // customer-facing name (جوخ), internal id kept in the note
     assert.match(s.garment.bodyMaterial.note, /"felt"/);
     assert.equal(s.garment.sleeveMaterial.value, "Leather");
     assert.equal(s.colourway.find((c) => c.role === "Body").colourId.value, "fabric-navy");
@@ -661,7 +661,7 @@ describe("Development tech pack from the live design (needs Chrome / Edge)", () 
     assert.equal(cw("Sleeves").colourId.value, "leather-black");
     assert.equal(cw("Rib — collar, cuffs, waistband (base)").colourId.value, "fabric-white");
     assert.equal(cw("Snaps").colourId.value, "gold");
-    assert.equal(spec.garment.bodyMaterial.value, "Cotton Fabric");
+    assert.equal(spec.garment.bodyMaterial.value, "Wool Melton");
     assert.equal(spec.garment.sleeveMaterial.value, "Leather");
     const art = (id) => spec.artwork.find((a) => a.elementId === id);
     // Front Letters

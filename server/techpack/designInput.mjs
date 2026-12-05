@@ -81,7 +81,7 @@ export function validateDevelopmentDesign(raw, S) {
   if (isObject(config.colours)) for (const z of ["body", "sleeves", "trim"]) need(colours.has(config.colours[z]), `colours.${z}`, "is not a catalog colour.");
   need(isObject(config.materials), "materials", "is missing.");
   if (isObject(config.materials)) for (const z of ["body", "sleeves"]) need(ids(S.MATERIALS).has(config.materials[z]), `materials.${z}`, "is not a catalog material.");
-  need(ids(S.BUTTON_FINISHES).has(config.buttons), "buttons", "is not a catalog finish.");
+  need(ids(S.ALL_BUTTON_FINISHES).has(config.buttons), "buttons", "is not a catalog finish.");
   need(typeof config.zipper === "boolean", "zipper", "must be true or false.");
   need(ids(S.SIZES).has(config.size), "size", "select a size first.");
   need(ids(S.FITS).has(config.fit), "fit", "is not a catalog fit.");

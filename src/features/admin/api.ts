@@ -58,7 +58,7 @@ export type OrderRow = {
   product: string;
   size: string;
   quantity: number;
-  /** One line per jacket: "Body: Black · Cotton Fabric · Sleeves: …". */
+  /** One line per jacket: "Body: Black · Wool Melton · Sleeves: …". */
   design: string[];
   paymentMethod: "cod" | "card";
   status: string;

@@ -1,4 +1,4 @@
-import { getPlacement, matchColour, paletteFor, PLACEMENTS } from "../model/catalog";
+import { BUTTON_FINISHES, getPlacement, paletteFor, PLACEMENTS } from "../model/catalog";
 import { createDefaultConfig, createZoneDesign, createZoneText, withProductionData } from "../model/config";
 import type {
   CameraView,
@@ -9,8 +9,6 @@ import type {
   FocusTarget,
   HardwareFinish,
   JacketConfig,
-  MaterialId,
-  MaterialZone,
   PlacementId,
   SizeId,
   TextEmbroideryStyle,
@@ -44,7 +42,6 @@ export type ConfiguratorState = {
 
 export type ConfiguratorAction =
   | { type: "setColour"; zone: ColourZone; colour: ColourId }
-  | { type: "setMaterial"; zone: MaterialZone; material: MaterialId }
   | { type: "setButtons"; finish: HardwareFinish }
   | { type: "setZipper"; zipper: boolean }
   | { type: "setJacketOpen"; open: boolean }
@@ -109,26 +106,12 @@ export function configuratorReducer(
 
   switch (action.type) {
     case "setColour":
+      // Only the five jacket colours (in the part's material) are accepted.
+      if (!paletteFor(action.zone === "trim" ? "rib" : config.materials[action.zone]).some((c) => c.id === action.colour)) return state;
       return {
         config: {
           ...config,
           colours: { ...config.colours, [action.zone]: action.colour },
-        },
-        ui: { ...ui, focus: { kind: "zone", id: action.zone } },
-      };
-
-    case "setMaterial":
-      // Only the chosen zone changes; the other keeps its material. Its
-      // colour moves to the new material's palette (the same colour, or
-      // the closest one there).
-      return {
-        config: {
-          ...config,
-          materials: { ...config.materials, [action.zone]: action.material },
-          colours: {
-            ...config.colours,
-            [action.zone]: matchColour(config.colours[action.zone], paletteFor(action.material)).id,
-          },
         },
         ui: { ...ui, focus: { kind: "zone", id: action.zone } },
       };
@@ -214,6 +197,7 @@ export function configuratorReducer(
       return { ...state, config: { ...config, fit: action.fit } };
 
     case "setButtons":
+      if (!BUTTON_FINISHES.some((b) => b.id === action.finish)) return state;
       return {
         config: { ...config, buttons: action.finish },
         ui: { ...ui, focus: null },

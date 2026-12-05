@@ -80,3 +80,30 @@
   max-width: 34ch;
   line-height: 1.85;
 }
+
+/* ---- Group price + delivery (sections/GroupOffer) ---- */
+/* Arabic words in display sizes: DARK, no tracking or capitals. */
+:root[lang="ar-IQ"] :is(.jk-offer__duration, .jk-offer__currency) {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+:root[lang="ar-IQ"] .jk-offer__duration {
+  font-size: clamp(30px, 3.6vw, 46px);
+}
+:root[lang="ar-IQ"] :is(.jk-offer__patch-label, .jk-offer__stop-name, .jk-offer__link) {
+  letter-spacing: 0;
+  font-size: 12.5px;
+  text-transform: none;
+}
+:root[lang="ar-IQ"] .jk-offer__patch-label {
+  font-size: 11px;
+}
+:root[lang="ar-IQ"] .jk-offer__per {
+  line-height: 1.7;
+}
+:root[lang="ar-IQ"] .jk-offer__condition-text,
+:root[lang="ar-IQ"] .jk-offer__note {
+  line-height: 1.85;
+}

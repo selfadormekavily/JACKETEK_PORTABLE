@@ -36,7 +36,7 @@ export function buildOrder(
       size: i.config.size,
       quantity: i.quantity,
       unitPrice: i.unitPrice,
-      lineTotal: i.unitPrice === null ? null : Math.round(i.unitPrice * i.quantity * 100) / 100,
+      lineTotal: i.unitPrice === null ? null : i.unitPrice * i.quantity,
       customization: structuredClone(i.config),
     })),
     pricing: { currency: PRICING.currency, ...totals },

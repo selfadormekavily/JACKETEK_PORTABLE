@@ -6,7 +6,7 @@
  * garment data only from the master spec; configurator geometry only as
  * what it is (a reference model), never as a physical measurement.
  */
-import { ALL_COLOURS, BUTTON_FINISHES, FITS, MATERIALS, SIZES, THREADS, ZIPPER_ENABLED } from "@/features/configurator/model/catalog";
+import { ALL_BUTTON_FINISHES, ALL_COLOURS, FITS, MATERIALS, SIZES, THREADS, ZIPPER_ENABLED } from "@/features/configurator/model/catalog";
 import {
   EMBROIDERY_ZONES_BY_ID,
   REFERENCE_HPS_Y,
@@ -124,7 +124,7 @@ export function buildManufacturingSpec(input: BuildInput): ManufacturingSpec {
   };
   const bodyMaterial = mat("body");
   const sleeveMaterial = mat("sleeves");
-  const finish = BUTTON_FINISHES.find((b) => b.id === config.buttons);
+  const finish = ALL_BUTTON_FINISHES.find((b) => b.id === config.buttons);
   const snapFinish = finish ? known(`${finish.name} finish`, "CUSTOMER_SELECTED", CONFIG) : open<string>("UNKNOWN", null, "No snap finish stored");
   const zipper = ZIPPER_ENABLED || config.zipper
     ? config.zipper

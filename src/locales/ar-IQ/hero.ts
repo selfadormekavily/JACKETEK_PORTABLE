@@ -4,7 +4,7 @@ import type en from "@/locales/en/hero";
 /** Iraqi Arabic: hero. */
 const hero: Messages<typeof en> = {
   storyAria: "حكاية JACKETEK",
-  jacketAria: "جاكيت تخرّج من JACKETEK: جسم قماش قطن كحلي وردن جلد أوف وايت",
+  jacketAria: "جاكيت تخرّج من JACKETEK: جسم جوخ كحلي وردن جلد أوف وايت",
   side: {
     series: "السلسلة 01 — فارسيتي",
     class: "دفعة / 2027",
@@ -12,7 +12,7 @@ const hero: Messages<typeof en> = {
   eyebrow: "جاكيتات تخرّج فاخرة، تنصنع إلك",
   wordmarkAlt: "JACKETEK",
   headline: "جاكيت تخرّجك، <accent>يتصمّم على ذوقك.</accent>",
-  lede: "قماش قطن، جلد، واسمك مطرّز بخيط بارز — إنت تصمّمه، وإحنا نسوّيه بالطلب لدفعتك.",
+  lede: "جوخ، جلد، واسمك مطرّز بخيط بارز — إنت تصمّمه، وإحنا نسوّيه بالطلب لدفعتك.",
   cta: "يلا صمّم جاكيتك",
   preparingJacket: "دنجهّز جاكيتك",
   scrollCue: "[ نزّل واكتشف ]",

@@ -4,7 +4,7 @@
  */
 const hero = {
   storyAria: "The Jacketek story",
-  jacketAria: "A JACKETEK graduation jacket: navy cotton fabric with off-white leather sleeves",
+  jacketAria: "A JACKETEK graduation jacket: navy wool melton with off-white leather sleeves",
   side: {
     series: "Series 01 — Varsity",
     class: "Class / 2027",
@@ -13,7 +13,7 @@ const hero = {
   wordmarkAlt: "JACKETEK",
   /** Two-colour headline: <accent> is line 2 (crimson). */
   headline: "Custom graduation jackets, <accent>made around you.</accent>",
-  lede: "Cotton fabric, leather and your name in raised thread — designed by you, made to order for your year.",
+  lede: "Wool melton, leather and your name in raised thread — designed by you, made to order for your year.",
   cta: "Design your jacket",
   /** Shown over the hero while the 3D jacket loads. */
   preparingJacket: "Preparing your jacket",

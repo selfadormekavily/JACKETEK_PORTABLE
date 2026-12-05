@@ -66,16 +66,26 @@ export type GroupPerson = {
 
 export type GroupMember = GroupPerson & { items: GroupJacket[] };
 
+/** The server's quote (src/features/cart/groupPricing.ts): the group base applies at `minimum`+ jackets. */
 export type GroupQuote = {
   frozen: boolean;
   currency: string;
   totalJackets: number;
   contributingMembers: number;
-  unitPrice: number | null;
-  subtotal: number | null;
+  qualifies: boolean;
+  minimum: number;
+  jacketsToGroupPrice: number;
+  /** The base per jacket the group is on now (group or individual). */
+  unitPrice: number;
+  groupBase: number;
+  individualBase: number;
+  subtotal: number;
   discountRate: number;
-  discountAmount: number | null;
-  total: number | null;
+  /** Saved against the individual base. */
+  discountAmount: number;
+  total: number;
+  lines: { itemId: string; memberId: string; quantity: number; unitPrice: number; surcharges: { placement: string; amount: number }[]; lineTotal: number }[];
+  members: { memberId: string; jackets: number; subtotal: number; discountAmount: number; total: number }[];
 };
 
 export type GroupView = {

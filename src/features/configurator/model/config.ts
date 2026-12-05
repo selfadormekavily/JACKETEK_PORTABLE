@@ -1,4 +1,4 @@
-import { EMBROIDERY_TEXT } from "./catalog";
+import { ALL_COLOURS, EMBROIDERY_TEXT, FIXED_MATERIALS, matchColour, offeredButtonFinish, paletteFor } from "./catalog";
 import { clampInZone, EMBROIDERY_ZONES_BY_ID, imageProductionData, placementData, stitchGridSize } from "./embroideryGeometry";
 import type {
   EmbroideryElement,
@@ -12,8 +12,9 @@ import type {
 
 export function createDefaultConfig(): JacketConfig {
   return {
-    colours: { body: "fabric-navy", sleeves: "leather-white", trim: "fabric-navy" },
-    materials: { body: "felt", sleeves: "leather" },
+    colours: { body: "fabric-dark-navy", sleeves: "leather-soya-milk", trim: "fabric-dark-navy" },
+    // Fixed: wool melton body, leather sleeves (not customer choices).
+    materials: { ...FIXED_MATERIALS },
     buttons: "silver",
     zipper: false,
     embroidery: [],
@@ -22,6 +23,32 @@ export function createDefaultConfig(): JacketConfig {
     // drafts and orders keep the fit they were made with.
     fit: "relaxed",
   };
+}
+
+/**
+ * The design's catalog choices brought to what is offered today, keeping
+ * its look: materials → the fixed wool melton body and leather sleeves; each
+ * colour → the same colour among the five, else the closest of them (body /
+ * trim in felt, sleeves in leather); a snap finish no longer offered → the
+ * closest offered one. Ids the catalog never had are left as they are (so
+ * validation refuses them). Pure; returns the same object when nothing changes.
+ * Used on drafts, cart items and incoming orders — never on stored orders.
+ */
+export function normalizeChoices<T extends Pick<JacketConfig, "colours" | "materials" | "buttons">>(config: T): T {
+  const materials = { ...FIXED_MATERIALS };
+  const colours = { ...config.colours };
+  for (const zone of ["body", "sleeves", "trim"] as const) {
+    const palette = paletteFor(zone === "trim" ? "rib" : materials[zone]);
+    const known = ALL_COLOURS.some((c) => c.id === colours[zone]);
+    if (known && !palette.some((c) => c.id === colours[zone])) colours[zone] = matchColour(colours[zone], palette).id;
+  }
+  const buttons = offeredButtonFinish(config.buttons);
+  const same =
+    config.materials?.body === materials.body &&
+    config.materials?.sleeves === materials.sleeves &&
+    (["body", "sleeves", "trim"] as const).every((z) => config.colours?.[z] === colours[z]) &&
+    config.buttons === buttons;
+  return same ? config : { ...config, materials, colours, buttons };
 }
 
 /**

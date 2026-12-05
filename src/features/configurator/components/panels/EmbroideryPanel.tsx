@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { labelKey, useCatalogNames } from "@/i18n/useCatalogNames";
 import { useI18n } from "@/i18n/useI18n";
 import { formatNumber } from "@/i18n/format";
+import { zoneSurcharge } from "@/features/cart/pricing";
+import { Price } from "@/features/cart/components/ui";
 import { colourDistance, getThread, PLACEMENTS, THREADS, type PlacementOption } from "../../model/catalog";
 import { ZONE_GROUPS } from "../../model/embroideryGeometry";
 import type { ColourwaySlotId, EmbroideryElement, FrontLettersSelection, PlacementId, ThreadId } from "../../model/types";
@@ -241,7 +243,10 @@ function ZoneRow(props: ZoneRowProps) {
             {zoneName}
           </h3>
         </div>
-        <span className="jk-zone__area">{t("configurator.placement.dimensions", { w: cm(w), h: cm(h) })}</span>
+        <span className="flex flex-col items-end gap-1.5">
+          <span className="jk-zone__area">{t("configurator.placement.dimensions", { w: cm(w), h: cm(h) })}</span>
+          <ZonePriceBadge zone={zone} />
+        </span>
       </div>
       {open && (
         <div id={panelId} className="flex flex-col gap-6">
@@ -635,6 +640,12 @@ function ZoneMap({
     return part ? t(`configurator.embroidery.zoneMap.sleevePart.${part.toLowerCase() as "upper" | "middle" | "lower"}`) : names.placement(zone.id, zone.name);
   };
 
+  const priceLabel = (zone: PlacementOption) => {
+    if (!isSleeve(zone)) return "";
+    const amount = zoneSurcharge(zone.id);
+    return `, ${amount ? t("configurator.embroidery.price.addsAria", { amount: formatNumber(amount) }) : t("configurator.embroidery.price.free")}`;
+  };
+
   return (
     <section className="jk-zonemap" aria-labelledby="jk-zonemap-title">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -643,6 +654,9 @@ function ZoneMap({
         </h3>
         <p className="jk-zonemap__hint">{t("configurator.embroidery.zoneMap.hint")}</p>
       </div>
+      <p className="jk-zonemap__pricing" data-testid="sleeve-pricing-note">
+        {t("configurator.embroidery.price.note")}
+      </p>
       <div className="jk-zonemap__groups">
         {ZONE_GROUPS.map((group) => {
           const groupName = names.placementGroup(group.id, group.name);
@@ -663,7 +677,7 @@ function ZoneMap({
                       key={zone.id}
                       type="button"
                       aria-pressed={zone.id === selected}
-                      aria-label={design ? t("configurator.embroidery.zoneMap.filled", { zone: name }) : name}
+                      aria-label={`${design ? t("configurator.embroidery.zoneMap.filled", { zone: name }) : name}${priceLabel(zone)}`}
                       data-filled={design ? "" : undefined}
                       onClick={() => onSelect(zone.id)}
                       className="jk-zonechip"
@@ -678,6 +692,11 @@ function ZoneMap({
                         )}
                       </span>
                       <span className="jk-zonechip__name">{chipName(zone)}</span>
+                      {isSleeve(zone) && (
+                        <span className="jk-zonechip__price">
+                          <ZonePriceBadge zone={zone} />
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -687,5 +706,23 @@ function ZoneMap({
         })}
       </div>
     </section>
+  );
+}
+
+const isSleeve = (zone: PlacementOption) => zone.group === "leftSleeve" || zone.group === "rightSleeve";
+
+/**
+ * A sleeve zone's price, shown where the zone is chosen: "Free" (stitched
+ * crimson-on-cream, emphasised) or "+10,000 IQD" — from the pricing rules
+ * (cart/pricing.ts), charged only when the zone holds a design or text.
+ */
+function ZonePriceBadge({ zone }: { zone: PlacementOption }) {
+  const { t } = useI18n();
+  if (!isSleeve(zone)) return null;
+  const amount = zoneSurcharge(zone.id);
+  return (
+    <span aria-hidden="true" className="jk-pricebadge" data-free={amount === 0 ? "" : undefined} data-testid={`zone-price-${zone.id}`}>
+      {amount === 0 ? t("configurator.embroidery.price.free") : <Price amount={amount} sign />}
+    </span>
   );
 }

@@ -58,6 +58,13 @@ const cart: Messages<typeof en> = {
     delivery: "التوصيل",
     total: "المجموع الكلي",
     tbc: "يتأكّد لاحقاً",
+    currency: "د.ع",
+    breakdownAria: "تفاصيل السعر",
+    base: "سعر الجاكيت",
+    groupBase: "سعر الجاكيت بالطلب الجماعي",
+    zoneSurcharge: "تطريز {zone}",
+    jacketTotal: "سعر الجاكيت الكلي",
+    each: "للقطعة",
   },
   progress: {
     aria: "خطوات الطلب",

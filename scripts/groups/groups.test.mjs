@@ -564,15 +564,50 @@ describe("group orders API", () => {
       await addJacket(A, id, textOnly());
     });
 
-    test("an open group shows a live server quote (prices not configured → unknown amounts, no discount)", async () => {
+    test("an open group shows a live server quote (3 jackets < 8 → individual base, no group price)", async () => {
       const v = await view(B, id);
       assert.equal(v.quote.frozen, false);
       assert.equal(v.quote.totalJackets, 3);
       assert.equal(v.quote.contributingMembers, 2);
       assert.equal(v.quote.basis, "jackets");
-      assert.equal(v.quote.tier, null);
-      assert.equal(v.quote.discountRate, 0);
-      assert.equal(v.quote.subtotal, null);
+      assert.equal(v.quote.currency, "IQD");
+      assert.equal(v.quote.qualifies, false);
+      assert.equal(v.quote.minimum, 8);
+      assert.equal(v.quote.jacketsToGroupPrice, 5);
+      assert.equal(v.quote.unitPrice, 100000);
+      assert.equal(v.quote.discountAmount, 0);
+      assert.equal(v.quote.subtotal, 300000, "chest / back embroidery only: no surcharges");
+      assert.equal(v.quote.total, 300000);
+    });
+
+    test("8 active jackets switch every jacket to the 85,000 group base; withdrawing one switches back", async () => {
+      const g2 = await newGroup(A);
+      const gid = g2.group.id;
+      await joinGroup(B, tokenOf(g2));
+      // B: 7 jackets in one line, one of them with a paid sleeve zone (right lower +10,000).
+      const sleeve = design({ embroidery: [{ ...design().embroidery[1], id: "e-sleeve", placement: "rightSleeveLower", text: "27" }] });
+      await addJacket(B, gid, sleeve, { quantity: 7 });
+      let v = await view(A, gid);
+      assert.equal(v.quote.totalJackets, 7);
+      assert.equal(v.quote.qualifies, false);
+      assert.equal(v.quote.unitPrice, 100000);
+      assert.equal(v.quote.total, 7 * 110000);
+      // A's jacket is the 8th: the group price applies to all eight.
+      const eighth = (await addJacket(A, gid, textOnly())).body.item;
+      v = await view(A, gid);
+      assert.equal(v.quote.totalJackets, 8);
+      assert.equal(v.quote.qualifies, true);
+      assert.equal(v.quote.jacketsToGroupPrice, 0);
+      assert.equal(v.quote.unitPrice, 85000);
+      assert.equal(v.quote.total, 7 * 95000 + 85000);
+      assert.equal(v.quote.discountAmount, 8 * 15000);
+      assert.equal(v.quote.members.reduce((n, m) => n + m.total, 0), v.quote.total);
+      // An invite alone is not a jacket; withdrawing the 8th drops the group back.
+      const del = await A.del(`/api/groups/${gid}/items/${eighth.id}?expectedVersion=${eighth.version}`);
+      assert.equal(del.status, 200, JSON.stringify(del.body));
+      v = await view(A, gid);
+      assert.equal(v.quote.totalJackets, 7);
+      assert.equal(v.quote.unitPrice, 100000);
     });
 
     test("locking freezes contents and quote; unlocking discards the frozen quote", async () => {
@@ -635,29 +670,25 @@ describe("group orders API", () => {
       assert.equal(mine[0].config.embroidery[0].image.src, ART);
     });
 
-    test("the discount engine is ready but inactive; its shares always add up", async () => {
+    test("the group pricing rule: 85,000 base from 8 jackets, individual base below; surcharges per jacket", async () => {
       const S = await loadShared();
-      assert.deepEqual(S.GROUP_PRICING.tiers, [], "no discount tiers are active");
-      const lines = [
-        { itemId: "a", memberId: "m1", quantity: 3 },
-        { itemId: "b", memberId: "m2", quantity: 1 },
-        { itemId: "c", memberId: "m3", quantity: 3 },
+      assert.equal(S.GROUP_PRICING.minimum, 8);
+      assert.equal(S.GROUP_PRICING.basis, "jackets");
+      const paid = { embroidery: [{ kind: "text", text: "A", placement: "leftSleeveMiddle", image: null }] };
+      const seven = [
+        { itemId: "a", memberId: "m1", quantity: 3, config: paid },
+        { itemId: "b", memberId: "m2", quantity: 4, config: null },
       ];
-      const none = S.quoteGroup(lines, S.GROUP_PRICING, 40, "JOD");
-      assert.equal(none.subtotal, 280);
-      assert.equal(none.discountAmount, 0);
-      assert.equal(none.total, 280);
-      // Hypothetical rules, only to exercise the engine (never shipped).
-      const rules = { version: 99, basis: "jackets", tiers: [{ id: "t5", min: 5, rate: 0.1 }, { id: "t10", min: 10, rate: 0.2 }] };
-      const q = S.quoteGroup(lines, rules, 33.33, "JOD");
-      assert.equal(q.tier.id, "t5");
-      assert.equal(q.subtotal, 233.31);
-      assert.equal(q.discountAmount, 23.33);
-      const cents = (x) => Math.round(x * 100);
-      assert.equal(q.members.reduce((s, m) => s + cents(m.discountAmount), 0), cents(q.discountAmount));
-      assert.equal(q.members.reduce((s, m) => s + cents(m.total), 0), cents(q.total));
-      const byMembers = S.quoteGroup(lines, { ...rules, basis: "members", tiers: [{ id: "m3", min: 3, rate: 0.05 }] }, 10, "JOD");
-      assert.equal(byMembers.tier.id, "m3");
+      const q7 = S.quoteGroup(seven);
+      assert.equal(q7.qualifies, false);
+      assert.equal(q7.unitPrice, 100000);
+      assert.equal(q7.total, 3 * 110000 + 4 * 100000);
+      const q8 = S.quoteGroup([...seven, { itemId: "c", memberId: "m3", quantity: 1, config: null }]);
+      assert.equal(q8.qualifies, true);
+      assert.equal(q8.unitPrice, 85000);
+      assert.equal(q8.total, 3 * 95000 + 5 * 85000);
+      assert.equal(q8.members.reduce((n, m) => n + m.total, 0), q8.total);
+      assert.equal(q8.lines[0].surcharges.length, 1);
     });
   });
 
@@ -933,9 +964,25 @@ describe("group orders API", () => {
       const { order: stored } = await placed.json();
       assert.match(stored.id, /^JK-\d{6}-[A-Z0-9]{4}$/);
       assert.equal(stored.status, "pending");
-      assert.deepEqual(stored.pricing, { currency: "JOD", subtotal: null, delivery: null, total: null });
+      // Priced by the server (individual base, 2 jackets); delivery not set yet.
+      assert.deepEqual(stored.pricing, { currency: "IQD", subtotal: 200000, delivery: null, total: null });
+      assert.equal(stored.items[0].unitPrice, 100000);
+      assert.equal(stored.items[0].lineTotal, 200000);
       assert.deepEqual(stored.payment, { method: "cod", status: "due-on-delivery" });
-      assert.deepEqual(stored.items[0].customization, config);
+      // Stored with today's choices: retired colours / gold snaps → their replacements; materials fixed.
+      const S = await loadShared();
+      const normalized = S.normalizeChoices(config);
+      assert.deepEqual(stored.items[0].customization, normalized);
+      assert.equal(normalized.buttons, "silver");
+      assert.deepEqual(normalized.materials, { body: "felt", sleeves: "leather" });
+
+      // A client-sent price is ignored.
+      const cheat = await fetch(`${server.base}/api/orders`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...order, items: [{ ...order.items[0], unitPrice: 1, lineTotal: 2 }], pricing: { subtotal: 2, total: 2 } }) });
+      assert.equal(cheat.status, 201);
+      assert.equal((await cheat.json()).order.pricing.subtotal, 200000);
+      // A colour no catalog has is refused.
+      const neon = await fetch(`${server.base}/api/orders`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...order, items: [{ ...order.items[0], customization: { ...config, colours: { ...config.colours, body: "neon" } } }] }) });
+      assert.equal(neon.status, 400);
 
       const invalid = await fetch(`${server.base}/api/orders`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...order, items: [] }) });
       assert.equal(invalid.status, 400);
@@ -952,7 +999,7 @@ describe("group orders API", () => {
       const read = await fetch(`${server.base}/api/admin/orders/${stored.id}`, { headers: { Cookie: admin } });
       assert.equal(read.status, 200);
       const body = await read.json();
-      assert.deepEqual(body.order.items[0].customization, config);
+      assert.deepEqual(body.order.items[0].customization, normalized);
       assert.equal(body.measurements[0].size, "M");
       const list = await (await fetch(`${server.base}/api/admin/orders`, { headers: { Cookie: admin } })).json();
       assert.ok(list.orders.some((o) => o.id === stored.id));

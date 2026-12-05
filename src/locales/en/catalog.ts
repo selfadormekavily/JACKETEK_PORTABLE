@@ -30,7 +30,7 @@ const catalog = {
   },
   material: {
     leather: { name: "Leather", description: "Structured leather with a soft, natural sheen." },
-    felt: { name: "Cotton Fabric", description: "Dense, soft cotton fabric with a matte finish." },
+    felt: { name: "Wool Melton", description: "Dense, felted wool melton with a smooth matte finish." },
   },
   buttonFinish: {
     black: "Black",
@@ -49,6 +49,8 @@ const catalog = {
     "dark-brown": "Dark Brown",
     brown: "Brown",
     burgundy: "Burgundy",
+    "dark-navy": "Dark Navy",
+    "soya-milk": "Soya Milk",
     red: "Red",
     royal: "Royal Blue",
     "dark-green": "Dark Green",
@@ -162,8 +164,8 @@ const catalog = {
     collegiateOutline: "Collegiate outline",
     collegiateWithName: "Collegiate with name",
     copperplateScript: "Copperplate script",
-    feltPatchBlack: "Cotton patch — black",
-    feltPatchGrey: "Cotton patch — grey",
+    feltPatchBlack: "Felt patch — black",
+    feltPatchGrey: "Felt patch — grey",
     pixelBlock: "Pixel block",
     serifWithName: "Serif with name",
     stencilSlab: "Stencil slab",

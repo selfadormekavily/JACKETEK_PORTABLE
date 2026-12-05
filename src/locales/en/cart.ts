@@ -49,6 +49,13 @@ const cart = {
     delivery: "Delivery",
     total: "Total",
     tbc: "To be confirmed",
+    currency: "IQD",
+    breakdownAria: "Price breakdown",
+    base: "Base jacket",
+    groupBase: "Group jacket price",
+    zoneSurcharge: "{zone} embroidery",
+    jacketTotal: "Jacket total",
+    each: "each",
   },
   progress: {
     aria: "Checkout progress",

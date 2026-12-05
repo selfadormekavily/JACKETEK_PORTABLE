@@ -18,6 +18,19 @@ const group = {
     members: { one: "{count} member", other: "{count} members" },
     jackets: { one: "{count} jacket", other: "{count} jackets" },
   },
+  quote: {
+    groupPrice: "Group price · {min}+ jackets",
+    perJacket: "per jacket",
+    active: "Group price active — every jacket in this group is on the group base.",
+    needMore: {
+      one: "{count} more jacket unlocks the group price. Until then, jackets are priced individually.",
+      other: "{count} more jackets unlock the group price. Until then, jackets are priced individually.",
+    },
+    basePerJacket: "Base per jacket now",
+    yourShare: "Your jackets",
+    total: "Group total",
+    surchargeNote: "Totals include each jacket's sleeve embroidery surcharges. Counted from jackets in the group, not invites.",
+  },
 
   start: {
     kicker: "Ordering together?",

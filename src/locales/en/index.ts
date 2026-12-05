@@ -6,6 +6,7 @@ import configurator from "@/locales/en/configurator";
 import group from "@/locales/en/group";
 import { account, common, footer, language, meta, nav, notFound } from "@/locales/en/core";
 import hero from "@/locales/en/hero";
+import offer from "@/locales/en/offer";
 import order from "@/locales/en/order";
 import serverErrors from "@/locales/en/serverErrors";
 import story from "@/locales/en/story";
@@ -22,6 +23,7 @@ const en = {
   notFound,
   hero,
   story,
+  offer,
   studies,
   catalog,
   configurator,

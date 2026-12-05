@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getColour, getMaterial } from "@/features/configurator/model/catalog";
 import { getActiveEmbroidery } from "@/features/configurator/model/config";
-import { ArrowRight, PageShell, PageTitle, Price, PriceRows, QuantityStepper } from "@/features/cart/components/ui";
+import { ArrowRight, PageShell, PageTitle, Price, PriceBreakdown, PriceRows, QuantityStepper } from "@/features/cart/components/ui";
+import { priceJacket } from "@/features/cart/pricing";
 import { CheckoutProgress, PatchChip, ProductStage, Receipt, StitchRule, SwatchTrio } from "@/features/cart/components/editorial";
 import { useCart } from "@/features/cart/context";
 import { cartTotals } from "@/features/cart/order";
@@ -144,6 +145,13 @@ function CartItemCard({
 
         <StitchRule className="my-6" />
         <SwatchTrio config={config} />
+
+        <PriceBreakdown price={priceJacket(config, "individual")} className="mt-6" />
+        {item.quantity > 1 && (
+          <p className="mt-1 text-[12px] text-jk-muted">
+            <Price amount={item.unitPrice} /> {t("cart.price.each")} × <Ltr>{item.quantity}</Ltr>
+          </p>
+        )}
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-7">
           <QuantityStepper label={t("cart.item.quantityAria", { productName })} value={item.quantity} onChange={onQuantity} />

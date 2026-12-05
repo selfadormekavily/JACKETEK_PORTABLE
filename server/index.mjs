@@ -145,10 +145,12 @@ const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 /**
  * Checks an order from checkout and rebuilds it on the server: the server
  * sets the ID, date, status, product and prices; the customer's details
- * are checked; each jacket's customisation is stored exactly as sent.
+ * are checked; each jacket's customisation is stored as sent, with retired
+ * colours / finishes brought to today's options (normalizeChoices), and every
+ * price is computed here from the shared pricing rules.
  */
 async function acceptOrder(body) {
-  const { PRICING, PRODUCT, MAX_QUANTITY } = await loadShared();
+  const { PRICING, PRODUCT, MAX_QUANTITY, normalizeChoices, priceJacket, paletteFor, FIXED_MATERIALS, BUTTON_FINISHES } = await loadShared();
   const errors = [];
   const fullName = text(body?.customer?.fullName, 120);
   const phone = text(body?.customer?.phone, 40);
@@ -172,24 +174,36 @@ async function acceptOrder(body) {
     const c = item?.customization;
     if (!c || typeof c !== "object" || !c.colours || !c.materials) errors.push(`Jacket ${i + 1}: its design is missing.`);
     else if (!c.size) errors.push(`Jacket ${i + 1}: no size selected.`);
+    else {
+      // Today's options only (a retired colour / finish is first brought to its replacement).
+      const n = normalizeChoices(c);
+      const colourOk = ["body", "sleeves", "trim"].every((z) => paletteFor(z === "trim" ? "rib" : FIXED_MATERIALS[z]).some((o) => o.id === n.colours[z]));
+      if (!colourOk) errors.push(`Jacket ${i + 1}: a colour isn't available.`);
+      if (!BUTTON_FINISHES.some((b) => b.id === n.buttons)) errors.push(`Jacket ${i + 1}: that snap finish isn't available.`);
+    }
     if (!Number.isInteger(item?.quantity) || item.quantity < 1 || item.quantity > MAX_QUANTITY)
       errors.push(`Jacket ${i + 1}: invalid quantity.`);
   });
   if (errors.length) throw new HttpError(400, errors.join(" "), { errors });
 
-  const unit = PRICING.jacketPrice;
-  const lines = items.map((item) => ({
-    productId: PRODUCT.id,
-    productName: PRODUCT.name,
-    size: item.customization.size,
-    quantity: item.quantity,
-    unitPrice: unit,
-    lineTotal: unit === null ? null : Math.round(unit * item.quantity * 100) / 100,
-    customization: item.customization,
-  }));
-  const subtotal = lines.some((l) => l.lineTotal === null)
-    ? null
-    : Math.round(lines.reduce((s, l) => s + l.lineTotal, 0) * 100) / 100;
+  // Prices come from the shared pricing rules only — never from the client.
+  // An individual order is always on the individual base; the group base
+  // applies through a group order (server/groups.mjs) once it has 8+ jackets.
+  const lines = items.map((item) => {
+    const customization = normalizeChoices(item.customization);
+    const price = priceJacket(customization, "individual");
+    return {
+      productId: PRODUCT.id,
+      productName: PRODUCT.name,
+      size: customization.size,
+      quantity: item.quantity,
+      unitPrice: price.unitPrice,
+      lineTotal: price.unitPrice * item.quantity,
+      priceBreakdown: { basis: price.basis, base: price.base, surcharges: price.surcharges },
+      customization,
+    };
+  });
+  const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
   const delivery = PRICING.deliveryFee;
   return {
     createdAt: new Date().toISOString(),
@@ -199,7 +213,7 @@ async function acceptOrder(body) {
       currency: PRICING.currency,
       subtotal,
       delivery,
-      total: subtotal === null || delivery === null ? null : Math.round((subtotal + delivery) * 100) / 100,
+      total: delivery === null ? null : subtotal + delivery,
     },
     customer: { fullName, phone },
     delivery: { city, area, address, notes },

@@ -1,43 +1,53 @@
-import { PRICING } from "./pricing";
+import {
+  embroiderySurcharges,
+  GROUP_BASE_PRICE_IQD,
+  GROUP_MINIMUM,
+  INDIVIDUAL_BASE_PRICE_IQD,
+  PRICING,
+  type SurchargeLine,
+} from "./pricing";
+import type { JacketConfig } from "@/features/configurator/model/types";
 
 /**
  * Group order pricing — a quote for a whole group, computed ONLY by the
  * server (server/groups.mjs, through src/features/production/server.ts).
  * The website shows the server's quote; it never prices a group itself.
  *
- * Volume discounts: NONE ARE ACTIVE. `tiers` is empty on purpose — no
- * discount values have been decided, so none are invented here. Adding
- * tiers later is a data change (and a `version` bump), not a code change.
+ * The rule: every jacket's base is GROUP_BASE_PRICE_IQD (85,000) once the
+ * group holds GROUP_MINIMUM (8) jackets or more, else the individual base
+ * (100,000). Each jacket then adds its own embroidery-zone surcharges
+ * (pricing.ts: once per used surcharged zone).
  *
- * Basis: tiers count JACKETS (the sum of every active item's quantity,
- * from active members), not members — production cost follows the number
- * of jackets made. The quote also reports how many members contribute
- * jackets, so a rule could switch to `basis: "members"` instead.
+ * Basis: the threshold counts JACKETS actually in the group — the sum of
+ * every ACTIVE item's quantity from ACTIVE members (withdrawn jackets,
+ * members who left or were removed, and invited people who added nothing
+ * never count). Pending invites are not jackets.
  *
  * Delivery isn't part of a group quote: how a group is delivered (one
  * address or one per member) is decided at checkout.
  */
 export type GroupDiscountBasis = "jackets" | "members";
 
-export type GroupDiscountTier = {
-  id: string;
-  /** Applies from this many units of `basis` upward. */
-  min: number;
-  /** 0–1 (0.1 = 10 % off the subtotal). */
-  rate: number;
-};
-
 export type GroupPricingRules = {
-  /** Bumped whenever tiers or basis change: a frozen quote with an older version must be re-quoted. */
+  /** Bumped whenever the rule changes: a frozen quote with an older version must be re-quoted. */
   version: number;
   basis: GroupDiscountBasis;
-  tiers: readonly GroupDiscountTier[];
+  /** Units of `basis` from which the group base applies. */
+  minimum: number;
+  groupBase: number;
+  individualBase: number;
 };
 
-export const GROUP_PRICING: GroupPricingRules = { version: 1, basis: "jackets", tiers: [] };
+export const GROUP_PRICING: GroupPricingRules = {
+  version: 2,
+  basis: "jackets",
+  minimum: GROUP_MINIMUM,
+  groupBase: GROUP_BASE_PRICE_IQD,
+  individualBase: INDIVIDUAL_BASE_PRICE_IQD,
+};
 
-/** One active item, as the server counts it. */
-export type GroupQuoteLine = { itemId: string; memberId: string; quantity: number };
+/** One active item, as the server counts it (its design, to price its embroidery). */
+export type GroupQuoteLine = { itemId: string; memberId: string; quantity: number; config?: Pick<JacketConfig, "embroidery"> | null };
 
 export type GroupQuote = {
   currency: string;
@@ -46,74 +56,79 @@ export type GroupQuote = {
   totalJackets: number;
   /** Members with at least one active jacket. */
   contributingMembers: number;
-  /** null while the jacket price isn't configured. */
-  unitPrice: number | null;
-  subtotal: number | null;
-  tier: { id: string; min: number; rate: number } | null;
-  discountRate: number;
-  /** null when the subtotal is unknown. */
-  discountAmount: number | null;
-  total: number | null;
-  lines: { itemId: string; memberId: string; quantity: number; unitPrice: number | null; lineTotal: number | null }[];
-  /**
-   * Each member's share — what that member would pay if members pay
-   * individually. The discount is shared out in proportion to each
-   * member's subtotal, to the cent (largest remainder), so the shares
-   * always add up to the group's discount exactly.
-   */
-  members: { memberId: string; jackets: number; subtotal: number | null; discountAmount: number | null; total: number | null }[];
+  /** The group reaches the minimum: every jacket is on the group base. */
+  qualifies: boolean;
+  minimum: number;
+  /** Jackets still needed for the group price (0 once it qualifies). */
+  jacketsToGroupPrice: number;
+  /** The base price applied to every jacket (group or individual). */
+  unitPrice: number;
+  groupBase: number;
+  individualBase: number;
+  /** Sum of every jacket at its base + surcharges. */
+  subtotal: number;
+  /** Kept for the quote's shape: no percentage discounts exist. */
+  discountRate: 0;
+  /** What the group saves against the individual base (0 below the minimum). */
+  discountAmount: number;
+  total: number;
+  lines: { itemId: string; memberId: string; quantity: number; unitPrice: number; surcharges: SurchargeLine[]; lineTotal: number }[];
+  /** Each member's share — what that member pays if members pay individually. */
+  members: { memberId: string; jackets: number; subtotal: number; discountAmount: number; total: number }[];
 };
-
-const cents = (amount: number) => Math.round(amount * 100);
 
 export function quoteGroup(
   lines: readonly GroupQuoteLine[],
   rules: GroupPricingRules = GROUP_PRICING,
-  unitPrice: number | null = PRICING.jacketPrice,
   currency: string = PRICING.currency
 ): GroupQuote {
   const totalJackets = lines.reduce((n, l) => n + l.quantity, 0);
-  const byMember = new Map<string, number>();
-  for (const l of lines) byMember.set(l.memberId, (byMember.get(l.memberId) ?? 0) + l.quantity);
-  const contributingMembers = [...byMember.values()].filter((n) => n > 0).length;
-
-  const count = rules.basis === "members" ? contributingMembers : totalJackets;
-  const tier = [...rules.tiers].filter((t) => count >= t.min).sort((a, b) => b.min - a.min)[0] ?? null;
-  const discountRate = tier?.rate ?? 0;
-
-  const known = unitPrice !== null;
-  const unitCents = known ? cents(unitPrice) : 0;
-  const subtotalCents = unitCents * totalJackets;
-  const discountCents = Math.round(subtotalCents * discountRate);
-
-  // Discount shares by member, largest remainder, in cents.
-  const memberIds = [...byMember.keys()];
-  const exact = memberIds.map((id) => (subtotalCents ? (discountCents * unitCents * byMember.get(id)!) / subtotalCents : 0));
-  const shares = exact.map(Math.floor);
-  let left = discountCents - shares.reduce((a, b) => a + b, 0);
-  for (const i of exact.map((v, i) => [v - Math.floor(v), i] as const).sort((a, b) => b[0] - a[0]).map(([, i]) => i)) {
-    if (left <= 0) break;
-    shares[i] += 1;
-    left -= 1;
+  const byMember = new Map<string, { jackets: number; subtotal: number; saved: number }>();
+  for (const l of lines) {
+    const m = byMember.get(l.memberId) ?? { jackets: 0, subtotal: 0, saved: 0 };
+    m.jackets += l.quantity;
+    byMember.set(l.memberId, m);
   }
+  const contributingMembers = [...byMember.values()].filter((m) => m.jackets > 0).length;
+  const count = rules.basis === "members" ? contributingMembers : totalJackets;
+  const qualifies = count >= rules.minimum;
+  const unitPrice = qualifies ? rules.groupBase : rules.individualBase;
+  const saving = rules.individualBase - unitPrice;
 
-  const money = (c: number) => (known ? c / 100 : null);
+  const priced = lines.map((l) => {
+    const surcharges = embroiderySurcharges(l.config);
+    const each = unitPrice + surcharges.reduce((s, x) => s + x.amount, 0);
+    const lineTotal = each * l.quantity;
+    const m = byMember.get(l.memberId)!;
+    m.subtotal += lineTotal;
+    m.saved += saving * l.quantity;
+    return { itemId: l.itemId, memberId: l.memberId, quantity: l.quantity, unitPrice: each, surcharges, lineTotal };
+  });
+  const subtotal = priced.reduce((s, l) => s + l.lineTotal, 0);
+
   return {
     currency,
     rulesVersion: rules.version,
     basis: rules.basis,
     totalJackets,
     contributingMembers,
-    unitPrice: known ? unitCents / 100 : null,
-    subtotal: money(subtotalCents),
-    tier: tier ? { id: tier.id, min: tier.min, rate: tier.rate } : null,
-    discountRate,
-    discountAmount: money(discountCents),
-    total: money(subtotalCents - discountCents),
-    lines: lines.map((l) => ({ ...l, unitPrice: money(unitCents), lineTotal: money(unitCents * l.quantity) })),
-    members: memberIds.map((memberId, i) => {
-      const sub = unitCents * byMember.get(memberId)!;
-      return { memberId, jackets: byMember.get(memberId)!, subtotal: money(sub), discountAmount: money(shares[i]), total: money(sub - shares[i]) };
-    }),
+    qualifies,
+    minimum: rules.minimum,
+    jacketsToGroupPrice: Math.max(0, rules.minimum - count),
+    unitPrice,
+    groupBase: rules.groupBase,
+    individualBase: rules.individualBase,
+    subtotal,
+    discountRate: 0,
+    discountAmount: saving * totalJackets,
+    total: subtotal,
+    lines: priced,
+    members: [...byMember.entries()].map(([memberId, m]) => ({
+      memberId,
+      jackets: m.jackets,
+      subtotal: m.subtotal,
+      discountAmount: m.saved,
+      total: m.subtotal,
+    })),
   };
 }

@@ -222,7 +222,7 @@ const q = {
      WHERE i.group_id = ? AND i.status = 'active' AND m.status = 'active' ORDER BY i.created_at, i.id`,
   ),
   quoteLines: db.prepare(
-    `SELECT i.id AS itemId, i.member_id AS memberId, i.quantity FROM group_items i JOIN group_members m ON m.id = i.member_id
+    `SELECT i.id AS itemId, i.member_id AS memberId, i.quantity, i.config FROM group_items i JOIN group_members m ON m.id = i.member_id
      WHERE i.group_id = ? AND i.status = 'active' AND m.status = 'active' ORDER BY i.created_at, i.id`,
   ),
   configOf: db.prepare("SELECT config FROM group_items WHERE id = ?"),
@@ -358,8 +358,24 @@ export function ownItemView(row, { withConfig = false } = {}) {
   };
 }
 
+/**
+ * The group's active jackets as the pricing rule counts them, each with its
+ * stored design (to price its embroidery zones) — never anything the client sent.
+ */
+function quoteLinesOf(groupId) {
+  return q.quoteLines.all(groupId).map(({ config, ...line }) => {
+    let parsed = null;
+    try {
+      parsed = JSON.parse(config);
+    } catch {
+      /* an unreadable design prices without surcharges */
+    }
+    return { ...line, config: parsed };
+  });
+}
+
 function liveQuote(groupId, S) {
-  return { frozen: false, ...S.quoteGroup(q.quoteLines.all(groupId), S.GROUP_PRICING, S.PRICING.jacketPrice, S.PRICING.currency) };
+  return { frozen: false, ...S.quoteGroup(quoteLinesOf(groupId), S.GROUP_PRICING, S.PRICING.currency) };
 }
 
 function groupView(group, actor, S) {
@@ -373,7 +389,11 @@ function groupView(group, actor, S) {
   const permissions = permissionsOf(actor, group);
   const active = members.filter((m) => m.status === "active");
   const person = (m) => ({ id: m.id, role: m.role, firstName: m.first_name, lastName: m.last_name, joinedAt: m.joined_at, isYou: m.id === actor.id });
-  const frozen = group.frozen_quote ? JSON.parse(group.frozen_quote) : null;
+  let frozen = group.frozen_quote ? JSON.parse(group.frozen_quote) : null;
+  // A quote frozen under older pricing rules is no longer valid: the locked
+  // contents are re-quoted under today's (the stored record is left as it was).
+  if (frozen && frozen.rulesVersion !== S.GROUP_PRICING.version)
+    frozen = { ...S.quoteGroup(quoteLinesOf(group.id), S.GROUP_PRICING, S.PRICING.currency), groupRevision: frozen.groupRevision, frozenAt: frozen.frozenAt, requotedFrom: frozen.rulesVersion };
   return {
     group: {
       id: group.id,
@@ -522,7 +542,7 @@ export function setStatus(user, groupId, { to, expectedRevision }, S) {
     const revision = group.revision + 1;
     if (to === "LOCKED") {
       // The quote frozen with the exact contents being locked.
-      const quote = { ...S.quoteGroup(q.quoteLines.all(group.id), S.GROUP_PRICING, S.PRICING.jacketPrice, S.PRICING.currency), groupRevision: revision, frozenAt: t };
+      const quote = { ...S.quoteGroup(quoteLinesOf(group.id), S.GROUP_PRICING, S.PRICING.currency), groupRevision: revision, frozenAt: t };
       db.prepare("UPDATE group_orders SET status = 'LOCKED', locked_at = ?, frozen_quote = ? WHERE id = ?").run(t, JSON.stringify(quote), group.id);
     } else if (to === "OPEN") {
       // Unlocking discards the frozen quote: contents may change again.

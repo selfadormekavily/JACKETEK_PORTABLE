@@ -1,15 +1,18 @@
-import { FITS, MATERIALS, matchColour, paletteFor, SIZES } from "../model/catalog";
-import { createDefaultConfig, withProductionData } from "../model/config";
+import { BUTTON_FINISHES, FITS, paletteFor, SIZES } from "../model/catalog";
+import { createDefaultConfig, normalizeChoices, withProductionData } from "../model/config";
 import { EMBROIDERY_ZONE_LIST, EMBROIDERY_ZONES_BY_ID, isFixedZone } from "../model/embroideryGeometry";
-import type { ColourZone, EmbroideryElement, JacketConfig, PlacementId } from "../model/types";
+import type { EmbroideryElement, JacketConfig, PlacementId } from "../model/types";
 
 /**
  * DESIGN MIGRATION — brings a saved design (an IndexedDB draft, possibly
  * made before the fixed embroidery zones and the material palettes) up to
  * today's model, keeping everything the customer made:
  *
- * - Colours: ids from the original single palette ("navy") → the closest
- *   colour in the part's material palette (felt / leather; rib trim: felt).
+ * - Colours, materials, snaps (normalizeChoices): any colour outside the
+ *   five (the original single palette's "navy", the 16-colour palette's
+ *   "fabric-pink"…) → the same or the closest of the five; materials → the
+ *   fixed wool melton body and leather sleeves; gold / gunmetal snaps →
+ *   silver / black.
  * - Embroidery: one design per fixed zone, centred in it. A design on a
  *   removed zone moves to its nearest zone (Upper Back → Main Back; Centre
  *   Chest → a free chest zone, else Main Back); free-placement offsets,
@@ -54,22 +57,23 @@ export function migrateConfig(saved: Partial<JacketConfig> | null | undefined): 
   const raw = (saved && typeof saved === "object" ? saved : {}) as Partial<JacketConfig>;
   let changed = false;
 
-  const materials = { ...base.materials, ...raw.materials };
-  for (const zone of ["body", "sleeves"] as const) {
-    if (!MATERIALS.some((m) => m.id === materials[zone])) {
-      materials[zone] = base.materials[zone];
-      changed = true;
-    }
-  }
-
-  const colours = { ...base.colours, ...raw.colours };
-  for (const zone of ["body", "sleeves", "trim"] as ColourZone[]) {
-    const palette = paletteFor(zone === "trim" ? "rib" : materials[zone]);
-    if (!palette.some((c) => c.id === colours[zone])) {
-      colours[zone] = matchColour(colours[zone], palette).id;
-      changed = true;
-    }
-  }
+  const choices = normalizeChoices({
+    colours: { ...base.colours, ...raw.colours },
+    materials: { ...base.materials, ...raw.materials },
+    buttons: raw.buttons ?? base.buttons,
+  });
+  const { materials } = choices;
+  // Ids no catalog ever had (a damaged draft): the default colour / finish.
+  const colours = { ...choices.colours };
+  for (const zone of ["body", "sleeves", "trim"] as const)
+    if (!paletteFor(zone === "trim" ? "rib" : materials[zone]).some((c) => c.id === colours[zone])) colours[zone] = base.colours[zone];
+  const buttons = BUTTON_FINISHES.some((b) => b.id === choices.buttons) ? choices.buttons : base.buttons;
+  if (
+    raw.buttons !== buttons ||
+    (["body", "sleeves"] as const).some((z) => raw.materials?.[z] !== materials[z]) ||
+    (["body", "sleeves", "trim"] as const).some((z) => raw.colours?.[z] !== colours[z])
+  )
+    changed = true;
 
   let size = raw.size ?? null;
   if (size !== null && !SIZES.includes(size)) {
@@ -129,7 +133,7 @@ export function migrateConfig(saved: Partial<JacketConfig> | null | undefined): 
     });
 
   return {
-    config: { ...base, ...raw, materials, colours, size, fit, embroidery },
+    config: { ...base, ...raw, materials, colours, buttons, size, fit, embroidery },
     changed,
     unplaced,
   };

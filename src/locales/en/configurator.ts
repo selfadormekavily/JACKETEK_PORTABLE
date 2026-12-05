@@ -25,8 +25,8 @@ const configurator = {
     previousAreaAria: "Previous area: {zone}",
     areaOf: "Area {n} of {total}",
     prompts: {
-      body: "Choose the colour and material of the body.",
-      sleeves: "Choose the colour and material of the sleeves.",
+      body: "Choose the colour of the wool melton body.",
+      sleeves: "Choose the colour of the leather sleeves.",
       trim: "The collar, cuffs and waistband rib.",
       closure: "The snap finish, and an optional hidden zipper.",
       embroidery: "Pick an area, then add a design or text.",
@@ -60,7 +60,7 @@ const configurator = {
     gestureHint: "Drag to rotate · Pinch to zoom · Two fingers to move",
     gestureHelp: "How to move the jacket",
     chip: {
-      felt: { material: "Cotton fabric", finish: "Matte finish" },
+      felt: { material: "Wool melton", finish: "Matte finish" },
       leather: { material: "Leather", finish: "Soft sheen" },
       madeToOrder: "Made to order",
     },
@@ -75,6 +75,7 @@ const configurator = {
   material: {
     bodyLabel: "Body material",
     sleevesLabel: "Sleeve material",
+    fixed: "Standard on every JACKETEK",
   },
   closure: {
     buttons: "Buttons",
@@ -110,6 +111,11 @@ const configurator = {
       hint: "Tap an area here or on the jacket.",
       filled: "{zone} — has a design",
       sleevePart: { upper: "Upper", middle: "Middle", lower: "Lower" },
+    },
+    price: {
+      free: "Free",
+      addsAria: "adds {amount} IQD",
+      note: "Chest and back are included. On the sleeves, upper (and right middle) are free; the others add 10,000 IQD each, only if you use them.",
     },
     replace: "Replace",
     preparing: "Preparing…",
@@ -230,6 +236,8 @@ const configurator = {
     none: "None",
     edit: "Edit",
     editAria: "Edit {label}",
+    price: "Price",
+    groupNote: "In a group order of {min}+ jackets, the base price per jacket is",
     size: "Size",
     sizeSelect: "Select",
     fit: "Fit",

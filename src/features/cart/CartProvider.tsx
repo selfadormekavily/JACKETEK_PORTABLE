@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { CartContext, type CartContextValue } from "./context";
-import { PRICING } from "./pricing";
+import { normalizeChoices } from "@/features/configurator/model/config";
+import { priceJacket } from "./pricing";
 import { MAX_QUANTITY, PRODUCT, type CartItem } from "./types";
 
 const STORAGE_KEY = "jacketek-cart-v1";
@@ -14,10 +15,20 @@ function load(): CartItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const items = raw ? (JSON.parse(raw) as CartItem[]) : [];
-    return Array.isArray(items) ? items : [];
+    // Lines saved before today's choices and prices: brought to the offered
+    // options (fixed materials, the five colours, black / silver snaps) and
+    // re-priced, so the cart shows exactly what will be ordered.
+    return Array.isArray(items) ? items.map(current) : [];
   } catch {
     return [];
   }
+}
+
+/** A cart line with today's choices and its price from the pricing rules (individual basis). */
+function current(item: CartItem): CartItem {
+  const config = item.config && typeof item.config === "object" ? normalizeChoices(item.config) : item.config;
+  const unitPrice = priceJacket(config, "individual").unitPrice;
+  return config === item.config && unitPrice === item.unitPrice ? item : { ...item, config, unitPrice };
 }
 
 function save(items: CartItem[]) {
@@ -53,7 +64,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
         // A deep copy: later edits in the configurator never change it.
         config: structuredClone(config),
         quantity: 1,
-        unitPrice: PRICING.jacketPrice,
+        unitPrice: priceJacket(config, "individual").unitPrice,
         preview,
         addedAt: new Date().toISOString(),
       },

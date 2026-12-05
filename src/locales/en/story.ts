@@ -23,7 +23,7 @@ const story = {
     body: "Graduation is <em>a moment worth keeping</em>. Jacketek creates custom jackets designed around the people, memories and identity of each class.",
     cta: "Discover the craft",
     spec: {
-      wool: "Cotton fabric body",
+      wool: "Wool melton body",
       leather: "Leather sleeves",
       rib: "Rib knit trim",
       made: "Made to order",
@@ -33,15 +33,15 @@ const story = {
     eyebrow: "The jacket",
     headline: "<l1>Every detail,</l1> <a2>considered.</a2>",
     callout: {
-      wool: { title: "Cotton fabric body", detail: "Dense, soft cotton fabric with a matte finish." },
+      wool: { title: "Wool melton body", detail: "Dense, felted wool melton with a smooth matte finish." },
       leather: { title: "Leather sleeves", detail: "Supple leather that softens with wear." },
       fit: { title: "Baggy fit", detail: "One roomy, relaxed cut, in your size." },
       built: { title: "Built to last", detail: "Rib knit trims and pressed snaps." },
     },
-    footer: "Cotton fabric · Leather · Rib knit · Pressed snaps",
+    footer: "Wool melton · Leather · Rib knit · Pressed snaps",
     /** Phones: the callouts as a list. */
     compact: {
-      wool: { term: "Cotton fabric body", value: "Dense, soft cotton" },
+      wool: { term: "Wool melton body", value: "Dense, felted wool melton" },
       leather: { term: "Leather sleeves", value: "Softens with wear" },
       fit: { term: "Baggy fit", value: "Roomy, in your size" },
       built: { term: "Built to last", value: "Rib knit, pressed snaps" },

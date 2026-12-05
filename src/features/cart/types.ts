@@ -19,7 +19,7 @@ export type CartItem = {
   productName: string;
   config: JacketConfig;
   quantity: number;
-  /** Unit price when added (null while prices aren't configured). */
+  /** One jacket's price (base + embroidery surcharges), kept current from the pricing rules. */
   unitPrice: number | null;
   /** A small image of the jacket as designed (display only; not part of orders). */
   preview: string | null;
@@ -55,6 +55,8 @@ export type Order = {
     quantity: number;
     unitPrice: number | null;
     lineTotal: number | null;
+    /** How the server priced one jacket (orders placed before prices were set have none). */
+    priceBreakdown?: { basis: "individual" | "group"; base: number; surcharges: { placement: string; amount: number }[] };
     customization: JacketConfig;
   }[];
   pricing: {

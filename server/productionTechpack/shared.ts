@@ -5,7 +5,7 @@
  * in the Tech Pack are computed exactly as the live 3D jacket computes them
  * (EmbroideryLayer → zoneContent), the same rule the R2 master used (CHG-04).
  */
-import { BUTTON_FINISHES, FITS, MATERIALS, SIZES, THREADS, getColour } from "@/features/configurator/model/catalog";
+import { ALL_BUTTON_FINISHES, FITS, MATERIALS, SIZES, THREADS, getColour } from "@/features/configurator/model/catalog";
 import { EMBROIDERY_ZONES_BY_ID, LEGACY_ZONES, stitchGridSize, zoneContent } from "@/features/configurator/model/embroideryGeometry";
 import type { EmbroideryElement } from "@/features/configurator/model/types";
 
@@ -64,7 +64,7 @@ export const catalog = {
   },
   material: (id: string | null | undefined) => MATERIALS.find((m) => m.id === id)?.name ?? null,
   finish: (id: string | null | undefined) => {
-    const f = BUTTON_FINISHES.find((b) => b.id === id);
+    const f = ALL_BUTTON_FINISHES.find((b) => b.id === id);
     return f ? { id: f.id, name: f.name, hex: f.hex } : null;
   },
   fit: (id: string | null | undefined) => FITS.find((f) => f.id === id)?.name ?? null,

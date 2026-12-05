@@ -3,7 +3,9 @@ import Atmosphere from "@/components/Atmosphere";
 import Nav from "@/components/Nav";
 import Ltr from "@/i18n/Ltr";
 import { useI18n } from "@/i18n/useI18n";
-import { formatAmount } from "../pricing";
+import { useCatalogNames } from "@/i18n/useCatalogNames";
+import { getPlacement } from "@/features/configurator/model/catalog";
+import { formatIqd, type JacketPrice } from "../pricing";
 import { MAX_QUANTITY } from "../types";
 
 /**
@@ -82,13 +84,22 @@ export function DesignRows({ rows }: { rows: { label: string; value: string }[] 
 }
 
 /**
- * A price in the current language: the amount as "JOD 45.00" (Western
- * digits, isolated left-to-right inside Arabic), or "To be confirmed".
+ * A price in the current language: "100,000 IQD" in English, "100,000 د.ع"
+ * in Arabic (Western digits, isolated left-to-right; the currency follows
+ * in the reading direction), or "To be confirmed". `sign` prefixes a "+".
  */
-export function Price({ amount }: { amount: number | null }) {
+export function Price({ amount, sign = false }: { amount: number | null; sign?: boolean }) {
   const { t } = useI18n();
   if (amount === null) return <>{t("cart.price.tbc")}</>;
-  return <Ltr>{formatAmount(amount)}</Ltr>;
+  return (
+    <span className="whitespace-nowrap">
+      <Ltr>
+        {sign ? "+" : ""}
+        {formatIqd(amount)}
+      </Ltr>{" "}
+      {t("cart.price.currency")}
+    </span>
+  );
 }
 
 /** "−  1  +" with 44px touch targets (in RTL the row reads "+  1  −"). */
@@ -121,6 +132,44 @@ export function QuantityStepper({
         +
       </button>
     </div>
+  );
+}
+
+/**
+ * One jacket's price, line by line: the base (individual or group), each
+ * used surcharged embroidery zone by its customer-facing name, and the
+ * jacket's total — straight from the pricing rules (cart/pricing.ts).
+ */
+export function PriceBreakdown({ price, className = "" }: { price: JacketPrice; className?: string }) {
+  const { t } = useI18n();
+  const names = useCatalogNames();
+  const row = "flex items-baseline justify-between gap-4 py-2";
+  return (
+    <dl aria-label={t("cart.price.breakdownAria")} className={`jk-price-breakdown ${className}`} data-testid="price-breakdown">
+      <div className={row}>
+        <dt className="text-[13px] text-jk-muted">{t(price.basis === "group" ? "cart.price.groupBase" : "cart.price.base")}</dt>
+        <dd className="text-[13px] text-jk-ink">
+          <Price amount={price.base} />
+        </dd>
+      </div>
+      {price.surcharges.map((s) => {
+        const zone = getPlacement(s.placement);
+        return (
+          <div key={s.placement} className={row} data-testid={`surcharge-${s.placement}`}>
+            <dt className="text-[13px] text-jk-muted">{t("cart.price.zoneSurcharge", { zone: names.placement(zone.id, zone.name) })}</dt>
+            <dd className="text-[13px] text-jk-ink">
+              <Price amount={s.amount} sign />
+            </dd>
+          </div>
+        );
+      })}
+      <div className={`${row} border-t border-jk-rule`}>
+        <dt className="jk-label text-jk-ink">{t("cart.price.jacketTotal")}</dt>
+        <dd className="text-[15px] font-medium text-jk-ink" data-testid="jacket-total">
+          <Price amount={price.unitPrice} />
+        </dd>
+      </div>
+    </dl>
   );
 }
 

@@ -13,7 +13,7 @@
  */
 import {
   ALL_COLOURS,
-  BUTTON_FINISHES,
+  ALL_BUTTON_FINISHES,
   FITS,
   MATERIALS,
   THREADS,
@@ -281,7 +281,7 @@ export function orderToProductionOrder(order: Order, lineIndex = 0): ProductionO
   const trim = colour("trim", "TRIM_COLOR");
   const bodyMaterial = material("body", "BODY_MATERIAL");
   const sleeveMaterial = material("sleeves", "SLEEVE_MATERIAL");
-  const finish = BUTTON_FINISHES.find((b) => b.id === config.buttons);
+  const finish = ALL_BUTTON_FINISHES.find((b) => b.id === config.buttons);
   if (!finish) missing.push("SNAP_COLOR");
   if (typeof config.zipper !== "boolean") missing.push("ZIPPER");
   const fit = FITS.find((f) => f.id === config.fit);

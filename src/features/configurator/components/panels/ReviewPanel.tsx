@@ -17,6 +17,8 @@ import type { ColourwaySelection } from "../../model/types";
 import { useConfigurator } from "../../state/context";
 import type { StepId } from "../../state/steps";
 import { OptionGroup, SegmentedControl } from "../ui";
+import { PriceBreakdown, Price } from "@/features/cart/components/ui";
+import { GROUP_BASE_PRICE_IQD, GROUP_MINIMUM, priceJacket } from "@/features/cart/pricing";
 
 type Row = { key: string; label: string; value: ReactNode; step: StepId };
 
@@ -36,6 +38,7 @@ export default function ReviewPanel() {
   const names = useCatalogNames();
 
   const embroidery = getActiveEmbroidery(config);
+  const price = priceJacket(config, "individual");
   const fit = getFit(config.fit);
 
   const colourName = (id: string) => {
@@ -148,6 +151,13 @@ export default function ReviewPanel() {
           </div>
         ))}
       </dl>
+
+      <OptionGroup label={t("configurator.review.price")} value={<Price amount={price.unitPrice} />}>
+        <PriceBreakdown price={price} />
+        <p className="text-xs leading-[1.5] text-jk-muted" data-testid="review-group-note">
+          {t("configurator.review.groupNote", { min: GROUP_MINIMUM })} <Price amount={GROUP_BASE_PRICE_IQD} />
+        </p>
+      </OptionGroup>
 
       <OptionGroup
         label={t("configurator.review.size")}

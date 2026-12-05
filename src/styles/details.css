@@ -448,3 +448,269 @@ html {
     height: calc(44px / var(--u, 1));
   }
 }
+
+/* ==================== Group price + delivery (GroupOffer) ====================
+   After the story: the group price is the page's largest number (Anton,
+   oxblood), its 8+ condition a stitched varsity patch, the delivery
+   journey a dashed thread between three stops, the individual price
+   quietly last. Cream studio, navy type — the site's own system. */
+.jk-offer {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(72px, 10vw, 140px) clamp(20px, 5vw, 56px);
+  border-bottom: 1px dashed rgb(var(--brand-navy) / 0.18);
+}
+.jk-offer__inner {
+  position: relative;
+  display: grid;
+  max-width: 1180px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    "price delivery"
+    "foot  foot";
+  gap: clamp(40px, 6vw, 88px) clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.jk-offer__inner > :nth-child(1) { grid-area: price; }
+.jk-offer__inner > :nth-child(2) { grid-area: delivery; }
+.jk-offer__inner > :nth-child(3) { grid-area: foot; }
+@media (max-width: 899.98px) {
+  .jk-offer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "price" "delivery" "foot";
+  }
+}
+
+.jk-offer__figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 clamp(10px, 1.4vw, 18px);
+  margin-top: 18px;
+  color: rgb(var(--brand-oxblood));
+}
+.jk-offer__amount {
+  font-family: var(--font-display);
+  font-size: clamp(76px, 13vw, 176px);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+}
+.jk-offer__currency {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 48px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.jk-offer__per {
+  margin-top: 14px;
+  color: rgb(var(--t-head));
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* The condition: a chenille-style patch — oxblood felt, cream stitch inside its edge. */
+.jk-offer__condition {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+.jk-offer__patch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 9999px;
+  background: rgb(var(--brand-oxblood));
+  box-shadow: 0 14px 24px -16px rgb(var(--brand-navy-deep) / 0.7);
+  color: rgb(var(--brand-cream));
+  transform: rotate(-6deg);
+}
+.jk-offer__patch::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed rgb(var(--brand-cream) / 0.85);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.jk-offer__patch-num {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 0.9;
+}
+.jk-offer__patch-label {
+  max-width: 76px;
+  margin-top: 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+.jk-offer__condition-text {
+  max-width: 34ch;
+  color: rgb(var(--t-muted));
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Delivery: a raised cream card, the journey along a dashed thread. */
+.jk-offer__delivery {
+  position: relative;
+  padding: clamp(24px, 3vw, 36px);
+  background: rgb(var(--brand-cream-raised) / 0.75);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--brand-navy) / 0.14),
+    0 24px 40px -32px rgb(var(--brand-navy-deep) / 0.55);
+}
+.jk-offer__delivery::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgb(var(--brand-navy) / 0.2);
+  pointer-events: none;
+}
+.jk-offer__duration {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  color: rgb(var(--t-head));
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.jk-offer__approx {
+  color: rgb(var(--brand-crimson));
+  font-size: 0.7em;
+}
+.jk-offer__journey {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 28px;
+}
+/* The thread between the stops (through the icons' centres). */
+.jk-offer__journey::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  inset-inline: 16.6%;
+  border-top: 2px dashed rgb(var(--brand-crimson) / 0.6);
+}
+.jk-offer__stop {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.jk-offer__icon {
+  position: relative;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 9999px;
+  background: rgb(var(--brand-cream-raised));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--brand-navy) / 0.85);
+  color: rgb(var(--brand-navy));
+}
+.jk-offer__stop:last-child .jk-offer__icon {
+  background: rgb(var(--brand-navy));
+  box-shadow: none;
+  color: rgb(var(--brand-cream));
+}
+.jk-offer__stop-name {
+  color: rgb(var(--t-head));
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.jk-offer__note {
+  margin-top: 22px;
+  color: rgb(var(--t-muted));
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+/* The thread draws itself in once, left to right (or right to left). */
+@media (prefers-reduced-motion: no-preference) {
+  .jk-offer__journey::before {
+    transform-origin: left center;
+    animation: jk-offer-thread 1.6s var(--ease-out-expo, ease-out) both 0.3s;
+  }
+  [dir="rtl"] .jk-offer__journey::before {
+    transform-origin: right center;
+  }
+}
+@keyframes jk-offer-thread {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.jk-offer__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(var(--brand-navy) / 0.85);
+}
+.jk-offer__individual {
+  color: rgb(var(--t-muted));
+  font-size: 14px;
+  line-height: 1.5;
+}
+.jk-offer__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+.jk-offer__link {
+  color: rgb(var(--t-head));
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-underline-offset: 6px;
+  text-transform: uppercase;
+}
+.jk-offer__link:hover {
+  color: rgb(var(--brand-crimson));
+}
+@media (max-width: 479.98px) {
+  .jk-offer__condition {
+    align-items: flex-start;
+  }
+  .jk-offer__patch {
+    width: 88px;
+    height: 88px;
+  }
+  .jk-offer__patch-num {
+    font-size: 32px;
+  }
+  .jk-offer__ctas,
+  .jk-offer__ctas .jk-btn-primary {
+    width: 100%;
+  }
+}

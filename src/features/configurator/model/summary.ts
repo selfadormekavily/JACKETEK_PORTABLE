@@ -1,4 +1,4 @@
-import { ALL_COLOURS, BUTTON_FINISHES, FITS, getColour, getMaterial, MATERIALS, PLACEMENTS, THREADS } from "./catalog";
+import { ALL_BUTTON_FINISHES, ALL_COLOURS, FITS, getColour, getMaterial, MATERIALS, PLACEMENTS, THREADS } from "./catalog";
 import { contentAspect, getActiveEmbroidery } from "./config";
 import { clampInZone, LEGACY_ZONES } from "./embroideryGeometry";
 import type { EmbroideryElement, JacketConfig } from "./types";
@@ -19,7 +19,7 @@ export function describeDesign(config: JacketConfig): { title: string; fields: D
     return { label, value: c ? `${c.name} (${c.hex})` : `Unknown (${id})`, hex: c?.hex };
   };
   const material = (label: string, id: string) => ({ label, value: lookup(MATERIALS, id)?.name ?? `Unknown (${id})` });
-  const finish = lookup(BUTTON_FINISHES, config.buttons);
+  const finish = lookup(ALL_BUTTON_FINISHES, config.buttons);
   const fit = lookup(FITS, config.fit);
   return [
     {

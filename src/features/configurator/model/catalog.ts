@@ -7,6 +7,7 @@ import type {
   PlacementId,
   SizeId,
   MaterialId,
+  MaterialZone,
   ThreadId,
 } from "./types";
 import { EMBROIDERY_ZONE_LIST, EMBROIDERY_ZONES_BY_ID, type EmbroideryZone } from "./embroideryGeometry";
@@ -24,13 +25,33 @@ export type ColourMaterial = "fabric" | "leather";
 export type ColourOption = { id: ColourId; name: string; hex: string; material?: ColourMaterial };
 
 /**
- * THE jacket palette — one list for felt and leather, and for the body,
- * sleeves and trim alike. Each colour has a shade per material: the felt
- * (and rib knit) dye and the leather dye, so the same name looks right on
- * either. Ids are stable (stored in designs and orders): `fabric-<id>` /
- * `leather-<id>`; names show via catalog.palette.<id>.
+ * THE jacket palette — the five colours offered for the body (wool melton),
+ * the sleeves (leather) and the rib trim alike. One list: every part reads
+ * its swatches from here. Ids are stable (stored in designs and orders as
+ * `fabric-<id>` / `leather-<id>`); names show via catalog.palette.<id>.
+ *
+ * Dark Navy is the configurator's previous canonical navy (#172E70, the old
+ * PALETTE "navy") made 20 % darker (each channel × 0.8 → #12255A).
  */
-export const PALETTE: readonly { id: string; name: string; felt: string; leather: string }[] = [
+export const JACKET_COLOURS: readonly { id: string; name: string; hex: string }[] = [
+  { id: "burgundy", name: "Burgundy", hex: "#780000" },
+  { id: "dark-navy", name: "Dark Navy", hex: "#12255A" },
+  { id: "black", name: "Black", hex: "#111111" },
+  { id: "gray", name: "Gray", hex: "#6B6B6B" },
+  { id: "soya-milk", name: "Soya Milk", hex: "#F1E9DA" },
+];
+
+/** Every part takes one colour from the same five: the shade is the same in felt and leather. */
+export const PALETTE: readonly { id: string; name: string; felt: string; leather: string }[] = JACKET_COLOURS.map(
+  ({ id, name, hex }) => ({ id, name, felt: hex, leather: hex })
+);
+
+/**
+ * The palette before the fixed five colours. No longer offered: kept only so
+ * designs, cart items and orders saved with it keep resolving (cart, admin,
+ * production sheet), and as the source of the embroidery thread colours.
+ */
+export const LEGACY_PALETTE: readonly { id: string; name: string; felt: string; leather: string }[] = [
   { id: "pink", name: "Pink", felt: "#B88791", leather: "#B88791" },
   { id: "black", name: "Black", felt: "#171717", leather: "#111111" },
   { id: "purple", name: "Purple", felt: "#5B5B9A", leather: "#5B5B9A" },
@@ -65,6 +86,20 @@ export const LEATHER_COLOURS: readonly ColourOption[] = PALETTE.map(({ id, name,
   material: "leather",
 }));
 
+/** Legacy palette colours (resolution only — never offered). Ids that are also in PALETTE resolve to PALETTE's. */
+const LEGACY_FABRIC_COLOURS: readonly ColourOption[] = LEGACY_PALETTE.map(({ id, name, felt }) => ({
+  id: `fabric-${id}`,
+  name,
+  hex: felt,
+  material: "fabric",
+}));
+const LEGACY_LEATHER_COLOURS: readonly ColourOption[] = LEGACY_PALETTE.map(({ id, name, leather }) => ({
+  id: `leather-${id}`,
+  name,
+  hex: leather,
+  material: "leather",
+}));
+
 /** The palette a part is coloured from: leather's, or felt's (felt and rib trim). */
 export const paletteFor = (material: MaterialId | "rib"): readonly ColourOption[] =>
   material === "leather" ? LEATHER_COLOURS : FABRIC_COLOURS;
@@ -92,7 +127,7 @@ export type ThreadOption = { id: ThreadId; name: string; hex: string };
 
 /** A thread in one of the jacket palette's colours: the palette's id, name and (felt) shade. */
 const paletteThread = (id: string): ThreadOption => {
-  const p = PALETTE.find((c) => c.id === id)!;
+  const p = LEGACY_PALETTE.find((c) => c.id === id)!;
   return { id: p.id, name: p.name, hex: p.felt };
 };
 
@@ -136,21 +171,39 @@ export const ZONES: readonly ZoneOption[] = [
 
 export type MaterialOption = { id: MaterialId; name: string; description: string };
 
-/** Materials offered for the body and the sleeves (chosen separately). */
+/**
+ * The jacket's materials. Neither is a customer choice any more: the body is
+ * always wool melton (جوخ; id "felt", kept for stored designs) and the sleeves
+ * always leather — see FIXED_MATERIALS. The list stays so stored designs and
+ * orders resolve their material names.
+ */
 export const MATERIALS: readonly MaterialOption[] = [
   { id: "leather", name: "Leather", description: "Structured leather with a soft, natural sheen." },
-  { id: "felt", name: "Cotton Fabric", description: "Dense, soft cotton fabric with a matte finish." },
+  { id: "felt", name: "Wool Melton", description: "Dense, felted wool melton with a smooth matte finish." },
 ];
+
+/** The fixed material of each part: wool melton body, leather sleeves. */
+export const FIXED_MATERIALS: Readonly<Record<MaterialZone, MaterialId>> = { body: "felt", sleeves: "leather" };
 
 export type ButtonFinishOption = { id: HardwareFinish; name: string; hex: string };
 
-/** Snap finishes (applied to the jacket's own snap meshes). */
+/** Snap finishes offered (applied to the jacket's own snap meshes): black and silver only. */
 export const BUTTON_FINISHES: readonly ButtonFinishOption[] = [
   { id: "black", name: "Black", hex: "#1c1c1f" },
   { id: "silver", name: "Silver", hex: "#c9cbcd" },
+];
+
+/** Every finish a stored design may hold: the offered ones, then those no longer offered (resolution only). */
+export const ALL_BUTTON_FINISHES: readonly ButtonFinishOption[] = [
+  ...BUTTON_FINISHES,
   { id: "gold", name: "Gold", hex: "#c09a5c" },
   { id: "gunmetal", name: "Gunmetal", hex: "#55585e" },
 ];
+
+/** A finish no longer offered → the offered one closest in look (gold → silver, gunmetal → black). */
+const LEGACY_FINISH: Record<string, HardwareFinish> = { gold: "silver", gunmetal: "black" };
+export const offeredButtonFinish = (id: string): HardwareFinish =>
+  (Object.prototype.hasOwnProperty.call(LEGACY_FINISH, id) ? LEGACY_FINISH[id] : id) as HardwareFinish;
 
 /**
  * The hidden zipper (beneath the snap placket) — set aside for now: its
@@ -160,7 +213,7 @@ export const BUTTON_FINISHES: readonly ButtonFinishOption[] = [
 export const ZIPPER_ENABLED = false;
 
 export const getButtonFinish = (id: HardwareFinish) =>
-  BUTTON_FINISHES.find((b) => b.id === id) ?? BUTTON_FINISHES[1];
+  ALL_BUTTON_FINISHES.find((b) => b.id === id) ?? BUTTON_FINISHES[1];
 
 /**
  * The ten fixed embroidery zones — defined once, with their boxes, places
@@ -199,13 +252,37 @@ export const CAMERA_VIEWS: readonly { id: CameraView; name: string }[] = [
 // Lookup helpers. Fall back to the first entry so a stale/unknown id
 // (e.g. from a future saved design) never crashes the UI.
 /** Every colour a design may hold (both palettes, then the original one). */
-export const ALL_COLOURS: readonly ColourOption[] = [...FABRIC_COLOURS, ...LEATHER_COLOURS, ...COLOURS];
+export const ALL_COLOURS: readonly ColourOption[] = [
+  ...FABRIC_COLOURS,
+  ...LEATHER_COLOURS,
+  ...LEGACY_FABRIC_COLOURS.filter((c) => !FABRIC_COLOURS.some((f) => f.id === c.id)),
+  ...LEGACY_LEATHER_COLOURS.filter((c) => !LEATHER_COLOURS.some((f) => f.id === c.id)),
+  ...COLOURS,
+];
 
 export const getColour = (id: ColourId) =>
   ALL_COLOURS.find((c) => c.id === id) ?? FABRIC_COLOURS[0];
 
-/** The original palette's colours that kept their id in PALETTE under another name ("grey" → "gray"…). */
-const ORIGINAL_TO_PALETTE: Record<string, string> = { ivory: "white", grey: "gray", camel: "beige" };
+/**
+ * Retired colours → the PALETTE colour that replaces them (the original
+ * single palette's ids, and the previous 16-colour palette's). Anything not
+ * listed falls back to the closest of the five as seen.
+ */
+const ORIGINAL_TO_PALETTE: Record<string, string> = {
+  ivory: "soya-milk",
+  white: "soya-milk",
+  beige: "soya-milk",
+  camel: "soya-milk",
+  grey: "gray",
+  "light-gray": "gray",
+  navy: "dark-navy",
+  royal: "dark-navy",
+  purple: "dark-navy",
+  red: "burgundy",
+  pink: "burgundy",
+  "dark-brown": "burgundy",
+  brown: "burgundy",
+};
 
 /** sRGB hex → CIE Lab (D65): distances there follow how different colours look. */
 function hexLab(hex: string): [number, number, number] {
@@ -236,7 +313,8 @@ export function colourDistance(a: string, b: string) {
 export function matchColour(id: ColourId, palette: readonly ColourOption[]): ColourOption {
   const current = getColour(id);
   if (palette.some((c) => c.id === current.id)) return current;
-  const base = paletteBaseId(current.id) ?? ORIGINAL_TO_PALETTE[current.id] ?? current.id;
+  const own = paletteBaseId(current.id) ?? current.id;
+  const base = ORIGINAL_TO_PALETTE[own] ?? own;
   const same = palette.find((c) => paletteBaseId(c.id) === base) ?? palette.find((c) => c.name === current.name);
   if (same) return same;
   const [l, a, b] = hexLab(current.hex);
