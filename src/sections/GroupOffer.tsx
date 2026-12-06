@@ -19,7 +19,7 @@ const STEPS = ["order", "production", "delivery"] as const;
 export default function GroupOffer() {
   const { t } = useI18n();
   return (
-    <section className="jk-offer jk-home" aria-labelledby="offer-title" data-testid="group-offer">
+    <section id="offer" className="jk-offer jk-home" aria-labelledby="offer-title" data-testid="group-offer">
       <Atmosphere className="jk-atmos--page absolute inset-0" />
       <div className="jk-offer__inner">
         <Reveal>
@@ -65,13 +65,15 @@ export default function GroupOffer() {
 
         <Reveal delayMs={220}>
           <div className="jk-offer__foot">
-            <p className="jk-offer__individual" data-testid="offer-individual">
-              <span>{t("offer.individual")}</span>{" "}
-              <span className="whitespace-nowrap">
-                <Ltr>{formatIqd(INDIVIDUAL_BASE_PRICE_IQD)}</Ltr> {t("cart.price.currency")}
-              </span>{" "}
-              <span>{t("offer.individualPer")}</span>
-            </p>
+            {/* The second choice: clearly readable, a step below the group price. */}
+            <div className="jk-offer__solo" data-testid="offer-individual">
+              <p className="jk-offer__solo-label">{t("offer.individual")}</p>
+              <p className="jk-offer__solo-figure">
+                <Ltr className="jk-offer__solo-amount">{formatIqd(INDIVIDUAL_BASE_PRICE_IQD)}</Ltr>
+                <span className="jk-offer__solo-currency">{t("cart.price.currency")}</span>
+                <span className="jk-offer__solo-per">{t("offer.individualPer")}</span>
+              </p>
+            </div>
             <div className="jk-offer__ctas">
               <Link to={ROUTES.design} className="jk-btn-primary">
                 {t("offer.ctaDesign")}

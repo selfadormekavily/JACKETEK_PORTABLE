@@ -1,4 +1,7 @@
 import type { JacketConfig } from "@/features/configurator";
+import type { PaymentMethod, PaymentStatus } from "./payment";
+
+export type { PaymentMethod, PaymentStatus } from "./payment";
 
 /** The one product sold today. */
 export const PRODUCT = { id: "graduation-jacket", name: "Graduation Jacket" } as const;
@@ -26,11 +29,12 @@ export type CartItem = {
   addedAt: string;
 };
 
-export type PaymentMethod = "cod" | "card";
-
 export type CustomerDetails = {
   fullName: string;
+  /** Primary phone (E.164 once the server has checked it). */
   phone: string;
+  /** Alternative phone — required on orders placed since deposits (2026-12). */
+  phoneAlt?: string;
 };
 
 export type DeliveryDetails = {
@@ -64,12 +68,34 @@ export type Order = {
     subtotal: number | null;
     delivery: number | null;
     total: number | null;
+    /** The 50 % deposit and what's left after it (orders since deposits). */
+    deposit?: number;
+    remaining?: number;
   };
   customer: CustomerDetails;
   delivery: DeliveryDetails;
-  payment: {
-    method: PaymentMethod;
-    /** Cash on delivery is collected later; card would be set by the provider. */
-    status: "due-on-delivery" | "pending";
-  };
+  payment: OrderPayment;
+};
+
+/**
+ * How an order is being paid. Orders placed before deposits have
+ * { method: "cod" | "card", status: "due-on-delivery" | "pending" }.
+ */
+export type OrderPayment = {
+  method: PaymentMethod | "cod" | "card";
+  status: PaymentStatus | "due-on-delivery" | "pending";
+  /** Cash: the payment point ("Book Center"). */
+  location?: string | null;
+  depositRequired?: number;
+  depositReceived?: number;
+  /** total − confirmed payments. */
+  balance?: number;
+  submittedAt?: string;
+  depositConfirmedAt?: string | null;
+  reviewedAt?: string | null;
+  reviewedBy?: string | null;
+  rejectionReason?: string | null;
+  /** The redeemed cash code's record (never the code itself). */
+  cashCode?: { id: string; status: string; redeemedAt?: string | null } | null;
+  receipt?: { id: string; uploadedAt: string; mimeType: string; bytes: number } | null;
 };

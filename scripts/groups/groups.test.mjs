@@ -955,20 +955,22 @@ describe("group orders API", () => {
       const config = textOnly();
       const order = {
         items: [{ productId: "graduation-jacket", productName: "Graduation Jacket", size: "M", quantity: 2, unitPrice: null, lineTotal: null, customization: config }],
-        customer: { fullName: "Regression Test", phone: "+962791234567" },
+        customer: { fullName: "Regression Test", phone: "+962791234567", phoneAlt: "07701234567" },
         delivery: { city: "Amman", area: "Abdoun", address: "Street 1, Building 2", notes: "" },
-        payment: { method: "cod", status: "due-on-delivery" },
+        payment: { method: "QI_CARD_TRANSFER", receipt: { dataUrl: png(40, 30, [240, 240, 240]) } },
       };
       const placed = await fetch(`${server.base}/api/orders`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order) });
       assert.equal(placed.status, 201);
       const { order: stored } = await placed.json();
       assert.match(stored.id, /^JK-\d{6}-[A-Z0-9]{4}$/);
       assert.equal(stored.status, "pending");
-      // Priced by the server (individual base, 2 jackets); delivery not set yet.
-      assert.deepEqual(stored.pricing, { currency: "IQD", subtotal: 200000, delivery: null, total: null });
+      // Priced by the server (individual base, 2 jackets) + 5,000 delivery; 50 % deposit.
+      assert.deepEqual(stored.pricing, { currency: "IQD", subtotal: 200000, delivery: 5000, total: 205000, deposit: 102500, remaining: 102500 });
       assert.equal(stored.items[0].unitPrice, 100000);
       assert.equal(stored.items[0].lineTotal, 200000);
-      assert.deepEqual(stored.payment, { method: "cod", status: "due-on-delivery" });
+      assert.equal(stored.payment.method, "QI_CARD_TRANSFER");
+      assert.equal(stored.payment.status, "DEPOSIT_PENDING");
+      assert.equal(stored.customer.phoneAlt, "+9647701234567");
       // Stored with today's choices: retired colours / gold snaps → their replacements; materials fixed.
       const S = await loadShared();
       const normalized = S.normalizeChoices(config);
@@ -1008,6 +1010,8 @@ describe("group orders API", () => {
       const row = db.prepare("SELECT user_id, group_order_id FROM orders WHERE id = ?").get(stored.id);
       db.close();
       assert.deepEqual({ ...row }, { user_id: null, group_order_id: null });
+      // Orders placed before deposits existed keep their original payment record (not rewritten).
+      assert.equal((await loadShared()).DELIVERY_FEE_IQD, 5000);
     });
 
     test("accounts: session, log-out and log-in still work", async () => {
@@ -1069,7 +1073,7 @@ const tables = (file) => {
   db.close();
   return { names, migrations, orderColumns };
 };
-const EXPECTED = [{ version: 1, name: "orders-owner-columns" }, { version: 2, name: "group-orders" }, { version: 3, name: "group-item-summaries" }];
+const EXPECTED = [{ version: 1, name: "orders-owner-columns" }, { version: 2, name: "group-orders" }, { version: 3, name: "group-item-summaries" }, { version: 4, name: "deposits-payments-support" }];
 
 // ---------------------------------------------------------------------------
 // Shared code (server/tsModule.mjs) when esbuild's helper process has died
@@ -1138,7 +1142,8 @@ describe("database migrations", () => {
     await s.stop();
     const t = tables(join(dir, "jacketek.db"));
     assert.deepEqual(t.migrations, EXPECTED);
-    for (const name of ["orders", "users", "group_orders", "group_members", "group_items", "group_events", "schema_migrations"]) assert.ok(t.names.includes(name), name);
+    for (const name of ["orders", "users", "group_orders", "group_members", "group_items", "group_events", "schema_migrations", "payment_codes", "payment_receipts", "payment_transactions", "support_threads", "support_messages"]) assert.ok(t.names.includes(name), name);
+    for (const column of ["phone_alt", "deposit_required", "balance_remaining", "payment_code_id", "payment_receipt_id", "payment_reviewed_by"]) assert.ok(t.orderColumns.includes(column), column);
     assert.ok(t.orderColumns.includes("user_id") && t.orderColumns.includes("group_order_id"));
     assert.ok(!existsSync(join(dir, "backups")), "nothing to back up");
     rmSync(dir, { recursive: true, force: true });
@@ -1156,6 +1161,10 @@ describe("database migrations", () => {
     const read = await (await fetch(`${s.base}/api/admin/orders/${order.id}`, { headers: { Cookie: admin } })).json();
     assert.deepEqual(read.order.items[0].customization, order.items[0].customization);
     assert.equal(read.order.customer.fullName, "Old Customer");
+    // Placed before deposits: its payment record and prices are shown exactly as stored (not rewritten).
+    assert.deepEqual(read.order.payment, order.payment);
+    assert.deepEqual(read.order.pricing, order.pricing);
+    assert.deepEqual(read.transactions, []);
     await s.stop();
 
     const t = tables(join(dir, "jacketek.db"));

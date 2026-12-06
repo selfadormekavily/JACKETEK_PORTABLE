@@ -13,9 +13,9 @@ const hero: Messages<typeof en> = {
   wordmarkAlt: "JACKETEK",
   headline: "جاكيت تخرّجك، <accent>يتصمّم على ذوقك.</accent>",
   lede: "جوخ، جلد، واسمك مطرّز بخيط بارز — إنت تصمّمه، وإحنا نسوّيه بالطلب لدفعتك.",
-  cta: "يلا صمّم جاكيتك",
+  discover: "اكتشف أكثر",
+  discoverAria: "انزل تحت حتى تشوف الأسعار ووقت التوصيل",
   preparingJacket: "دنجهّز جاكيتك",
-  scrollCue: "[ نزّل واكتشف ]",
   jacketName: "الفارسيتي — 01",
   colourwayAria: "الألوان",
   colourway: {

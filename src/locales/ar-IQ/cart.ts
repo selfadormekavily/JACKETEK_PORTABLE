@@ -55,7 +55,7 @@ const cart: Messages<typeof en> = {
   },
   price: {
     subtotal: "المجموع الفرعي",
-    delivery: "التوصيل",
+    delivery: "رسوم التوصيل",
     total: "المجموع الكلي",
     tbc: "يتأكّد لاحقاً",
     currency: "د.ع",
@@ -64,6 +64,7 @@ const cart: Messages<typeof en> = {
     groupBase: "سعر الجاكيت بالطلب الجماعي",
     zoneSurcharge: "تطريز {zone}",
     jacketTotal: "سعر الجاكيت الكلي",
+    orderTotal: "إجمالي الطلب",
     each: "للقطعة",
   },
   progress: {

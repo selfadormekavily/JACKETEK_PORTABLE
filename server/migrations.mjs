@@ -142,6 +142,91 @@ export const MIGRATIONS = [
         }
       }
     },
+  },  {
+    version: 4,
+    name: "deposits-payments-support",
+    // Deposit payments (server/payments.mjs) and customer support chat
+    // (server/support.mjs). Orders gain nullable payment columns — the
+    // authoritative payment state; orders placed before keep NULLs and their
+    // original "cod / due-on-delivery" record. Money moves are rows in
+    // payment_transactions (the ledger); cash codes are stored as keyed hashes
+    // only; receipt images live in <DATA_DIR>/payment-receipts/, never public.
+    up() {
+      addColumn("orders", "phone_alt", "TEXT");
+      addColumn("orders", "deposit_required", "REAL");
+      addColumn("orders", "balance_remaining", "REAL");
+      addColumn("orders", "deposit_received", "REAL");
+      addColumn("orders", "payment_location", "TEXT");
+      addColumn("orders", "payment_code_id", "TEXT");
+      addColumn("orders", "payment_receipt_id", "TEXT");
+      addColumn("orders", "payment_submitted_at", "TEXT");
+      addColumn("orders", "deposit_confirmed_at", "TEXT");
+      addColumn("orders", "payment_reviewed_at", "TEXT");
+      addColumn("orders", "payment_reviewed_by", "TEXT");
+      addColumn("orders", "payment_rejection_reason", "TEXT");
+      db.exec(`
+        CREATE INDEX IF NOT EXISTS orders_payment_status ON orders(payment_status);
+        CREATE TABLE IF NOT EXISTS payment_codes (
+          id                TEXT PRIMARY KEY,
+          code_hash         TEXT NOT NULL UNIQUE,
+          batch_id          TEXT NOT NULL,
+          status            TEXT NOT NULL CHECK (status IN ('AVAILABLE', 'REDEEMED', 'VOID')),
+          created_at        TEXT NOT NULL,
+          redeemed_at       TEXT,
+          redeemed_order_id TEXT REFERENCES orders(id),
+          voided_at         TEXT
+        );
+        CREATE INDEX IF NOT EXISTS payment_codes_batch ON payment_codes(batch_id, status);
+        CREATE TABLE IF NOT EXISTS payment_receipts (
+          id          TEXT PRIMARY KEY,
+          order_id    TEXT NOT NULL REFERENCES orders(id),
+          user_id     TEXT,
+          method      TEXT NOT NULL,
+          amount_iqd  INTEGER NOT NULL,
+          mime_type   TEXT NOT NULL,
+          bytes       INTEGER NOT NULL,
+          sha256      TEXT NOT NULL,
+          file_name   TEXT NOT NULL,
+          uploaded_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS payment_receipts_order ON payment_receipts(order_id);
+        CREATE TABLE IF NOT EXISTS payment_transactions (
+          id           TEXT PRIMARY KEY,
+          order_id     TEXT NOT NULL REFERENCES orders(id),
+          type         TEXT NOT NULL CHECK (type IN ('DEPOSIT', 'BALANCE_PAYMENT', 'REFUND')),
+          method       TEXT NOT NULL,
+          amount_iqd   INTEGER NOT NULL CHECK (amount_iqd >= 0),
+          status       TEXT NOT NULL CHECK (status IN ('PENDING', 'CONFIRMED', 'REJECTED', 'REFUNDED')),
+          created_at   TEXT NOT NULL,
+          confirmed_at TEXT,
+          reference    TEXT,
+          notes        TEXT,
+          actor        TEXT
+        );
+        CREATE INDEX IF NOT EXISTS payment_transactions_order ON payment_transactions(order_id, created_at);
+        CREATE TABLE IF NOT EXISTS support_threads (
+          id              TEXT PRIMARY KEY,
+          owner_key       TEXT NOT NULL,
+          user_id         TEXT,
+          order_id        TEXT,
+          status          TEXT NOT NULL CHECK (status IN ('OPEN', 'CLOSED')),
+          created_at      TEXT NOT NULL,
+          updated_at      TEXT NOT NULL,
+          last_message_at TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS support_threads_owner ON support_threads(owner_key, last_message_at);
+        CREATE INDEX IF NOT EXISTS support_threads_recent ON support_threads(status, last_message_at);
+        CREATE TABLE IF NOT EXISTS support_messages (
+          id          TEXT PRIMARY KEY,
+          thread_id   TEXT NOT NULL REFERENCES support_threads(id),
+          sender_type TEXT NOT NULL CHECK (sender_type IN ('CUSTOMER', 'ADMIN')),
+          message     TEXT NOT NULL,
+          created_at  TEXT NOT NULL,
+          read_at     TEXT
+        );
+        CREATE INDEX IF NOT EXISTS support_messages_thread ON support_messages(thread_id, created_at);
+      `);
+    },
   },
 ];
 

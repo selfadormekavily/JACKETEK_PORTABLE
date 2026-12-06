@@ -1,7 +1,7 @@
 /** English source: order confirmation (/order/:id). */
 const order = {
   eyebrow: "Thank you",
-  title: "Order confirmed",
+  title: "Order placed",
   notFound: "We couldn't find this order on this device.",
   backHome: "Back to home",
   number: "Order number",
@@ -14,6 +14,20 @@ const order = {
   paymentMethod: {
     cod: "Cash on Delivery",
     card: "Card / Visa",
+    CASH_PAYMENT_POINT: "Cash at Book Center",
+    QI_CARD_TRANSFER: "Qi Card transfer",
+  },
+  /** The deposit's state: confirmed (cash code) or under review (Qi Card). */
+  deposit: {
+    confirmedTitle: "Deposit confirmed",
+    confirmedBody: "We've received your deposit of {amount}. Your order is confirmed and goes into production.",
+    reviewTitle: "Transfer screenshot received — under review",
+    reviewBody: "Your order is registered. We'll confirm your deposit of {amount} once we've checked the transfer, and contact you if anything's missing.",
+    remaining: "Remaining on delivery",
+    paidNow: "Deposit",
+    status: "Deposit status",
+    statusConfirmed: "Confirmed",
+    statusReview: "Under review",
   },
 };
 

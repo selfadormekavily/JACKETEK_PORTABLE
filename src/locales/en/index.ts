@@ -11,6 +11,7 @@ import order from "@/locales/en/order";
 import serverErrors from "@/locales/en/serverErrors";
 import story from "@/locales/en/story";
 import studies from "@/locales/en/studies";
+import support from "@/locales/en/support";
 
 /** English — the source locale. Every key is defined here first. */
 const en = {
@@ -32,6 +33,7 @@ const en = {
   group,
   checkout,
   order,
+  support,
   serverErrors,
 };
 

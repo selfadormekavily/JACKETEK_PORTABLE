@@ -16,7 +16,7 @@ const offer = {
       delivery: "جاهز / التوصيل",
     },
   },
-  individual: "الطلب الفردي:",
+  individual: "الطلب الفردي",
   individualPer: "للجاكيت",
   cta: "ابدأ طلب جماعي",
   ctaDesign: "صمّم جاكيتك",

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AdminShell from "@/features/admin/AdminShell";
+import { StatusPill } from "@/features/admin/PaymentReview";
+import { METHOD_LABEL } from "@/features/admin/paymentLabels";
 import { fetchOrders, type OrderRow } from "@/features/admin/api";
 import { ROUTES } from "@/lib/routes";
 
-const PAYMENT = { cod: "Cash on delivery", card: "Card / Visa" } as const;
 const date = (iso: string) =>
   new Date(iso).toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
@@ -44,7 +45,7 @@ function OrdersList() {
           <table className="w-full min-w-[1040px] border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-jk-ink">
-                {["Order", "Date", "Customer", "Phone", "Jacket", "Customisation", "Payment", "Status", "PDF"].map((h) => (
+                {["Order", "Date", "Customer", "Phones", "Jacket", "Customisation", "Payment", "Status", "PDF"].map((h) => (
                   <th key={h} scope="col" className="jk-label py-3 pr-4 font-semibold text-jk-muted">
                     {h}
                   </th>
@@ -69,7 +70,10 @@ function OrdersList() {
                   </td>
                   <td className="whitespace-nowrap py-4 pr-4 text-jk-muted">{date(o.createdAt)}</td>
                   <td className="py-4 pr-4">{o.customerName}</td>
-                  <td className="whitespace-nowrap py-4 pr-4">{o.phone}</td>
+                  <td className="whitespace-nowrap py-4 pr-4">
+                    {o.phone}
+                    {o.phoneAlt && <span className="block text-jk-muted">{o.phoneAlt}</span>}
+                  </td>
                   <td className="whitespace-nowrap py-4 pr-4">
                     {o.size} · ×{o.quantity}
                   </td>
@@ -80,7 +84,14 @@ function OrdersList() {
                       </span>
                     ))}
                   </td>
-                  <td className="whitespace-nowrap py-4 pr-4">{PAYMENT[o.paymentMethod] ?? o.paymentMethod}</td>
+                  <td className="py-4 pr-4">
+                    <span className="block whitespace-nowrap">{METHOD_LABEL[o.paymentMethod] ?? o.paymentMethod}</span>
+                    {o.paymentStatus && (
+                      <span className="mt-1 block">
+                        <StatusPill status={o.paymentStatus} />
+                      </span>
+                    )}
+                  </td>
                   <td className="py-4 pr-4 capitalize">{o.status}</td>
                   <td className="whitespace-nowrap py-4 pr-4 text-jk-muted">{o.productionPdf ? "Ready" : "Not yet"}</td>
                 </tr>

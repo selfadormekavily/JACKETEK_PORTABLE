@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import Atmosphere from "@/components/Atmosphere";
 import Wordmark from "@/components/Wordmark";
 import { ROUTES } from "@/lib/routes";
@@ -41,9 +41,20 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           <span className="jk-label text-jk-muted">Admin</span>
         </Link>
         {signedIn && (
-          <button type="button" onClick={signOut} className="jk-label jk-link text-jk-ink">
-            Sign out
-          </button>
+          <nav aria-label="Admin" className="flex items-center gap-5 md:gap-8">
+            {[
+              { to: ROUTES.adminOrders, label: "Orders" },
+              { to: ROUTES.adminPayments, label: "Payments" },
+              { to: ROUTES.adminSupport, label: "Support" },
+            ].map((l) => (
+              <NavLink key={l.to} to={l.to} className={({ isActive }) => `jk-label jk-link ${isActive ? "text-jk-ink underline underline-offset-8" : "text-jk-muted"}`}>
+                {l.label}
+              </NavLink>
+            ))}
+            <button type="button" onClick={signOut} className="jk-label jk-link text-jk-ink">
+              Sign out
+            </button>
+          </nav>
         )}
       </header>
       <main className="relative mx-auto w-full max-w-[1240px] px-5 py-10 md:px-14 md:py-14">

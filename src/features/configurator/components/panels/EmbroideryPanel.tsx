@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { labelKey, useCatalogNames } from "@/i18n/useCatalogNames";
 import { useI18n } from "@/i18n/useI18n";
 import { formatNumber } from "@/i18n/format";
-import { zoneSurcharge } from "@/features/cart/pricing";
+import { formatIqd, zoneSurcharge } from "@/features/cart/pricing";
 import { Price } from "@/features/cart/components/ui";
 import { colourDistance, getThread, PLACEMENTS, THREADS, type PlacementOption } from "../../model/catalog";
 import { ZONE_GROUPS } from "../../model/embroideryGeometry";
@@ -130,6 +130,23 @@ export default function EmbroideryPanel() {
   // A zone picked from the map: its editor is brought into view (under the pinned jacket on phones).
   const reveal = useRef(false);
 
+  // Entering a PAID sleeve zone (from the map, the jacket or Next / Previous):
+  // a notice, once per zone per visit, that closes itself after 10 s. Display
+  // only — the price itself always comes from pricing.ts.
+  const [notice, setNotice] = useState<PlacementId | null>(null);
+  const noticed = useRef(new Set<PlacementId>());
+  useEffect(() => {
+    if (!selected || zoneSurcharge(selected) <= 0 || noticed.current.has(selected)) return;
+    noticed.current.add(selected);
+    setNotice(selected);
+  }, [selected]);
+  useEffect(() => {
+    if (notice && notice !== selected) setNotice(null);
+  }, [notice, selected]);
+  const noticeText = notice
+    ? `${t("configurator.embroidery.price.noticeTitle", { amount: `${formatIqd(zoneSurcharge(notice))} ${t("cart.price.currency")}` })} ${t("configurator.embroidery.price.noticeBody")}`
+    : "";
+
   return (
     <div className="flex flex-col gap-8">
       {/* Where: the ten fixed areas, by part of the jacket (picking one on the jacket selects it here too). */}
@@ -173,8 +190,13 @@ export default function EmbroideryPanel() {
             nextRequest(zone.id);
             dispatch({ type: "removeEmbroidery", id });
           }}
+          notice={notice === zone.id ? <PaidZoneNotice key={zone.id} amount={zoneSurcharge(zone.id)} onClose={() => setNotice(null)} /> : null}
         />
       )}
+      {/* Always mounted, so screen readers announce the notice when it appears. */}
+      <p className="sr-only" aria-live="polite" role="status">
+        {noticeText}
+      </p>
 
       <input
         ref={fileInput}
@@ -205,6 +227,8 @@ type ZoneRowProps = {
   onLetters: (letters: string) => void;
   onColours: (colours: Colours) => Promise<void>;
   onRemove: (id: string) => void;
+  /** The paid-zone notice, under the zone's title (while shown). */
+  notice?: ReactNode;
 };
 
 function ZoneRow(props: ZoneRowProps) {
@@ -248,6 +272,7 @@ function ZoneRow(props: ZoneRowProps) {
           <ZonePriceBadge zone={zone} />
         </span>
       </div>
+      {props.notice}
       {open && (
         <div id={panelId} className="flex flex-col gap-6">
           {accepts.design && accepts.text && (
@@ -716,6 +741,51 @@ const isSleeve = (zone: PlacementOption) => zone.group === "leftSleeve" || zone.
  * crimson-on-cream, emphasised) or "+10,000 IQD" — from the pricing rules
  * (cart/pricing.ts), charged only when the zone holds a design or text.
  */
+const NOTICE_MS = 10_000;
+
+/**
+ * "This placement adds 10,000 IQD…": beside the zone's own +10,000 badge (which
+ * stays). Closes after 10 s (paused while hovered or focused) or on ×. The
+ * text is announced by the panel's live region, so this box is visual only.
+ */
+function PaidZoneNotice({ amount, onClose }: { amount: number; onClose: () => void }) {
+  const { t } = useI18n();
+  const [paused, setPaused] = useState(false);
+  const left = useRef(NOTICE_MS);
+  useEffect(() => {
+    if (paused) return;
+    const started = Date.now();
+    const id = setTimeout(onClose, left.current);
+    return () => {
+      clearTimeout(id);
+      left.current = Math.max(0, left.current - (Date.now() - started));
+    };
+  }, [paused, onClose]);
+  const price = `${formatIqd(amount)} ${t("cart.price.currency")}`;
+  return (
+    <div
+      className="jk-zone-notice mt-3"
+      data-testid="paid-zone-notice"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <span aria-hidden="true" className="mt-[1px] grid h-6 w-6 shrink-0 place-items-center rounded-full bg-jk-crimson text-[13px] font-bold text-jk-paper">
+        +
+      </span>
+      <div className="min-w-0 text-[13.5px] leading-[1.5]" aria-hidden="true">
+        <p className="font-semibold text-jk-ink">{t("configurator.embroidery.price.noticeTitle", { amount: price })}</p>
+        <p className="text-jk-muted">{t("configurator.embroidery.price.noticeBody")}</p>
+      </div>
+      <button type="button" className="jk-zone-notice__close" onClick={onClose} aria-label={t("configurator.embroidery.price.noticeClose")}>
+        ×
+      </button>
+      <span className="jk-zone-notice__timer" aria-hidden="true" style={{ animationDuration: `${NOTICE_MS}ms`, animationPlayState: paused ? "paused" : "running" }} />
+    </div>
+  );
+}
+
 function ZonePriceBadge({ zone }: { zone: PlacementOption }) {
   const { t } = useI18n();
   if (!isSleeve(zone)) return null;

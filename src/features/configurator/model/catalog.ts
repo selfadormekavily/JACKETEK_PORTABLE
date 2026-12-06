@@ -30,12 +30,12 @@ export type ColourOption = { id: ColourId; name: string; hex: string; material?:
  * its swatches from here. Ids are stable (stored in designs and orders as
  * `fabric-<id>` / `leather-<id>`); names show via catalog.palette.<id>.
  *
- * Dark Navy is the configurator's previous canonical navy (#172E70, the old
- * PALETTE "navy") made 20 % darker (each channel × 0.8 → #12255A).
+ * Burgundy (#4F1021) and Dark Navy (#101C30) are the owner's final jacket
+ * colours (2026-12-07); the site's own brand oxblood / navy are separate.
  */
 export const JACKET_COLOURS: readonly { id: string; name: string; hex: string }[] = [
-  { id: "burgundy", name: "Burgundy", hex: "#780000" },
-  { id: "dark-navy", name: "Dark Navy", hex: "#12255A" },
+  { id: "burgundy", name: "Burgundy", hex: "#4F1021" },
+  { id: "dark-navy", name: "Dark Navy", hex: "#101C30" },
   { id: "black", name: "Black", hex: "#111111" },
   { id: "gray", name: "Gray", hex: "#6B6B6B" },
   { id: "soya-milk", name: "Soya Milk", hex: "#F1E9DA" },

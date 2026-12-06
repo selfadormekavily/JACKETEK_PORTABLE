@@ -1,0 +1,537 @@
+/* ==========================================================================
+   Deposits, support chat and the small additions around them
+   (checkout payment details, the order's deposit state, the support widget,
+   the paid-zone notice, the hero's scroll cue, the header logo).
+   Site tokens only (index.css): cream / navy / crimson, hairlines, dashes.
+   ========================================================================== */
+
+/* ---- Checkout: payment details --------------------------------------- */
+.jk-pay-details {
+  padding-top: 22px;
+  border-top: 1px dashed rgb(var(--t-head) / 0.22);
+}
+.jk-pay-place {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 18px 18px 16px;
+  border: 1px solid rgb(var(--brand-navy) / 0.14);
+  background: rgb(var(--brand-cream-raised) / 0.9);
+  box-shadow: inset 0 0 0 4px rgb(var(--brand-cream-raised)), inset 0 0 0 5px rgb(var(--brand-crimson) / 0.28);
+}
+.jk-pay-place__pin {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  color: rgb(var(--brand-cream));
+  background: rgb(var(--brand-crimson));
+  outline: 1px dashed rgb(var(--brand-cream) / 0.7);
+  outline-offset: -5px;
+}
+.jk-pay-steps {
+  counter-reset: jkstep;
+  display: grid;
+  gap: 10px;
+}
+.jk-pay-steps li {
+  counter-increment: jkstep;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgb(var(--t-body));
+}
+.jk-pay-steps li::before {
+  content: counter(jkstep);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgb(var(--brand-crimson) / 0.6);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(var(--brand-crimson));
+  transform: translateY(-1px);
+}
+.jk-pay-wallet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 16px 18px;
+  border: 1px solid rgb(var(--brand-navy) / 0.14);
+  background: rgb(var(--brand-cream-raised) / 0.9);
+}
+.jk-pay-wallet__number {
+  margin-top: 4px;
+  font: 600 26px/1.15 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: rgb(var(--t-head));
+  font-variant-numeric: tabular-nums;
+}
+.jk-pay-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgb(var(--brand-crimson) / 0.55);
+  color: rgb(var(--brand-crimson));
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  transition: background-color 200ms, color 200ms;
+}
+.jk-pay-copy:hover,
+.jk-pay-copy:focus-visible {
+  background: rgb(var(--brand-crimson));
+  color: rgb(var(--brand-cream));
+}
+:lang(ar) .jk-pay-copy {
+  letter-spacing: 0;
+  font-size: 13px;
+}
+.jk-pay-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1.5px dashed rgb(var(--t-head) / 0.3);
+  background: rgb(var(--brand-cream-raised) / 0.6);
+}
+.jk-pay-upload.has-file {
+  border-style: solid;
+  border-color: rgb(var(--brand-navy) / 0.2);
+}
+.jk-pay-upload.is-invalid {
+  border-color: rgb(var(--brand-crimson));
+}
+.jk-pay-upload__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: rgb(var(--t-muted));
+}
+.jk-pay-upload__thumb {
+  width: 52px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid rgb(var(--brand-navy) / 0.18);
+}
+
+/* ---- Order confirmation: deposit state -------------------------------- */
+.jk-deposit-state {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 18px;
+  border: 1px solid rgb(var(--brand-navy) / 0.14);
+  background: rgb(var(--brand-cream-raised) / 0.9);
+}
+.jk-deposit-state__mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+}
+.jk-deposit-state--confirmed .jk-deposit-state__mark {
+  background: rgb(var(--brand-navy));
+  color: rgb(var(--brand-cream));
+}
+.jk-deposit-state--review .jk-deposit-state__mark {
+  border: 1.5px dashed rgb(var(--brand-crimson));
+  color: rgb(var(--brand-crimson));
+}
+
+/* ---- Configurator: paid-zone notice ----------------------------------- */
+.jk-zone-notice {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 40px 14px 14px;
+  border: 1px solid rgb(var(--brand-crimson) / 0.4);
+  border-inline-start: 3px solid rgb(var(--brand-crimson));
+  background: rgb(var(--brand-cream-raised));
+  box-shadow: 0 14px 28px -22px rgb(var(--brand-navy-deep) / 0.55);
+  animation: jk-notice-in 320ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+[dir="rtl"] .jk-zone-notice {
+  padding: 12px 14px 14px 40px;
+}
+.jk-zone-notice__close {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 6px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: rgb(var(--t-muted));
+  font-size: 18px;
+  line-height: 1;
+}
+.jk-zone-notice__close:hover {
+  color: rgb(var(--t-head));
+}
+.jk-zone-notice__timer {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgb(var(--brand-crimson) / 0.5);
+  transform-origin: left;
+  animation: jk-notice-timer linear forwards;
+}
+[dir="rtl"] .jk-zone-notice__timer {
+  transform-origin: right;
+}
+@keyframes jk-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes jk-notice-timer {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ---- Homepage hero: the scroll cue ------------------------------------ */
+.jk-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+  color: rgb(var(--t-muted));
+  background: none;
+  transition: color 250ms;
+}
+.jk-scroll-cue:hover,
+.jk-scroll-cue:focus-visible {
+  color: rgb(var(--t-head));
+}
+.jk-scroll-cue__ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px dashed rgb(var(--t-stitch, var(--brand-crimson)) / 0.75);
+  color: rgb(var(--t-link, var(--brand-crimson)));
+}
+.jk-scroll-cue__arrow {
+  animation: jk-cue-drop 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.jk-scroll-cue--compact {
+  flex-direction: column;
+  gap: 8px;
+}
+@keyframes jk-cue-drop {
+  0% {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jk-scroll-cue__arrow,
+  .jk-zone-notice,
+  .jk-zone-notice__timer {
+    animation: none;
+  }
+}
+
+/* ---- Header: the embroidered logo ------------------------------------- */
+.jk-logo {
+  display: block;
+  height: 34px;
+  width: auto;
+  max-width: none;
+  user-select: none;
+}
+.jk-logo--compact {
+  height: 27px;
+}
+.jk-logo--tag {
+  height: 30px;
+}
+/* Over the navy world (the footer, the admin bar) the navy thread needs a cream halo. */
+.jk-world-navy .jk-logo {
+  filter: drop-shadow(0 0 0.6px rgb(var(--brand-cream))) drop-shadow(0 0 5px rgb(var(--brand-cream) / 0.55));
+}
+
+/* ---- Support chat ------------------------------------------------------ */
+.jk-support-fab {
+  position: fixed;
+  z-index: 35;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  inset-inline-end: 18px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  color: rgb(var(--brand-cream));
+  background: rgb(var(--brand-navy));
+  box-shadow: 0 10px 24px -12px rgb(var(--brand-navy-deep) / 0.7);
+  outline: 1px dashed rgb(var(--brand-cream) / 0.55);
+  outline-offset: -5px;
+  transition:
+    transform 250ms var(--ease-out-expo, ease),
+    background-color 250ms;
+}
+.jk-support-fab:hover {
+  transform: translateY(-2px);
+  background: rgb(var(--brand-crimson));
+}
+.jk-support-fab:focus-visible {
+  box-shadow: 0 0 0 3px rgb(var(--brand-cream)), 0 0 0 5px rgb(var(--brand-crimson));
+}
+/* Pages with a sticky bottom bar (checkout on phones): sit above it. */
+.jk-support-fab--raised {
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 112px);
+}
+@media (min-width: 1024px) {
+  .jk-support-fab--raised {
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
+.jk-support-fab__dot {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgb(var(--brand-crimson));
+  color: rgb(var(--brand-cream));
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 0 0 2px rgb(var(--brand-cream));
+}
+.jk-support-panel {
+  position: fixed;
+  z-index: 36;
+  bottom: max(76px, calc(env(safe-area-inset-bottom) + 70px));
+  inset-inline-end: 18px;
+  display: flex;
+  flex-direction: column;
+  width: min(370px, calc(100vw - 24px));
+  height: min(540px, calc(100dvh - 120px));
+  border: 1px solid rgb(var(--brand-navy) / 0.16);
+  background: rgb(var(--brand-cream));
+  color: rgb(var(--brand-navy));
+  box-shadow: 0 30px 60px -30px rgb(var(--brand-navy-deep) / 0.6);
+  animation: jk-notice-in 260ms var(--ease-out-expo, ease) both;
+}
+.jk-support-panel--raised {
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 170px);
+  height: min(500px, calc(100dvh - 240px));
+}
+@media (min-width: 1024px) {
+  .jk-support-panel--raised {
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 70px));
+    height: min(540px, calc(100dvh - 120px));
+  }
+}
+@media (max-width: 479px) {
+  .jk-support-panel,
+  .jk-support-panel--raised {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: min(82dvh, 620px);
+    border-inline: 0;
+    border-bottom: 0;
+  }
+}
+.jk-support-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgb(var(--brand-navy));
+  color: rgb(var(--brand-cream));
+}
+.jk-support-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overscroll-behavior: contain;
+}
+.jk-support-msg {
+  max-width: 84%;
+  padding: 9px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.jk-support-msg--mine {
+  align-self: flex-end;
+  background: rgb(var(--brand-navy));
+  color: rgb(var(--brand-cream));
+}
+.jk-support-msg--theirs {
+  align-self: flex-start;
+  border: 1px solid rgb(var(--brand-navy) / 0.16);
+  background: rgb(var(--brand-cream-raised));
+}
+.jk-support-msg__time {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  opacity: 0.65;
+}
+.jk-support-panel__form {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(var(--brand-navy) / 0.12);
+  background: rgb(var(--brand-cream-raised));
+}
+.jk-support-panel__input {
+  flex: 1;
+  min-height: 42px;
+  max-height: 120px;
+  resize: none;
+  padding: 10px 12px;
+  border: 1px solid rgb(var(--brand-navy) / 0.22);
+  background: rgb(var(--brand-cream));
+  font-size: 16px;
+  line-height: 1.35;
+  outline: none;
+}
+.jk-support-panel__input:focus {
+  border-color: rgb(var(--brand-navy));
+}
+.jk-support-send {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: rgb(var(--brand-crimson));
+  color: rgb(var(--brand-cream));
+}
+.jk-support-send:disabled {
+  opacity: 0.45;
+}
+[dir="rtl"] .jk-support-send svg {
+  transform: scaleX(-1);
+}
+
+/* ---- Homepage offer: the individual price, #2 after the group price ---- */
+.jk-offer {
+  scroll-margin-top: 0;
+}
+.jk-offer__solo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid rgb(var(--brand-navy));
+}
+.jk-offer__solo-label {
+  color: rgb(var(--t-head));
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+:root[lang="ar-IQ"] .jk-offer__solo-label {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.jk-offer__solo-figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  color: rgb(var(--brand-navy));
+}
+.jk-offer__solo-amount {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 0.95;
+}
+.jk-offer__solo-currency {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.jk-offer__solo-per {
+  color: rgb(var(--t-muted));
+  font-size: 15px;
+  font-weight: 600;
+}
+:root[lang="ar-IQ"] .jk-offer__solo-per {
+  font-size: 16px;
+}
+:root[lang="ar-IQ"] .jk-offer__solo-currency {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+/* The configurator: the support button sits on the jacket's side of the split
+   layout (the panel, with Add to cart, is at the reading end); without the split
+   (phones, tablets) it is not shown — the panel's controls fill the lower screen. */
+.jk-support-fab--stage {
+  inset-inline-end: auto;
+  inset-inline-start: 18px;
+  bottom: 72px; /* above the stage's "Drag to rotate" hint */
+}
+.jk-support-panel--stage {
+  inset-inline-end: auto;
+  inset-inline-start: 18px;
+  bottom: 130px;
+  height: min(520px, calc(100dvh - 180px));
+}
+.jk-support-fab--stage,
+.jk-support-panel--stage {
+  display: none;
+}
+@media (min-width: 1180px), (min-width: 1024px) and (orientation: landscape) {
+  .jk-support-fab--stage {
+    display: grid;
+  }
+  .jk-support-panel--stage {
+    display: flex;
+  }
+}

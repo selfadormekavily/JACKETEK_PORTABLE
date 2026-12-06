@@ -11,6 +11,14 @@ production-output
 production-drawing/build/production_drawing.*.html
 # Server order storage (orders contain customer data) and its PDFs
 server-data
+# Payments (server/payments.mjs): plaintext one-time cash-code sheets, customers' transfer
+# screenshots and the code-hash key. Already inside server-data/ above; listed again so a
+# DATA_DIR elsewhere in the project, or a copied sheet, never reaches Git either.
+payment-codes/
+payment-receipts/
+**/secrets/payment-code.key
+*cash-codes*.csv
+*cash-codes*.pdf
 
 # Local env files (secrets); the template stays tracked
 .env

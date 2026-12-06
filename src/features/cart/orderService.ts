@@ -1,3 +1,4 @@
+import type { OrderRequest } from "./order";
 import type { Order } from "./types";
 
 /**
@@ -27,7 +28,7 @@ export class OrderSubmitError extends Error {
   }
 }
 
-export async function submitOrder(order: Order): Promise<Order> {
+export async function submitOrder(order: OrderRequest): Promise<Order> {
   let res: Response;
   try {
     res = await fetch("/api/orders", {

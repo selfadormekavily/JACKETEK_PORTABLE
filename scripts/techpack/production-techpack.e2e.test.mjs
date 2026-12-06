@@ -11,6 +11,9 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { encodePng } from "../../server/png.mjs";
+
+const RECEIPT_PNG = `data:image/png;base64,${encodePng({ width: 8, height: 8, data: Buffer.alloc(8 * 8 * 4, 200) }).toString("base64")}`;
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ADMIN_KEY = "test-admin-key-0123456789";
@@ -52,9 +55,10 @@ after(async () => {
 });
 
 const order = (items) => ({
-  customer: { fullName: "Test Customer", phone: "+9647700000000" },
+  customer: { fullName: "Test Customer", phone: "+9647700000000", phoneAlt: "+9647801234567" },
   delivery: { city: "Test", area: "Test", address: "Test address 1", notes: "" },
-  payment: { method: "cod" },
+  // A Qi Card deposit with a tiny PNG screenshot (checkout's payment step; no cash code needed).
+  payment: { method: "QI_CARD_TRANSFER", receipt: { dataUrl: RECEIPT_PNG } },
   items,
 });
 const post = (path, body, admin = false) =>

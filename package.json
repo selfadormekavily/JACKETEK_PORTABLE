@@ -15,7 +15,9 @@
     "rfq-techpack": "node scripts/rfq-techpack.mjs",
     "test:techpack": "node --test --test-concurrency=1 scripts/techpack/rfq.test.mjs",
     "test:groups": "node --test --test-concurrency=1 scripts/groups/groups.test.mjs",
-    "test:pricing": "node --test scripts/pricing/pricing.test.mjs"
+    "test:pricing": "node --test scripts/pricing/pricing.test.mjs",
+    "test:payments": "node --test --test-concurrency=1 scripts/payments/payments.test.mjs",
+    "payment-codes": "node scripts/payments/generate-cash-codes.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",

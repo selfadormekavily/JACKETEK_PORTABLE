@@ -13,6 +13,7 @@ import "@/styles/configurator-flow.css";
 import "@/styles/l10n-auth.css";
 import "@/styles/l10n-cart.css";
 import "@/styles/group.css";
+import "@/styles/payments.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

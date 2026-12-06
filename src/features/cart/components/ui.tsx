@@ -5,7 +5,7 @@ import Ltr from "@/i18n/Ltr";
 import { useI18n } from "@/i18n/useI18n";
 import { useCatalogNames } from "@/i18n/useCatalogNames";
 import { getPlacement } from "@/features/configurator/model/catalog";
-import { formatIqd, type JacketPrice } from "../pricing";
+import { formatIqd, orderAmounts, type JacketPrice } from "../pricing";
 import { MAX_QUANTITY } from "../types";
 
 /**
@@ -140,8 +140,10 @@ export function QuantityStepper({
  * used surcharged embroidery zone by its customer-facing name, and the
  * jacket's total — straight from the pricing rules (cart/pricing.ts).
  */
-export function PriceBreakdown({ price, className = "" }: { price: JacketPrice; className?: string }) {
+export function PriceBreakdown({ price, className = "", withDelivery = false }: { price: JacketPrice; className?: string; withDelivery?: boolean }) {
   const { t } = useI18n();
+  // One jacket ordered on its own: + the delivery fee = the order, and its 50 % deposit.
+  const order = withDelivery ? orderAmounts(price.unitPrice) : null;
   const names = useCatalogNames();
   const row = "flex items-baseline justify-between gap-4 py-2";
   return (
@@ -169,6 +171,28 @@ export function PriceBreakdown({ price, className = "" }: { price: JacketPrice; 
           <Price amount={price.unitPrice} />
         </dd>
       </div>
+      {order && (
+        <>
+          <div className={row} data-testid="review-delivery">
+            <dt className="text-[13px] text-jk-muted">{t("cart.price.delivery")}</dt>
+            <dd className="text-[13px] text-jk-ink">
+              <Price amount={order.delivery} sign />
+            </dd>
+          </div>
+          <div className={`${row} border-t border-jk-rule`}>
+            <dt className="jk-label text-jk-ink">{t("cart.price.orderTotal")}</dt>
+            <dd className="text-[15px] font-medium text-jk-ink" data-testid="review-order-total">
+              <Price amount={order.total} />
+            </dd>
+          </div>
+          <div className={row}>
+            <dt className="text-[13px] text-jk-muted">{t("checkout.deposit.now")}</dt>
+            <dd className="text-[13px] font-medium text-jk-crimson">
+              <Price amount={order.deposit} />
+            </dd>
+          </div>
+        </>
+      )}
     </dl>
   );
 }
@@ -203,6 +227,40 @@ export function PriceRows({
         <dt className="jk-label text-jk-ink">{t("cart.price.total")}</dt>
         <dd className="jk-price-total text-[20px] font-medium tracking-[-0.01em] text-jk-ink">
           <Price amount={total} />
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
+/**
+ * The 50 % deposit split: order total, the deposit due now (the emphasised
+ * figure) and what remains for delivery. Amounts come from orderAmounts().
+ */
+export function DepositRows({ total, deposit, remaining }: { total: number; deposit: number; remaining: number }) {
+  const { t } = useI18n();
+  const row = "flex items-baseline justify-between gap-4 py-3";
+  return (
+    <dl className="jk-deposit-rows" data-testid="deposit-rows">
+      <div className={`${row} jk-dashed-top`}>
+        <dt className="jk-label text-jk-muted">{t("checkout.deposit.total")}</dt>
+        <dd className="text-[15px] text-jk-ink">
+          <Price amount={total} />
+        </dd>
+      </div>
+      <div className={`${row} jk-deposit-rows__now border-t border-jk-rule`}>
+        <dt className="jk-label text-jk-ink">{t("checkout.deposit.now")}</dt>
+        <dd className="jk-price-total text-[22px] font-medium tracking-[-0.01em] text-jk-crimson">
+          <Price amount={deposit} />
+        </dd>
+      </div>
+      <div className={`${row} jk-dashed-top`}>
+        <dt className="jk-label text-jk-muted">
+          {t("checkout.deposit.remaining")}
+          <span className="ms-2 normal-case tracking-normal text-jk-muted/80">· {t("checkout.deposit.remainingHint")}</span>
+        </dt>
+        <dd className="text-[15px] text-jk-ink">
+          <Price amount={remaining} />
         </dd>
       </div>
     </dl>

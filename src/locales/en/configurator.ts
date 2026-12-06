@@ -116,6 +116,10 @@ const configurator = {
       free: "Free",
       addsAria: "adds {amount} IQD",
       note: "Chest and back are included. On the sleeves, upper (and right middle) are free; the others add 10,000 IQD each, only if you use them.",
+      /** The notice shown once when a paid sleeve zone is opened ({amount}: "10,000 IQD"). */
+      noticeTitle: "This placement adds {amount} to your jacket.",
+      noticeBody: "You can skip this placement if you do not want the additional charge.",
+      noticeClose: "Dismiss",
     },
     replace: "Replace",
     preparing: "Preparing…",

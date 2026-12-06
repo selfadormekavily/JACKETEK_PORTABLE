@@ -14,10 +14,11 @@ const hero = {
   /** Two-colour headline: <accent> is line 2 (crimson). */
   headline: "Custom graduation jackets, <accent>made around you.</accent>",
   lede: "Wool melton, leather and your name in raised thread — designed by you, made to order for your year.",
-  cta: "Design your jacket",
+  /** The scroll cue under the opening (replaces the old "Design your jacket" button): leads down to prices and delivery. */
+  discover: "Discover more",
+  discoverAria: "Scroll down to prices and delivery",
   /** Shown over the hero while the 3D jacket loads. */
   preparingJacket: "Preparing your jacket",
-  scrollCue: "[ Scroll to explore ]",
   jacketName: "The Varsity — 01",
   colourwayAria: "Colourway",
   /** The opening frame's colourways (three/heroLayout HERO_COLOURWAYS ids). */

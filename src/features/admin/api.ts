@@ -55,12 +55,15 @@ export type OrderRow = {
   createdAt: string;
   customerName: string;
   phone: string;
+  phoneAlt: string | null;
+  total: number | null;
+  paymentStatus: string | null;
   product: string;
   size: string;
   quantity: number;
   /** One line per jacket: "Body: Black · Wool Melton · Sleeves: …". */
   design: string[];
-  paymentMethod: "cod" | "card";
+  paymentMethod: string;
   status: string;
   productionPdf: boolean;
 };
@@ -102,6 +105,7 @@ export async function fetchOrder(id: string) {
     rfq?: RfqLine[];
     embroidery: EmbroideryDesign[];
     embroideryError: string | null;
+    transactions?: LedgerEntry[];
   };
 }
 
@@ -130,3 +134,91 @@ export async function generateProductionPdf(id: string) {
 /** The PDF's address (the session cookie authorises it). */
 export const productionPdfUrl = (id: string, pdfName: string, inline = false) =>
   `/api/admin/orders/${encodeURIComponent(id)}/production-pdf/${encodeURIComponent(pdfName)}${inline ? "?inline=1" : ""}`;
+
+// ---------------------------------------------------------------------------
+// Deposits and the payment ledger (server/payments.mjs)
+
+export type LedgerEntry = {
+  id: string;
+  type: "DEPOSIT" | "BALANCE_PAYMENT" | "REFUND";
+  method: string;
+  amount: number;
+  status: "PENDING" | "CONFIRMED" | "REJECTED" | "REFUNDED";
+  createdAt: string;
+  confirmedAt: string | null;
+  reference: string | null;
+  notes: string | null;
+  actor: string | null;
+};
+
+/** A row of the Payments view: one order on the deposit model. */
+export type PaymentRow = {
+  id: string;
+  createdAt: string;
+  customerName: string;
+  phone: string;
+  phoneAlt: string | null;
+  total: number;
+  depositRequired: number;
+  depositReceived: number;
+  balance: number;
+  method: string;
+  status: string;
+  location: string | null;
+  cashCode: string | null;
+  receiptId: string | null;
+  submittedAt: string | null;
+  depositConfirmedAt: string | null;
+  reviewedAt: string | null;
+  reviewedBy: string | null;
+  rejectionReason: string | null;
+};
+
+export async function fetchPayments() {
+  const res = await call("/payments");
+  return ((await res.json()) as { payments: PaymentRow[] }).payments;
+}
+
+type PaymentResult = { payment: Order["payment"]; transactions: LedgerEntry[] };
+const postJson = (path: string, body: unknown) =>
+  call(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json() as Promise<PaymentResult>);
+
+export const approveDeposit = (id: string, by: string) => postJson(`/orders/${encodeURIComponent(id)}/payment/approve`, { by });
+export const rejectDeposit = (id: string, by: string, reason: string) => postJson(`/orders/${encodeURIComponent(id)}/payment/reject`, { by, reason });
+export const recordBalance = (id: string, by: string, reference: string) =>
+  postJson(`/orders/${encodeURIComponent(id)}/payment/balance`, { by, reference, method: "CASH_ON_DELIVERY" });
+
+/** A transfer screenshot (the admin session cookie authorises it; never public). */
+export const receiptUrl = (orderId: string, receiptId: string) => `/api/admin/orders/${encodeURIComponent(orderId)}/receipts/${encodeURIComponent(receiptId)}`;
+
+// ---------------------------------------------------------------------------
+// Support inbox (server/support.mjs)
+
+export type SupportMessage = { id: string; sender: "CUSTOMER" | "ADMIN"; message: string; createdAt: string; readAt: string | null };
+export type SupportCustomer = { kind: "account" | "guest"; name: string | null; email: string | null; phone: string | null; orderName?: string | null; orderPhone?: string | null };
+export type SupportThreadRow = {
+  id: string;
+  status: "OPEN" | "CLOSED";
+  orderId: string | null;
+  customer: SupportCustomer;
+  unread: number;
+  updatedAt: string;
+  createdAt: string;
+  last: { sender: "CUSTOMER" | "ADMIN"; message: string; createdAt: string } | null;
+};
+
+export async function fetchSupportThreads() {
+  const res = await call("/support");
+  return (await res.json()) as { threads: SupportThreadRow[]; unread: number };
+}
+export async function fetchSupportThread(id: string) {
+  const res = await call(`/support/${encodeURIComponent(id)}`);
+  return (await res.json()) as { thread: Omit<SupportThreadRow, "unread" | "last" | "updatedAt">; messages: SupportMessage[] };
+}
+export async function replySupport(id: string, message: string) {
+  const res = await call(`/support/${encodeURIComponent(id)}/messages`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message }) });
+  return ((await res.json()) as { message: SupportMessage }).message;
+}
+export async function setSupportStatus(id: string, status: "OPEN" | "CLOSED") {
+  await call(`/support/${encodeURIComponent(id)}/status`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+}

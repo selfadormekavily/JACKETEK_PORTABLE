@@ -12,6 +12,7 @@ import order from "@/locales/ar-IQ/order";
 import serverErrors from "@/locales/ar-IQ/serverErrors";
 import story from "@/locales/ar-IQ/story";
 import studies from "@/locales/ar-IQ/studies";
+import support from "@/locales/ar-IQ/support";
 import type { EnMessages } from "@/locales/en";
 
 /**
@@ -38,6 +39,7 @@ const arIQ: Messages<EnMessages> = {
   group,
   checkout,
   order,
+  support,
   serverErrors,
 };
 

@@ -17,7 +17,7 @@ const offer = {
       delivery: "Ready / Delivery",
     },
   },
-  individual: "Ordering on your own:",
+  individual: "Ordering individually",
   individualPer: "per jacket",
   cta: "Start a group order",
   ctaDesign: "Design your jacket",

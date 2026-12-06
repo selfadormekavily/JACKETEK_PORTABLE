@@ -15,6 +15,10 @@ export const INDIVIDUAL_BASE_PRICE_IQD = 100000;
 export const GROUP_BASE_PRICE_IQD = 85000;
 /** Jackets a group needs for GROUP_BASE_PRICE_IQD. */
 export const GROUP_MINIMUM = 8;
+/** Delivery, charged once per completed order. */
+export const DELIVERY_FEE_IQD = 5000;
+/** Share of the order total paid up front as a deposit. */
+export const DEPOSIT_RATE = 0.5;
 
 // Embroidery placement surcharges: charged once per USED zone (a zone that
 // holds customer text or artwork), whatever the artwork's layers or colours.
@@ -51,9 +55,36 @@ export const PRICING = {
   /** Base price of one jacket in a qualifying group. */
   groupJacketPrice: GROUP_BASE_PRICE_IQD,
   groupMinimum: GROUP_MINIMUM,
-  /** Flat delivery fee per order, or null while not set (shown as "To be confirmed"; never guessed). */
-  deliveryFee: null as number | null,
+  /** Flat delivery fee per order (DELIVERY_FEE_IQD). */
+  deliveryFee: DELIVERY_FEE_IQD as number | null,
 };
+
+/** Order amounts once delivery and the deposit are applied (whole IQD). */
+export type OrderAmounts = {
+  /** Jackets: base prices + paid embroidery zones. */
+  subtotal: number;
+  /** DELIVERY_FEE_IQD, once per order. */
+  delivery: number;
+  /** subtotal + delivery: the order's value. */
+  total: number;
+  /** The deposit to pay now (DEPOSIT_RATE of the total, rounded up to a whole dinar). */
+  deposit: number;
+  /** total - deposit: paid on delivery. */
+  remaining: number;
+};
+
+/**
+ * THE order-amount rule (client display and server order record alike):
+ * subtotal + one delivery fee = total; the deposit is half of it, rounded
+ * up to a whole dinar, and the rest is due later.
+ */
+export function orderAmounts(subtotal: number): OrderAmounts {
+  const sub = Math.round(subtotal);
+  const delivery = DELIVERY_FEE_IQD;
+  const total = sub + delivery;
+  const deposit = Math.ceil(total * DEPOSIT_RATE);
+  return { subtotal: sub, delivery, total, deposit, remaining: total - deposit };
+}
 
 export type PriceBasis = "individual" | "group";
 

@@ -102,7 +102,9 @@ const insertPdf = db.prepare(`INSERT INTO production_pdfs
 const exists = db.prepare("SELECT 1 FROM orders WHERE id = ?");
 
 function transaction(fn) {
-  db.exec("BEGIN");
+  // IMMEDIATE: the write lock is taken up front, so concurrent writers queue
+  // rather than fail half-way (e.g. two checkouts redeeming the same code).
+  db.exec("BEGIN IMMEDIATE");
   try {
     const result = fn();
     db.exec("COMMIT");
@@ -124,7 +126,7 @@ function newOrderId() {
   }
 }
 
-function insert(order) {
+function insert(order, afterInsert) {
   transaction(() => {
     insertOrder.run(
       order.id, order.createdAt, order.status, order.customer.fullName, order.customer.phone,
@@ -138,13 +140,19 @@ function insert(order) {
         item.unitPrice, item.lineTotal, JSON.stringify(item.customization)
       )
     );
+    // In the same transaction: e.g. redeeming the deposit code (server/payments.mjs).
+    // If it throws, the order is not stored at all.
+    afterInsert?.(order);
   });
 }
 
-/** Stores a new order (the server gives it its ID) and returns it. */
-export function createOrder(order) {
+/**
+ * Stores a new order (the server gives it its ID) and returns it.
+ * `afterInsert(order)` runs inside the same transaction, after the rows are written.
+ */
+export function createOrder(order, afterInsert) {
   const stored = { ...order, id: newOrderId() };
-  insert(stored);
+  insert(stored, afterInsert);
   return stored;
 }
 

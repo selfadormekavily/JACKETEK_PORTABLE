@@ -7,7 +7,12 @@
 //     ADMIN_KEY  the admin sign-in key (16+ characters)   PORT  default 8787
 //     DATA_DIR   default ./server-data (database + PDFs)
 //
-// Public:  POST /api/orders                 — checkout places an order
+// Public:  POST /api/orders                 — checkout places an order with its 50 % deposit
+//                                            (cash code redeemed, or Qi Card receipt stored — server/payments.mjs)
+// Support chat (server/support.mjs; the caller's own thread only):
+//          GET  /api/support                 — my conversation + unread count
+//          POST /api/support/messages        — send a message (creates the conversation)
+//          POST /api/support/read            — mark replies read
 // Accounts (server/auth.mjs; HttpOnly session cookie):
 //          GET  /api/auth/session            — the signed-in customer, or null
 //          POST /api/auth/signup             — create an account (email OR phone + password)
@@ -18,6 +23,11 @@
 //          GET  /api/admin/session                        — signed in?
 //          POST /api/admin/logout
 //          GET  /api/admin/orders                         — list
+//          GET  /api/admin/payments                       — deposits / ledger overview
+//          GET  /api/admin/orders/:id/payment             — one order's ledger
+//          POST /api/admin/orders/:id/payment/(approve|reject|balance)
+//          GET  /api/admin/orders/:id/receipts/:receiptId — a transfer screenshot (admin only)
+//          GET  /api/admin/support[/:threadId]            — support inbox; POST …/:threadId/(messages|status)
 //          GET  /api/admin/orders/:id                     — one order + measurements + its PDFs
 //          POST /api/admin/orders/:id/production-pdf      — generate / regenerate
 //          GET  /api/admin/orders/:id/production-pdf/:file — download (?inline=1 to open)
@@ -46,6 +56,9 @@ import { handleDevelopmentTechPack } from "./techpack/routes.mjs";
 import { closeAfterResponse, HttpError, readJsonBody, send } from "./http.mjs";
 import { handleGroups } from "./groupRoutes.mjs";
 import { afterOrderPlaced, checkoutApprovals, handleProductionTechPack } from "./productionTechpack/routes.mjs";
+import { approveDeposit, checkPayment, cleanupFailed, initialPayment, METHOD, paymentOverview, receiptFile, recordBalancePayment, recordPayment, rejectDeposit, transactionsOf, withPayment } from "./payments.mjs";
+import { handleAdminSupport, handleSupport } from "./support.mjs";
+import { parsePhoneNumberFromString } from "libphonenumber-js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 /** RFQ Tech Packs: <DATA_DIR>/techpacks/<designId>/RFQ-NN/ (server/rfq/generate.mjs). */
@@ -123,6 +136,12 @@ function requireAdmin(req) {
   if (req.method !== "GET" && req.headers["x-jacketek-admin"] !== "1") throw new HttpError(403, "Forbidden.");
 }
 
+/** Who did an admin action: the name typed in the admin (optional) + which session. */
+const adminActor = (req, name) => {
+  const who = typeof name === "string" ? name.replace(/[^\p{L}\p{N} .'-]/gu, "").trim().slice(0, 60) : "";
+  return `${who || "admin"} (session ${createHash("sha256").update(cookieOf(req) ?? "").digest("hex").slice(0, 8)})`;
+};
+
 /**
  * The LEGACY production-drawing size chart (production-drawing/data/official_size_chart.json,
  * 2026-10-02). It conflicts with the Master Garment Spec v0.1, which is the measurement source
@@ -143,30 +162,42 @@ function measurementsFor(size) {
 const text = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 /**
+ * A phone number as checkout sends it, in E.164 — Iraqi numbers may be typed
+ * locally (07xx…), others need their +country code; null if not a valid number.
+ */
+function phoneE164(raw) {
+  const v = text(raw, 40);
+  if (!v) return null;
+  const parsed = parsePhoneNumberFromString(v, "IQ");
+  return parsed?.isValid() ? parsed.number : null;
+}
+
+/**
  * Checks an order from checkout and rebuilds it on the server: the server
- * sets the ID, date, status, product and prices; the customer's details
- * are checked; each jacket's customisation is stored as sent, with retired
- * colours / finishes brought to today's options (normalizeChoices), and every
- * price is computed here from the shared pricing rules.
+ * sets the ID, date, status, product and EVERY amount (jackets + paid
+ * embroidery zones + delivery = total; 50 % deposit; remaining) from the
+ * shared pricing rules — client-sent prices are ignored. The customer's
+ * details are checked (two phone numbers); each jacket's customisation is
+ * stored as sent, with retired colours / finishes brought to today's options.
  */
 async function acceptOrder(body) {
-  const { PRICING, PRODUCT, MAX_QUANTITY, normalizeChoices, priceJacket, paletteFor, FIXED_MATERIALS, BUTTON_FINISHES } = await loadShared();
+  const { PRICING, PRODUCT, MAX_QUANTITY, normalizeChoices, priceJacket, paletteFor, FIXED_MATERIALS, BUTTON_FINISHES, orderAmounts } = await loadShared();
   const errors = [];
   const fullName = text(body?.customer?.fullName, 120);
-  const phone = text(body?.customer?.phone, 40);
+  const phone = phoneE164(body?.customer?.phone);
+  const phoneAlt = phoneE164(body?.customer?.phoneAlt);
   const city = text(body?.delivery?.city, 120);
   const area = text(body?.delivery?.area, 120);
   const address = text(body?.delivery?.address, 500);
   const notes = text(body?.delivery?.notes, 1000);
-  const method = body?.payment?.method;
 
   if (fullName.length < 2) errors.push("Full name is required.");
-  if (!/^\+?\d{9,15}$/.test(phone.replace(/[\s\-().]/g, ""))) errors.push("A valid phone number is required.");
+  if (!phone) errors.push("A valid primary phone number is required.");
+  if (!phoneAlt) errors.push("A valid alternative phone number is required.");
+  else if (phone && phone === phoneAlt) errors.push("The alternative number must be different from the primary number.");
   if (!city) errors.push("City is required.");
   if (!area) errors.push("Area is required.");
   if (address.length < 5) errors.push("Full address is required.");
-  if (method === "card") errors.push("Card payment isn't available yet. Please choose Cash on Delivery.");
-  else if (method !== "cod") errors.push("Choose a payment method.");
 
   const items = Array.isArray(body?.items) ? body.items : [];
   if (items.length === 0 || items.length > 20) errors.push("The order must contain 1–20 jackets.");
@@ -203,21 +234,14 @@ async function acceptOrder(body) {
       customization,
     };
   });
-  const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
-  const delivery = PRICING.deliveryFee;
+  const amounts = orderAmounts(lines.reduce((s, l) => s + l.lineTotal, 0));
   return {
     createdAt: new Date().toISOString(),
     status: "pending",
     items: lines,
-    pricing: {
-      currency: PRICING.currency,
-      subtotal,
-      delivery,
-      total: delivery === null ? null : subtotal + delivery,
-    },
-    customer: { fullName, phone },
+    pricing: { currency: PRICING.currency, ...amounts },
+    customer: { fullName, phone, phoneAlt },
     delivery: { city, area, address, notes },
-    payment: { method: "cod", status: "due-on-delivery" },
   };
 }
 
@@ -227,6 +251,9 @@ const summary = (o, summariseDesign) => ({
   createdAt: o.createdAt,
   customerName: o.customer?.fullName,
   phone: o.customer?.phone,
+  phoneAlt: o.customer?.phoneAlt ?? null,
+  total: o.pricing?.total ?? null,
+  paymentStatus: o.payment?.status ?? null,
   product: o.items?.map((i) => i.productName).join(", "),
   size: o.items?.map((i) => i.size).join(", "),
   quantity: o.items?.reduce((n, i) => n + (i.quantity ?? 0), 0),
@@ -340,7 +367,21 @@ async function handle(req, res) {
     const body = await readJsonBody(req);
     // Explicit final-design approvals (optional; checked before anything is stored).
     const approvals = checkoutApprovals(body, HttpError);
-    const order = createOrder(await acceptOrder(body));
+    const accepted = await acceptOrder(body);
+    // The deposit: checked before anything is stored; a cash code is redeemed
+    // (and a receipt saved) in the SAME transaction as the order — if the code
+    // can't be used, no order exists.
+    const plan = checkPayment(body, req.socket.remoteAddress ?? "?", await loadShared());
+    accepted.payment = initialPayment(plan, accepted.pricing, accepted.createdAt);
+    const userId = currentUser(req)?.id ?? null;
+    let order;
+    try {
+      order = createOrder(accepted, (o) => recordPayment(o, plan, { userId }));
+    } catch (err) {
+      cleanupFailed(plan);
+      throw err;
+    }
+    order = withPayment(order);
     console.log(`order ${order.id} placed (${order.items.length} line${order.items.length > 1 ? "s" : ""})`);
     // Approved lines: Jacket ID + frozen snapshot recorded; Production Tech Pack generated in the background.
     afterOrderPlaced(order, approvals);
@@ -351,6 +392,7 @@ async function handle(req, res) {
   }
 
   if (parts[0] === "api" && parts[1] === "groups") return handleGroups(req, res, url, parts);
+  if (parts[0] === "api" && parts[1] === "support") return handleSupport(req, res, path);
 
   if (parts[0] === "api" && parts[1] === "auth") {
     if (path === "/api/auth/session" && req.method === "GET") return send(res, 200, { user: publicUser(currentUser(req)) });
@@ -384,14 +426,16 @@ async function handle(req, res) {
     // Development tech packs from the live configurator (engineering only, kept apart from order documents):
     // <DATA_DIR>/development-techpacks/<designId>/DEV-NN/.
     if (await handleDevelopmentTechPack(req, res, { parts, url, outRoot: join(DATA_DIR, "development-techpacks"), readJsonBody, send, HttpError })) return;
+    if (parts[2] === "support") return handleAdminSupport(req, res, parts);
+    if (parts[2] === "payments" && parts.length === 3 && req.method === "GET") return send(res, 200, { payments: paymentOverview() });
     const id = parts[3];
     if (parts[2] !== "orders") throw new HttpError(404, "Not found.");
     if (!id && req.method === "GET") {
       const { summariseDesign } = await loadShared();
-      return send(res, 200, { orders: listOrders().map((o) => summary(o, summariseDesign)) });
+      return send(res, 200, { orders: listOrders().map((o) => summary(withPayment(o), summariseDesign)) });
     }
     if (!id || !ORDER_ID.test(id)) throw new HttpError(404, "Order not found.");
-    const order = getOrder(id);
+    const order = withPayment(getOrder(id));
     if (!order) throw new HttpError(404, "Order not found.");
 
     if (parts.length === 4 && req.method === "GET") {
@@ -410,7 +454,41 @@ async function handle(req, res) {
         rfq: rfqSummary(order),
         embroidery,
         embroideryError,
+        transactions: transactionsOf(id),
       });
+    }
+
+    // Deposits: the ledger, admin review of transfers, the balance on delivery.
+    if (parts[4] === "payment") {
+      if (parts.length === 5 && req.method === "GET") return send(res, 200, { payment: order.payment, transactions: transactionsOf(id) });
+      if (parts.length === 6 && req.method === "POST") {
+        const body = await readJsonBody(req, 4 * 1024);
+        const by = adminActor(req, body?.by);
+        if (parts[5] === "approve") approveDeposit(id, by);
+        else if (parts[5] === "reject") rejectDeposit(id, by, typeof body?.reason === "string" ? body.reason.trim().slice(0, 500) : "");
+        else if (parts[5] === "balance") {
+          const method = Object.values(METHOD).includes(body?.method) ? body.method : METHOD.CASH_ON_DELIVERY;
+          recordBalancePayment(id, by, method, typeof body?.reference === "string" ? body.reference.trim().slice(0, 120) : "");
+        } else throw new HttpError(404, "Not found.");
+        console.log(`payment ${parts[5]} on ${id} by ${by}`);
+        const fresh = withPayment(getOrder(id));
+        return send(res, 200, { payment: fresh.payment, transactions: transactionsOf(id) });
+      }
+    }
+
+    // A transfer screenshot: admin only, never cached, never rendered as a page.
+    if (parts[4] === "receipts" && parts.length === 6 && req.method === "GET") {
+      const r = receiptFile(id, parts[5]);
+      if (!r) throw new HttpError(404, "Receipt not found.");
+      res.writeHead(200, {
+        "Content-Type": r.type,
+        "Content-Length": statSync(r.file).size,
+        "Content-Disposition": `${url.searchParams.get("download") === "1" ? "attachment" : "inline"}; filename="${id}-${r.name}"`,
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Security-Policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox",
+      });
+      return createReadStream(r.file).pipe(res);
     }
 
     // Digitized design files: preview.svg, design.dst, metadata.json

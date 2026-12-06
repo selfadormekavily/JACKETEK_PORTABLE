@@ -153,7 +153,7 @@ export default function ReviewPanel() {
       </dl>
 
       <OptionGroup label={t("configurator.review.price")} value={<Price amount={price.unitPrice} />}>
-        <PriceBreakdown price={price} />
+        <PriceBreakdown price={price} withDelivery />
         <p className="text-xs leading-[1.5] text-jk-muted" data-testid="review-group-note">
           {t("configurator.review.groupNote", { min: GROUP_MINIMUM })} <Price amount={GROUP_BASE_PRICE_IQD} />
         </p>

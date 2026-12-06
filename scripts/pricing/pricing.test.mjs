@@ -119,7 +119,7 @@ describe("group quote", () => {
 describe("fixed options", () => {
   test("only five colours exist, in every part's palette", () => {
     assert.deepEqual(M.JACKET_COLOURS.map((c) => c.id), ["burgundy", "dark-navy", "black", "gray", "soya-milk"]);
-    assert.deepEqual(M.JACKET_COLOURS.map((c) => c.hex), ["#780000", "#12255A", "#111111", "#6B6B6B", "#F1E9DA"]);
+    assert.deepEqual(M.JACKET_COLOURS.map((c) => c.hex), ["#4F1021", "#101C30", "#111111", "#6B6B6B", "#F1E9DA"]);
     for (const part of ["felt", "leather", "rib"]) assert.equal(M.paletteFor(part).length, 5);
   });
   test("body = Wool Melton only, sleeves = Leather only", () => {
@@ -172,5 +172,36 @@ describe("old saved designs (backward compatibility)", () => {
   test("historical colour / finish ids still resolve for display (orders are not rewritten)", () => {
     assert.equal(M.getColour("fabric-pink").name, "Pink");
     assert.equal(M.getButtonFinish("gold").name, "Gold");
+  });
+});
+
+describe("delivery fee and the 50 % deposit", () => {
+  test("delivery is 5,000 IQD once per order", () => {
+    assert.equal(M.DELIVERY_FEE_IQD, 5000);
+    assert.equal(M.PRICING.deliveryFee, 5000);
+  });
+  test("total = jackets + paid zones + delivery; deposit = 50 %; remaining = the rest", () => {
+    const jacket130 = M.priceJacket(jacket(text("leftSleeveMiddle"), image("leftSleeveLower"), text("rightSleeveLower"))).unitPrice;
+    assert.deepEqual(M.orderAmounts(jacket130), { subtotal: 130000, delivery: 5000, total: 135000, deposit: 67500, remaining: 67500 });
+    assert.deepEqual(M.orderAmounts(2 * 100000), { subtotal: 200000, delivery: 5000, total: 205000, deposit: 102500, remaining: 102500 });
+  });
+  test("whole dinars: an odd total rounds the deposit up; deposit + remaining = total", () => {
+    const a = M.orderAmounts(100001);
+    assert.equal(a.deposit, 52501);
+    assert.equal(a.remaining, 52500);
+    assert.equal(a.deposit + a.remaining, a.total);
+  });
+});
+
+describe("cash code input formatting (display only; the server validates)", () => {
+  test("digits only, grouped 3-3-3, at most 9", async () => {
+    const esbuild = await import("esbuild");
+    const out = await esbuild.build({ stdin: { contents: 'export * from "@/features/cart/payment";', resolveDir: ROOT, loader: "ts" }, bundle: true, platform: "node", format: "esm", write: false, alias: { "@": join(ROOT, "src") }, logLevel: "silent" });
+    const P = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
+    assert.equal(P.formatCashCode("1234"), "123-4");
+    assert.equal(P.formatCashCode("12a3-45 6789999"), "123-456-789");
+    assert.equal(P.isCompleteCashCode("123-456-789"), true);
+    assert.equal(P.isCompleteCashCode("123-456-78"), false);
+    assert.equal(P.QI_CARD_WALLET, "5137641238");
   });
 });

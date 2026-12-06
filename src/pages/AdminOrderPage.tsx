@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import AdminShell from "@/features/admin/AdminShell";
+import PaymentReview from "@/features/admin/PaymentReview";
 import {
   ApiError,
   embroideryFileUrl,
@@ -10,6 +11,7 @@ import {
   productionPdfUrl,
   rfqPdfUrl,
   type EmbroideryDesign,
+  type LedgerEntry,
   type Measurements,
   type ProductionRecord,
   type RfqLine,
@@ -21,8 +23,6 @@ import { getColour } from "@/features/configurator/model/catalog";
 import type { JacketConfig } from "@/features/configurator/model/types";
 import { DIGITIZING_STATUS } from "@/features/embroidery/types";
 import { ROUTES } from "@/lib/routes";
-
-const PAYMENT = { cod: "Cash on delivery", card: "Card / Visa" } as const;
 
 /** /admin/orders/:orderId — one order: everything the customer submitted, and its PDF. */
 export default function AdminOrderPage() {
@@ -40,6 +40,7 @@ function OrderDetail() {
     measurements: (Measurements | null)[];
     embroidery: EmbroideryDesign[];
     embroideryError: string | null;
+    transactions: LedgerEntry[];
   } | null>(null);
   const [production, setProduction] = useState<ProductionRecord | null>(null);
   const [rfq, setRfq] = useState<RfqLine[]>([]);
@@ -48,7 +49,7 @@ function OrderDetail() {
   useEffect(() => {
     fetchOrder(orderId).then(
       (r) => {
-        setData({ order: r.order, measurements: r.measurements, embroidery: r.embroidery ?? [], embroideryError: r.embroideryError ?? null });
+        setData({ order: r.order, measurements: r.measurements, embroidery: r.embroidery ?? [], embroideryError: r.embroideryError ?? null, transactions: r.transactions ?? [] });
         setProduction(r.production);
         setRfq(r.rfq ?? []);
       },
@@ -78,7 +79,8 @@ function OrderDetail() {
               <Rows
                 rows={[
                   { label: "Name", value: order.customer.fullName },
-                  { label: "Phone", value: order.customer.phone },
+                  { label: "Primary phone", value: order.customer.phone },
+                  { label: "Alternative phone", value: order.customer.phoneAlt ?? "—" },
                   { label: "City", value: order.delivery.city },
                   { label: "Area", value: order.delivery.area },
                   { label: "Full address", value: order.delivery.address },
@@ -87,16 +89,8 @@ function OrderDetail() {
               />
             </Section>
 
-            <Section title="Payment">
-              <Rows
-                rows={[
-                  { label: "Method", value: PAYMENT[order.payment.method] ?? order.payment.method },
-                  { label: "Payment status", value: order.payment.status.replace(/-/g, " ") },
-                  { label: "Subtotal", value: formatPrice(order.pricing.subtotal) },
-                  { label: "Delivery", value: formatPrice(order.pricing.delivery) },
-                  { label: "Total", value: formatPrice(order.pricing.total) },
-                ]}
-              />
+            <Section title="Payment and accounting">
+              <PaymentReview order={order} transactions={data.transactions} />
             </Section>
 
             {order.items.map((item, i) => {

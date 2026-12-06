@@ -1,5 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Link } from "react-router-dom";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import Atmosphere from "@/components/Atmosphere";
 import { NAVY_THREAD } from "@/components/ThreadDyes";
@@ -10,14 +9,13 @@ import { pad2 } from "@/i18n/format";
 import Ltr from "@/i18n/Ltr";
 import { Trans } from "@/i18n/Trans";
 import { useI18n } from "@/i18n/useI18n";
-import { ROUTES } from "@/lib/routes";
 import { exitStyle, seg } from "@/lib/scrollTimeline";
 import { canUseWebGL } from "@/lib/webgl";
 import AnnotationArrows from "@/sections/AnnotationArrows";
 import DesignFrame from "@/sections/DesignFrame";
 import HeroBadges from "@/sections/HeroBadges";
 import { at, useDesignFrame } from "@/sections/frame";
-import HeroStory, { ArrowRight, CompactBackdrop, StoryBackdrop } from "@/sections/HeroStory";
+import HeroStory, { CompactBackdrop, StoryBackdrop } from "@/sections/HeroStory";
 import { stitchMask, useEntrance } from "@/sections/heroIntro";
 import type { AnchorListener } from "@/three/scene/FidelioScene";
 import {
@@ -468,12 +466,10 @@ function OpeningFrame({
         <p className="jk-body jk-hero-lede mt-5 w-[500px]" style={{ fontSize: 22 }}>
           {t("hero.lede")}
         </p>
-        <div className={`mt-10 flex items-center gap-8 ${interactive ? "pointer-events-auto" : ""}`}>
-          <Link to={ROUTES.design} tabIndex={interactive ? undefined : -1} className="jk-btn-primary jk-btn-hero w-[292px]" style={{ fontSize: 13 }}>
-            {t("hero.cta")}
-            <ArrowRight />
-          </Link>
-          <p className="jk-label whitespace-nowrap text-jk-muted">{t("hero.scrollCue")}</p>
+        {/* No "design now" button here: the customer first scrolls down to the
+            prices, the delivery time and the individual / group choice. */}
+        <div className={`mt-10 flex items-center ${interactive ? "pointer-events-auto" : ""}`}>
+          <ScrollCue interactive={interactive} />
         </div>
       </div>
 
@@ -532,28 +528,51 @@ function ColourwayDots({
 }
 
 /**
- * Phones: under the jacket, the headline and the call to action, full
- * width at the thumb (cue hidden). No colour picker here — the jacket's
- * colours are chosen properly in Design Your Jacket.
+ * Phones: under the jacket, the headline and the scroll cue. No colour
+ * picker here — the jacket's colours are chosen properly in Design Your Jacket.
  */
 function CompactOpening({ interactive }: { interactive: boolean }) {
-  const { t } = useI18n();
   return (
     <div className="jk-safe-bottom absolute inset-x-0 px-5" style={exitStyle(CHROME_START, CHROME_END, 16)}>
       <h1 className="jk-hero-title jk-hero-title--compact text-[25px] font-medium leading-[1.14] tracking-[-0.03em] text-jk-navy">
         <Trans k="hero.headline" tags={HEADLINE_TAGS} />
       </h1>
-      <div className={`mt-5 ${interactive ? "" : "pointer-events-none"}`}>
-        <Link
-          to={ROUTES.design}
-          tabIndex={interactive ? undefined : -1}
-          className="jk-btn-primary jk-btn-hero h-14 w-full py-0"
-        >
-          {t("hero.cta")}
-          <ArrowRight />
-        </Link>
+      <div className={`mt-4 flex justify-center ${interactive ? "" : "pointer-events-none"}`}>
+        <ScrollCue interactive={interactive} compact />
       </div>
     </div>
+  );
+}
+
+/**
+ * "Discover more" with a stitched ring and a gently falling arrow: a quiet
+ * invitation to scroll (not a button-styled call to action). A tap glides
+ * to the prices and delivery section (#offer, sections/GroupOffer.tsx).
+ */
+function ScrollCue({ interactive, compact = false }: { interactive: boolean; compact?: boolean }) {
+  const { t } = useI18n();
+  const go = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("offer")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+  return (
+    <button
+      type="button"
+      onClick={go}
+      tabIndex={interactive ? undefined : -1}
+      aria-label={t("hero.discoverAria")}
+      className={`jk-scroll-cue ${compact ? "jk-scroll-cue--compact" : ""}`}
+      data-testid="hero-scroll-cue"
+    >
+      <span className="jk-scroll-cue__ring" aria-hidden="true">
+        <svg className="jk-scroll-cue__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 5v13M6.5 12.5 12 18l5.5-5.5" />
+        </svg>
+      </span>
+      <span className="jk-label whitespace-nowrap" style={{ fontSize: compact ? 10.5 : 12 }}>
+        {t("hero.discover")}
+      </span>
+    </button>
   );
 }
 

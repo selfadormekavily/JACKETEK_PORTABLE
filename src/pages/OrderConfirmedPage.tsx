@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { cityKey } from "@/features/cart/cities";
 import { Receipt } from "@/features/cart/components/editorial";
 import { ArrowRight, PageShell, PageTitle, Price, PriceRows } from "@/features/cart/components/ui";
+import { formatIqd } from "@/features/cart/pricing";
 import { getOrder } from "@/features/cart/orderService";
 import type { Order } from "@/features/cart/types";
 import Ltr from "@/i18n/Ltr";
@@ -64,6 +65,7 @@ export default function OrderConfirmedPage() {
                 {t("order.prepare")}
               </span>
             </p>
+            <DepositState order={order} />
             <p className="jk-body mt-8">
               <Trans
                 k="order.callYou"
@@ -100,13 +102,71 @@ export default function OrderConfirmedPage() {
               ))}
             </ul>
             <PriceRows {...order.pricing} />
-            <div className="jk-dashed-top mt-2 flex items-baseline justify-between py-3">
+            <div className="jk-dashed-top mt-2 flex items-baseline justify-between gap-4 py-3">
               <span className="jk-label text-jk-muted">{t("order.payment")}</span>
               <span className="text-[14px] text-jk-ink">{t(`order.paymentMethod.${order.payment.method}`)}</span>
             </div>
+            {order.pricing.deposit !== undefined && (
+              <>
+                <div className="jk-dashed-top flex items-baseline justify-between gap-4 py-3">
+                  <span className="jk-label text-jk-muted">{t("order.deposit.paidNow")}</span>
+                  <span className="text-[14px] text-jk-ink">
+                    <Price amount={order.pricing.deposit} />
+                  </span>
+                </div>
+                <div className="jk-dashed-top flex items-baseline justify-between gap-4 py-3">
+                  <span className="jk-label text-jk-muted">{t("order.deposit.status")}</span>
+                  <span className="text-[14px] font-medium text-jk-ink" data-testid="deposit-status">
+                    {order.payment.status === "DEPOSIT_PAID" || order.payment.status === "FULLY_PAID"
+                      ? t("order.deposit.statusConfirmed")
+                      : t("order.deposit.statusReview")}
+                  </span>
+                </div>
+                <div className="jk-dashed-top flex items-baseline justify-between gap-4 py-3">
+                  <span className="jk-label text-jk-muted">{t("order.deposit.remaining")}</span>
+                  <span className="text-[14px] text-jk-ink">
+                    <Price amount={order.pricing.remaining ?? null} />
+                  </span>
+                </div>
+              </>
+            )}
           </Receipt>
         </div>
       )}
     </PageShell>
+  );
+}
+
+/**
+ * Order placed ≠ deposit confirmed: a redeemed cash code confirms the
+ * deposit at once; a Qi Card screenshot stays under review until an admin
+ * approves it — never shown as paid before then.
+ */
+function DepositState({ order }: { order: Order }) {
+  const { t } = useI18n();
+  if (order.pricing.deposit === undefined) return null;
+  const confirmed = order.payment.status === "DEPOSIT_PAID" || order.payment.status === "FULLY_PAID";
+  const amount = `${formatIqd(order.pricing.deposit)} ${t("cart.price.currency")}`;
+  return (
+    <div className={`jk-deposit-state mt-8 ${confirmed ? "jk-deposit-state--confirmed" : "jk-deposit-state--review"}`} role="status" data-testid="deposit-state">
+      <span className="jk-deposit-state__mark" aria-hidden="true">
+        {confirmed ? (
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <circle cx="12" cy="12" r="8" />
+            <path d="M12 7.5V12l3 2" />
+          </svg>
+        )}
+      </span>
+      <div className="min-w-0">
+        <p className="text-[16px] font-semibold leading-[1.35] text-jk-ink">{confirmed ? t("order.deposit.confirmedTitle") : t("order.deposit.reviewTitle")}</p>
+        <p className="mt-1 text-[14px] leading-[1.55] text-jk-body">
+          {confirmed ? t("order.deposit.confirmedBody", { amount }) : t("order.deposit.reviewBody", { amount })}
+        </p>
+      </div>
+    </div>
   );
 }

@@ -16,4 +16,8 @@ export const ROUTES = {
   admin: "/admin",
   /** The admin dashboard: all orders; /admin/orders/:orderId for one. */
   adminOrders: "/admin/orders",
+  /** Deposits and the payment ledger. */
+  adminPayments: "/admin/payments",
+  /** Customer support inbox. */
+  adminSupport: "/admin/support",
 } as const;

@@ -46,7 +46,7 @@ const cart = {
   },
   price: {
     subtotal: "Subtotal",
-    delivery: "Delivery",
+    delivery: "Delivery fee",
     total: "Total",
     tbc: "To be confirmed",
     currency: "IQD",
@@ -55,6 +55,7 @@ const cart = {
     groupBase: "Group jacket price",
     zoneSurcharge: "{zone} embroidery",
     jacketTotal: "Jacket total",
+    orderTotal: "Order total",
     each: "each",
   },
   progress: {
