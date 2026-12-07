@@ -1,13 +1,15 @@
-// Deposits, cash codes, Qi Card receipts, admin review, the ledger and the
-// support chat — backend integration tests (node:test).
+// Deposits, the cash payment QR + cashier PIN, Qi Card receipts (and their
+// resubmission), admin review, the ledger, order ownership and the support
+// chat — backend integration tests (node:test).
 //   npm run test:payments
-// Starts the real server on a free port with an empty temporary DATA_DIR,
-// creates a batch of cash codes with the real generator (CSV only), and
-// talks to the server over HTTP as checkout / the admin / the widget would.
-// The project's own server-data/ is never touched.
+// Starts the real server on a free port with an empty temporary DATA_DIR, a
+// random test cashier PIN (never the real one) and a test PUBLIC_APP_URL, and
+// talks to it over HTTP as checkout / the customer / the cashier / the admin /
+// the widget would. The project's own server-data/ is never touched.
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { randomInt } from "node:crypto";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -20,6 +22,9 @@ import { loadShared } from "../../server/tsModule.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const ADMIN_KEY = "test-admin-key-payments-0123";
 const SECRET = "test-payment-code-secret-0123456789abcdef";
+/** A random PIN for this run only (the real one lives in .env.local and never in tests). */
+const PIN = String(randomInt(1e6, 1e7));
+const PUBLIC = "https://pay.jacketek.test";
 const DATA = mkdtempSync(join(tmpdir(), "jk-payments-"));
 
 const freePort = () =>
@@ -36,7 +41,6 @@ const freePort = () =>
 let base = "";
 let child;
 let out = "";
-let codes = [];
 let admin = "";
 
 const png = (w = 40, h = 30, v = 230) => `data:image/png;base64,${encodePng({ width: w, height: h, data: Buffer.alloc(w * h * 4, v) }).toString("base64")}`;
@@ -73,7 +77,7 @@ async function get(path, headers = {}) {
 }
 const adminGet = (path) => get(path, { Cookie: admin });
 const adminPost = (path, body) => post(path, body, { Cookie: admin, "X-Jacketek-Admin": "1" });
-const placeOrder = (body) => post("/api/orders", body);
+const placeOrder = (body, headers = {}) => post("/api/orders", body, headers);
 const db = () => {
   const d = new DatabaseSync(join(DATA, "jacketek.db"), { readOnly: true });
   return d;
@@ -84,19 +88,37 @@ const orderCount = () => {
   d.close();
   return n;
 };
-let nextCode = 0;
-const freshCode = () => codes[nextCode++];
+/** A writable connection (the server keeps its own; SQLite serialises the writes). */
+const writeDb = (fn) => {
+  const d = new DatabaseSync(join(DATA, "jacketek.db"));
+  d.exec("PRAGMA busy_timeout = 5000");
+  try {
+    return fn(d);
+  } finally {
+    d.close();
+  }
+};
+const cookieOf = (res) => res.headers.getSetCookie().map((c) => c.split(";")[0]);
+const CASH = { method: "CASH_PAYMENT_POINT" };
+/** Places a cash order; returns { order, cookie } (the cookie makes you its owner). */
+async function cashOrder(overrides = {}) {
+  const r = await placeOrder(order(CASH, overrides));
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  return { order: r.body.order, cookie: cookieOf(r).find((c) => c.startsWith("jk_customer=")) };
+}
+const tokenOf = (o) => o.payment.cash.path.split("/").pop();
+const SAME = { "X-JACKETEK-Auth": "1" };
+const cashier = (token) => get(`/api/cash-payment/verify/${token}`);
+const confirmCash = (token, body) => post(`/api/cash-payment/verify/${token}/confirm`, body, SAME);
+const cashTxs = (orderId) => {
+  const d = db();
+  const rows = d.prepare("SELECT type, method, amount_iqd, status, payment_point_id, source FROM payment_transactions WHERE order_id = ?").all(orderId).map((r) => ({ ...r }));
+  d.close();
+  return rows;
+};
 
 before(async () => {
-  const env = { ...process.env, DATA_DIR: DATA, PAYMENT_CODE_SECRET: SECRET };
-  // The real generator: 100 codes, CSV only (no browser in CI).
-  execFileSync(process.execPath, [join(ROOT, "scripts/payments/generate-cash-codes.mjs"), "100", "--no-pdf"], { cwd: ROOT, env, stdio: "pipe" });
-  const dir = join(DATA, "payment-codes");
-  const csv = readdirSync(dir).find((f) => f.endsWith(".csv"));
-  const lines = readFileSync(join(dir, csv), "utf8").replace(/^﻿/, "").trim().split(/\r?\n/);
-  assert.equal(lines[0], "Code,Batch,Status");
-  codes = lines.slice(1).map((l) => l.split(",")[0]);
-
+  const env = { ...process.env, DATA_DIR: DATA, PAYMENT_CODE_SECRET: SECRET, BOOK_CENTER_CASHIER_PIN: PIN, PUBLIC_APP_URL: `${PUBLIC}/` };
   const port = await freePort();
   base = `http://127.0.0.1:${port}`;
   child = spawn(process.execPath, [join(ROOT, "server/index.mjs")], { cwd: ROOT, env: { ...env, PORT: String(port), ADMIN_KEY }, stdio: ["ignore", "pipe", "pipe"] });
@@ -118,24 +140,6 @@ after(async () => {
   } catch {
     /* Windows may still hold the database briefly */
   }
-});
-
-describe("cash code generator", () => {
-  test("100 unique codes, XXX-XXX-XXX, stored only as keyed hashes", () => {
-    assert.equal(codes.length, 100);
-    assert.equal(new Set(codes).size, 100);
-    for (const c of codes) assert.match(c, /^\d{3}-\d{3}-\d{3}$/);
-    const d = db();
-    const rows = d.prepare("SELECT code_hash, status, batch_id FROM payment_codes").all();
-    d.close();
-    assert.equal(rows.length, 100);
-    assert.ok(rows.every((r) => r.status === "AVAILABLE" && /^[0-9a-f]{64}$/.test(r.code_hash)));
-    // No plaintext code anywhere in the database file.
-    const raw = readFileSync(join(DATA, "jacketek.db")).toString("latin1");
-    for (const c of codes.slice(0, 20)) {
-      assert.ok(!raw.includes(c) && !raw.includes(c.replace(/-/g, "")), "plaintext code found in the database");
-    }
-  });
 });
 
 describe("order amounts (server-side)", () => {
@@ -180,80 +184,292 @@ describe("order amounts (server-side)", () => {
   });
 });
 
-describe("cash at Book Center", () => {
-  let cashOrder;
-  test("a valid code is redeemed: DEPOSIT_PAID, CASH_PAYMENT_POINT, Book Center, ledger CONFIRMED", async () => {
-    const code = freshCode();
-    const r = await placeOrder(order({ method: "CASH_PAYMENT_POINT", code }));
-    assert.equal(r.status, 201, JSON.stringify(r.body));
-    cashOrder = r.body.order;
-    assert.equal(cashOrder.payment.method, "CASH_PAYMENT_POINT");
-    assert.equal(cashOrder.payment.status, "DEPOSIT_PAID");
-    assert.equal(cashOrder.payment.location, "Book Center");
-    assert.equal(cashOrder.payment.depositReceived, 57500);
-    assert.equal(cashOrder.payment.balance, 57500);
-    assert.ok(cashOrder.payment.depositConfirmedAt);
-    assert.equal(JSON.stringify(r.body).includes(code), false, "the code is never echoed");
+describe("cash at Book Center: payment QR + cashier PIN", () => {
+  let a; // { order, cookie }
+  let tokenA = "";
+
+  test("a cash order gets a secure payment QR token and a PAY- reference; nothing is paid yet", async () => {
+    a = await cashOrder();
+    const p = a.order.payment;
+    assert.equal(p.method, "CASH_PAYMENT_POINT");
+    assert.equal(p.status, "UNPAID");
+    assert.equal(p.pointId, "BOOK_CENTER_HAY_AL_JAMIAA");
+    assert.equal(p.location, "Book Center");
+    assert.equal(p.depositRequired, 57500);
+    assert.equal(p.depositReceived, 0);
+    assert.equal(p.balance, 115000);
+    assert.match(p.cash.reference, /^PAY-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/);
+    assert.match(p.cash.path, /^\/cash-payment\/verify\/[A-Za-z0-9_-]{43}$/);
+    tokenA = tokenOf(a.order);
+    assert.ok(!tokenA.includes(a.order.id), "the token doesn't contain the order id");
+    assert.deepEqual(cashTxs(a.order.id), [], "no ledger entry before the cashier confirms");
+    // Only hashes are stored: neither the token nor the reference is in the database file.
     const d = db();
-    const c = d.prepare("SELECT status, redeemed_order_id, redeemed_at FROM payment_codes WHERE redeemed_order_id = ?").get(cashOrder.id);
-    const tx = d.prepare("SELECT type, method, amount_iqd, status FROM payment_transactions WHERE order_id = ?").all(cashOrder.id);
+    const row = d.prepare("SELECT * FROM cash_payment_tokens WHERE order_id = ?").get(a.order.id);
     d.close();
-    assert.equal(c.status, "REDEEMED");
-    assert.ok(c.redeemed_at);
-    assert.deepEqual(tx.map((t) => ({ ...t })), [{ type: "DEPOSIT", method: "CASH_PAYMENT_POINT", amount_iqd: 57500, status: "CONFIRMED" }]);
-    // Typed without dashes works too.
-    const plain = await placeOrder(order({ method: "CASH_PAYMENT_POINT", code: freshCode().replace(/-/g, "") }));
-    assert.equal(plain.status, 201);
+    assert.match(row.token_hash, /^[0-9a-f]{64}$/);
+    assert.match(row.reference_hash, /^[0-9a-f]{64}$/);
+    assert.equal(row.status, "ACTIVE");
+    const raw = readFileSync(join(DATA, "jacketek.db")).toString("latin1");
+    assert.ok(!raw.includes(tokenA) && !raw.includes(p.cash.reference), "plaintext token / reference stored");
+    // Each order gets its own token.
+    const other = await cashOrder();
+    assert.notEqual(tokenOf(other.order), tokenA);
+    assert.notEqual(other.order.payment.cash.reference, p.cash.reference);
   });
 
-  test("an invalid code is refused with a neutral message and nothing is stored", async () => {
-    const before = orderCount();
-    let wrong;
-    do wrong = `${String(Math.floor(Math.random() * 1e9)).padStart(9, "0")}`;
-    while (codes.includes(`${wrong.slice(0, 3)}-${wrong.slice(3, 6)}-${wrong.slice(6)}`));
-    const r = await placeOrder(order({ method: "CASH_PAYMENT_POINT", code: wrong }));
-    assert.equal(r.status, 400);
-    assert.equal(r.body.code, "CODE_INVALID");
-    const fmt = await placeOrder(order({ method: "CASH_PAYMENT_POINT", code: "12-34" }));
-    assert.equal(fmt.status, 400);
-    assert.equal(fmt.body.code, "CODE_FORMAT");
-    assert.equal(orderCount(), before);
+  test("the QR URL uses the configured public address (never localhost) and never carries the PIN or amounts", async () => {
+    const url = a.order.payment.cash.url;
+    assert.equal(url, `${PUBLIC}${a.order.payment.cash.path}`);
+    assert.ok(!url.includes("localhost") && !url.includes("127.0.0.1"));
+    assert.ok(!url.includes(PIN), "PIN in the QR URL");
+    assert.ok(!url.includes("57500") && !url.includes("deposit"), "amount in the QR URL");
+    // The PIN is never in any response, nor in the server's log.
+    assert.ok(!JSON.stringify(a.order).includes(PIN));
   });
 
-  test("a redeemed code cannot be reused (same message as an unknown code)", async () => {
-    const code = freshCode();
-    assert.equal((await placeOrder(order({ method: "CASH_PAYMENT_POINT", code }))).status, 201);
-    const again = await placeOrder(order({ method: "CASH_PAYMENT_POINT", code }));
-    assert.equal(again.status, 400);
-    assert.equal(again.body.code, "CODE_INVALID");
-    assert.equal(again.body.error, "This payment code can't be used. Check the code on your receipt, or contact us.");
-    assert.doesNotMatch(again.body.error, /already|redeemed|another|order/i);
+  test("without PUBLIC_APP_URL the page builds the QR from its own origin; bad values are ignored", () => {
+    const run = (value) =>
+      execFileSync(process.execPath, ["--input-type=module", "-e", 'const p = await import("./server/payments.mjs"); process.stdout.write("@@" + JSON.stringify(p.publicBase()) + "@@")'], {
+        cwd: ROOT,
+        env: { ...process.env, DATA_DIR: mkdtempSync(join(tmpdir(), "jk-public-")), PUBLIC_APP_URL: value, PAYMENT_CODE_SECRET: SECRET },
+        encoding: "utf8",
+      }).match(/@@(.*)@@/)[1];
+    assert.equal(JSON.parse(run("")), null);
+    assert.equal(JSON.parse(run("https://abc123.ngrok-free.app/")), "https://abc123.ngrok-free.app");
+    assert.equal(JSON.parse(run("javascript:alert(1)")), null);
+    assert.equal(JSON.parse(run("not a url")), null);
   });
 
-  test("simultaneous checkouts with one code: exactly one succeeds", async () => {
-    const code = freshCode();
-    const before = orderCount();
-    const results = await Promise.all(Array.from({ length: 4 }, () => placeOrder(order({ method: "CASH_PAYMENT_POINT", code }))));
-    assert.deepEqual(results.map((r) => r.status).sort(), [201, 400, 400, 400]);
-    assert.equal(orderCount(), before + 1);
+  test("the QR opens the cashier page: the order, the customer, the server's deposit; no PIN, no secrets", async () => {
+    const r = await cashier(tokenA);
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get("cache-control"), "no-store");
+    assert.equal(r.headers.get("referrer-policy"), "no-referrer");
+    const v = r.body.payment;
+    assert.equal(v.state, "PAYABLE");
+    assert.equal(v.orderId, a.order.id);
+    assert.equal(v.customerName, "Deposit Test");
+    assert.equal(v.phone, "+9647701234567");
+    assert.equal(v.total, 115000);
+    assert.equal(v.deposit, 57500);
+    assert.equal(v.remaining, 57500);
+    assert.equal(v.paymentStatus, "UNPAID");
+    assert.deepEqual(v.paymentPoint, { id: "BOOK_CENTER_HAY_AL_JAMIAA", name: "Book Center" });
+    assert.ok(!JSON.stringify(r.body).includes(PIN));
+    // The typed reference finds the same order (any case / spacing).
+    const ref = a.order.payment.cash.reference;
+    const byRef = await get(`/api/cash-payment/reference/${encodeURIComponent(ref.toLowerCase().replace("-", " "))}`);
+    assert.equal(byRef.status, 200);
+    assert.equal(byRef.body.payment.orderId, a.order.id);
+    assert.equal(byRef.body.payment.token, tokenA);
+  });
+
+  test("an unknown or malformed token / reference gets the same generic answer", async () => {
+    const forged = tokenA.slice(0, -4) + (tokenA.endsWith("AAAA") ? "BBBB" : "AAAA");
+    for (const t of [forged, "abc", "x".repeat(43)]) {
+      const r = await cashier(t);
+      assert.equal(r.status, 404, t);
+      assert.equal(r.body.error, "This payment reference isn't valid.");
+      assert.ok(!JSON.stringify(r.body).includes("order"), "no hint about other orders");
+    }
+    assert.equal((await get("/api/cash-payment/reference/PAY-222222")).status, 404);
+    assert.equal((await confirmCash(forged, { pin: PIN })).status, 404);
+  });
+
+  test("a wrong PIN is refused with a neutral message and records nothing", async () => {
+    const r = await confirmCash(tokenA, { pin: "0000000" });
+    assert.equal(r.status, 403);
+    assert.equal(r.body.error, "The confirmation PIN is incorrect.");
+    assert.equal(r.body.code, "CASHIER_PIN_WRONG");
+    assert.equal((await post(`/api/cash-payment/verify/${tokenA}/confirm`, { pin: PIN })).status, 403, "the page's same-site header is required");
+    assert.deepEqual(cashTxs(a.order.id), []);
+    assert.equal((await cashier(tokenA)).body.payment.paymentStatus, "UNPAID");
+  });
+
+  test("a client-sent amount is never used: a stale expected deposit is refused; extra fields are ignored", async () => {
+    const stale = await confirmCash(tokenA, { pin: PIN, expectedDeposit: 1000 });
+    assert.equal(stale.status, 409);
+    assert.equal(stale.body.code, "CASH_AMOUNT_CHANGED");
+    assert.deepEqual(cashTxs(a.order.id), []);
+  });
+
+  test("the right PIN confirms exactly the server's deposit: DEPOSIT_PAID, ledger CONFIRMED, remaining updated", async () => {
+    const r = await confirmCash(tokenA, { pin: PIN, expectedDeposit: 57500, amount: 1, amount_iqd: 1, status: "FULLY_PAID" });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    assert.equal(r.body.payment.already, false);
+    assert.equal(r.body.payment.state, "PAID");
+    assert.equal(r.body.payment.confirmed.amount, 57500);
+    assert.ok(r.body.payment.confirmed.at);
+    assert.deepEqual(cashTxs(a.order.id), [
+      { type: "DEPOSIT", method: "CASH_PAYMENT_POINT", amount_iqd: 57500, status: "CONFIRMED", payment_point_id: "BOOK_CENTER_HAY_AL_JAMIAA", source: "CASHIER_PIN_QR" },
+    ]);
     const d = db();
-    const n = d.prepare("SELECT COUNT(*) AS n FROM payment_transactions WHERE method = 'CASH_PAYMENT_POINT' AND reference = (SELECT id FROM payment_codes WHERE redeemed_order_id = ?)").get(results.find((r) => r.status === 201).body.order.id).n;
+    const o = d.prepare("SELECT payment_status, deposit_received, balance_remaining, deposit_confirmed_at, deposit_confirmed_by FROM orders WHERE id = ?").get(a.order.id);
+    const t = d.prepare("SELECT status, used_at FROM cash_payment_tokens WHERE order_id = ?").get(a.order.id);
     d.close();
-    assert.equal(n, 1);
+    assert.equal(o.payment_status, "DEPOSIT_PAID", "not FULLY_PAID: only the deposit was paid");
+    assert.equal(o.deposit_received, 57500);
+    assert.equal(o.balance_remaining, 57500);
+    assert.ok(o.deposit_confirmed_at);
+    assert.equal(o.deposit_confirmed_by, "Book Center cashier");
+    assert.equal(t.status, "USED");
+    // The customer's own page now shows it.
+    const mine = await get(`/api/orders/${a.order.id}`, { Cookie: a.cookie });
+    assert.equal(mine.body.order.payment.status, "DEPOSIT_PAID");
+    assert.equal(mine.body.order.payment.depositReceived, 57500);
+    assert.ok(!out.includes(PIN), "the PIN appears in the server log");
+  });
+
+  test("scanning again: 'already confirmed' with amount and time — no second deposit, ever", async () => {
+    const view = await cashier(tokenA);
+    assert.equal(view.body.payment.state, "PAID");
+    assert.equal(view.body.payment.confirmed.amount, 57500);
+    const again = await confirmCash(tokenA, { pin: PIN, expectedDeposit: 57500 });
+    assert.equal(again.status, 200);
+    assert.equal(again.body.payment.already, true);
+    assert.equal(cashTxs(a.order.id).length, 1);
+  });
+
+  test("simultaneous confirmations of one order record exactly one deposit", async () => {
+    const b = await cashOrder();
+    const t = tokenOf(b.order);
+    const results = await Promise.all(Array.from({ length: 4 }, () => confirmCash(t, { pin: PIN })));
+    assert.deepEqual(results.map((r) => r.status), [200, 200, 200, 200]);
+    assert.equal(results.filter((r) => r.body.payment.already === false).length, 1);
+    assert.equal(cashTxs(b.order.id).length, 1);
+    // The database itself refuses a second confirmed cash deposit for an order.
+    assert.throws(() =>
+      writeDb((d) =>
+        d.prepare("INSERT INTO payment_transactions (id, order_id, type, method, amount_iqd, status, created_at) VALUES ('PT-dup', ?, 'DEPOSIT', 'CASH_PAYMENT_POINT', 1, 'CONFIRMED', 'x')").run(b.order.id)
+      )
+    );
+  });
+
+  test("one order's QR never confirms another order", async () => {
+    const small = await cashOrder();
+    const big = await cashOrder({ items: [{ productId: "graduation-jacket", productName: "Graduation Jacket", size: "L", quantity: 3, customization: design() }] });
+    assert.notEqual(big.order.payment.depositRequired, small.order.payment.depositRequired);
+    // The small order's token with the big order's amount: refused (the page is about another order).
+    const wrong = await confirmCash(tokenOf(small.order), { pin: PIN, expectedDeposit: big.order.payment.depositRequired });
+    assert.equal(wrong.status, 409);
+    const ok = await confirmCash(tokenOf(small.order), { pin: PIN, expectedDeposit: small.order.payment.depositRequired });
+    assert.equal(ok.body.payment.orderId, small.order.id);
+    assert.equal(cashTxs(small.order.id).length, 1);
+    assert.deepEqual(cashTxs(big.order.id), [], "the other order is untouched");
+  });
+
+  test("a cancelled (or voided) order can't be paid", async () => {
+    const c = await cashOrder();
+    writeDb((d) => d.prepare("UPDATE orders SET status = 'cancelled' WHERE id = ?").run(c.order.id));
+    const view = await cashier(tokenOf(c.order));
+    assert.equal(view.status, 200);
+    assert.equal(view.body.payment.state, "NOT_PAYABLE");
+    assert.equal(view.body.payment.deposit, undefined, "no amount offered");
+    const r = await confirmCash(tokenOf(c.order), { pin: PIN });
+    assert.equal(r.status, 409);
+    assert.equal(r.body.code, "CASH_NOT_PAYABLE");
+    assert.deepEqual(cashTxs(c.order.id), []);
+    const v = await cashOrder();
+    writeDb((d) => d.prepare("UPDATE cash_payment_tokens SET status = 'VOID' WHERE order_id = ?").run(v.order.id));
+    assert.equal((await confirmCash(tokenOf(v.order), { pin: PIN })).status, 409);
   });
 
   test("the customer cannot mark an order paid", async () => {
-    const r = await placeOrder({ ...order({ method: "QI_CARD_TRANSFER", receipt: { dataUrl: png() }, status: "DEPOSIT_PAID" }), status: "paid" });
+    const r = await placeOrder({ ...order({ method: "CASH_PAYMENT_POINT", status: "DEPOSIT_PAID", depositReceived: 57500, code: "123-456-789" }), status: "paid" });
     assert.equal(r.status, 201);
-    assert.equal(r.body.order.payment.status, "DEPOSIT_PENDING");
+    assert.equal(r.body.order.payment.status, "UNPAID");
+    assert.equal(r.body.order.payment.depositReceived, 0);
+    const q = await placeOrder({ ...order({ method: "QI_CARD_TRANSFER", receipt: { dataUrl: png() }, status: "DEPOSIT_PAID" }), status: "paid" });
+    assert.equal(q.body.order.payment.status, "DEPOSIT_PENDING");
   });
 
   test("the balance is recorded by the admin → FULLY_PAID", async () => {
-    const r = await adminPost(`/api/admin/orders/${cashOrder.id}/payment/balance`, { by: "Tester" });
+    const r = await adminPost(`/api/admin/orders/${a.order.id}/payment/balance`, { by: "Tester" });
     assert.equal(r.status, 200);
     assert.equal(r.body.payment.status, "FULLY_PAID");
     assert.equal(r.body.payment.balance, 0);
     assert.deepEqual(r.body.transactions.map((t) => [t.type, t.status, t.amount]), [["DEPOSIT", "CONFIRMED", 57500], ["BALANCE_PAYMENT", "CONFIRMED", 57500]]);
+  });
+
+  test("the admin sees the cash QR payment: point, reference, transaction id — never the PIN", async () => {
+    const list = await adminGet("/api/admin/payments");
+    const row = list.body.payments.find((p) => p.id === a.order.id);
+    assert.equal(row.method, "CASH_PAYMENT_POINT");
+    assert.equal(row.pointId, "BOOK_CENTER_HAY_AL_JAMIAA");
+    assert.equal(row.cashReference, a.order.payment.cash.reference);
+    assert.match(row.transactionId, /^PT-/);
+    assert.ok(row.depositConfirmedAt);
+    assert.equal(row.depositConfirmedBy, "Book Center cashier");
+    assert.equal(row.phoneAlt, "+9647801234567");
+    const detail = await adminGet(`/api/admin/orders/${a.order.id}`);
+    assert.equal(detail.body.cashPayment.reference, a.order.payment.cash.reference);
+    assert.ok(!JSON.stringify(list.body).includes(PIN) && !JSON.stringify(detail.body).includes(PIN));
+  });
+
+  test("orders paid with a retired printed code stay readable (and get no QR)", async () => {
+    const legacy = await placeOrder(order({ method: "QI_CARD_TRANSFER", receipt: { dataUrl: png() } }));
+    const id = legacy.body.order.id;
+    // Shape the row as a v4 cash-code order was stored.
+    writeDb((d) => {
+      d.prepare("INSERT INTO payment_codes (id, code_hash, batch_id, status, created_at, redeemed_at, redeemed_order_id) VALUES ('PC-legacy', ?, 'B-OLD', 'REDEEMED', 'x', '2026-12-06T00:00:00Z', ?)").run("f".repeat(64), id);
+      d.prepare("DELETE FROM payment_transactions WHERE order_id = ?").run(id);
+      d.prepare("DELETE FROM payment_receipts WHERE order_id = ?").run(id);
+      d.prepare("INSERT INTO payment_transactions (id, order_id, type, method, amount_iqd, status, created_at, confirmed_at, reference, actor) VALUES ('PT-legacy', ?, 'DEPOSIT', 'CASH_PAYMENT_POINT', 57500, 'CONFIRMED', 'x', '2026-12-06T00:00:00Z', 'PC-legacy', 'cash-code')").run(id);
+      d.prepare("UPDATE orders SET payment_method = 'CASH_PAYMENT_POINT', payment_code_id = 'PC-legacy', payment_receipt_id = NULL, payment_location = 'Book Center', payment_status = 'DEPOSIT_PAID', deposit_received = 57500, balance_remaining = 57500 WHERE id = ?").run(id);
+    });
+    const detail = await adminGet(`/api/admin/orders/${id}`);
+    assert.equal(detail.status, 200);
+    assert.deepEqual(detail.body.order.payment.cashCode, { id: "PC-legacy", status: "REDEEMED", redeemedAt: "2026-12-06T00:00:00Z" });
+    assert.equal(detail.body.order.payment.status, "DEPOSIT_PAID");
+    assert.equal(detail.body.cashPayment, null);
+    const row = (await adminGet("/api/admin/payments")).body.payments.find((p) => p.id === id);
+    assert.equal(row.cashCode, "REDEEMED");
+    assert.equal(row.cashReference, null);
+    // The old code checkout no longer exists: a code sent with a new order is ignored (no redemption).
+    const r = await placeOrder(order({ method: "CASH_PAYMENT_POINT", code: "000-000-001" }));
+    assert.equal(r.body.order.payment.status, "UNPAID");
+  });
+
+  test("repeated wrong PINs pause confirmations for 15 minutes (per QR and per phone)", async () => {
+    const c = await cashOrder();
+    const t = tokenOf(c.order);
+    const statuses = [];
+    for (let i = 0; i < 6; i++) statuses.push((await confirmCash(t, { pin: `9${i}9${i}9${i}9` })).status);
+    assert.deepEqual(statuses, [403, 403, 403, 403, 403, 429]);
+    const locked = await confirmCash(t, { pin: PIN });
+    assert.equal(locked.status, 429, "even the right PIN waits");
+    assert.equal(locked.body.code, "CASHIER_PIN_LOCKED");
+    assert.deepEqual(cashTxs(c.order.id), []);
+    assert.equal((await cashier(t)).body.payment.state, "PAYABLE", "the order itself stays payable");
+  });
+});
+
+describe("order ownership (the customer's own order only)", () => {
+  test("the browser that placed an order can read it; anyone else gets 'not found'", async () => {
+    const c = await cashOrder();
+    assert.match(c.cookie, /^jk_customer=[0-9a-f]{64}$/);
+    const mine = await get(`/api/orders/${c.order.id}`, { Cookie: c.cookie });
+    assert.equal(mine.status, 200);
+    assert.equal(mine.body.order.payment.cash.reference, c.order.payment.cash.reference);
+    assert.deepEqual(mine.body.order.items[0].customization.embroidery, [], "no artwork in the status view");
+    assert.equal((await get(`/api/orders/${c.order.id}`)).status, 404);
+    assert.equal((await get(`/api/orders/${c.order.id}`, { Cookie: `jk_customer=${"a".repeat(64)}` })).status, 404);
+    assert.equal((await get("/api/orders/JK-NOPE-0000", { Cookie: c.cookie })).status, 404);
+    // A second order from the same browser keeps the same owner key (no new cookie).
+    const again = await placeOrder(order(CASH), { Cookie: c.cookie });
+    assert.equal(again.status, 201);
+    assert.equal(cookieOf(again).some((x) => x.startsWith("jk_customer=")), false);
+    assert.equal((await get(`/api/orders/${again.body.order.id}`, { Cookie: c.cookie })).status, 200);
+  });
+
+  test("a signed-in customer reads their orders from any browser", async () => {
+    const signup = await post("/api/auth/signup", { firstName: "Owner", lastName: "Test", method: "email", email: `owner-${Date.now()}@example.com`, password: "correct-horse-battery" }, SAME);
+    assert.equal(signup.status, 201, JSON.stringify(signup.body));
+    const session = cookieOf(signup)[0];
+    const placed = await placeOrder(order(CASH), { Cookie: session });
+    assert.equal(placed.status, 201);
+    assert.equal((await get(`/api/orders/${placed.body.order.id}`, { Cookie: session })).status, 200);
   });
 });
 
@@ -341,7 +557,6 @@ describe("Qi Card transfer", () => {
 });
 
 describe("support chat", () => {
-  const SAME = { "X-JACKETEK-Auth": "1" };
   let a = "";
   let threadId = "";
   test("a guest can start a conversation; messages are plain text", async () => {
@@ -398,21 +613,141 @@ describe("support chat", () => {
   });
 });
 
+describe("Qi Card: a rejected screenshot can be replaced", () => {
+  let q; // { order, cookie }
+  test("after a rejection the owner uploads a new one → DEPOSIT_PENDING; the rejected one is kept", async () => {
+    const r = await placeOrder(order({ method: "QI_CARD_TRANSFER", receipt: { dataUrl: png(40, 30, 10) } }));
+    q = { order: r.body.order, cookie: cookieOf(r).find((c) => c.startsWith("jk_customer=")) };
+    const path = `/api/orders/${q.order.id}/payment/receipt`;
+    // Not while the first one is still under review.
+    const early = await post(path, { receipt: { dataUrl: png() } }, { ...SAME, Cookie: q.cookie });
+    assert.equal(early.status, 409);
+    assert.equal(early.body.code, "RECEIPT_NOT_NEEDED");
+
+    await adminPost(`/api/admin/orders/${q.order.id}/payment/reject`, { by: "Sara", reason: "Blurry" });
+    const rejected = await get(`/api/orders/${q.order.id}`, { Cookie: q.cookie });
+    assert.equal(rejected.body.order.payment.status, "PAYMENT_REJECTED");
+    assert.equal(rejected.body.order.payment.rejectionReason, "Blurry");
+
+    // Only the owner, with the page's header, and only a real image.
+    assert.equal((await post(path, { receipt: { dataUrl: png() } }, SAME)).status, 404);
+    assert.equal((await post(path, { receipt: { dataUrl: png() } }, { Cookie: q.cookie })).status, 403);
+    const gif = `data:image/gif;base64,${Buffer.concat([Buffer.from("GIF89a"), Buffer.alloc(300, 1)]).toString("base64")}`;
+    assert.equal((await post(path, { receipt: { dataUrl: gif } }, { ...SAME, Cookie: q.cookie })).body.code, "RECEIPT_TYPE");
+
+    const again = await post(path, { receipt: { dataUrl: png(40, 30, 99) } }, { ...SAME, Cookie: q.cookie });
+    assert.equal(again.status, 201, JSON.stringify(again.body));
+    assert.equal(again.body.order.payment.status, "DEPOSIT_PENDING");
+    assert.deepEqual(again.body.order.payment.receipts.map((x) => x.status), ["REJECTED", "PENDING"]);
+    assert.equal(again.body.order.payment.receipts[0].rejectionReason, "Blurry");
+    // Both files exist: nothing was overwritten.
+    const files = readdirSync(join(DATA, "payment-receipts", q.order.id));
+    assert.equal(files.length, 2);
+    assert.ok(files.every((f) => statSync(join(DATA, "payment-receipts", q.order.id, f)).size > 0));
+  });
+
+  test("the admin sees the full screenshot history and approves the new one", async () => {
+    const detail = await adminGet(`/api/admin/orders/${q.order.id}`);
+    assert.deepEqual(detail.body.receipts.map((r) => [r.status, r.rejectionReason]), [["REJECTED", "Blurry"], ["PENDING", null]]);
+    assert.deepEqual(detail.body.transactions.map((t) => t.status), ["REJECTED", "PENDING"]);
+    for (const r of detail.body.receipts) assert.equal((await adminGet(`/api/admin/orders/${q.order.id}/receipts/${r.id}`)).status, 200);
+    const row = (await adminGet("/api/admin/payments")).body.payments.find((p) => p.id === q.order.id);
+    assert.equal(row.receiptCount, 2);
+    assert.equal(row.rejectedReceipts, 1);
+    const ok = await adminPost(`/api/admin/orders/${q.order.id}/payment/approve`, { by: "Sara" });
+    assert.equal(ok.body.payment.status, "DEPOSIT_PAID");
+    assert.deepEqual(ok.body.receipts.map((r) => r.status), ["REJECTED", "APPROVED"]);
+    // Paid: no more uploads.
+    assert.equal((await post(`/api/orders/${q.order.id}/payment/receipt`, { receipt: { dataUrl: png() } }, { ...SAME, Cookie: q.cookie })).status, 409);
+  });
+});
+
+describe("support: linking an order is verified by the server", () => {
+  let mine; // { order, cookie }
+  let theirs;
+  test("support works without any order", async () => {
+    const r = await post("/api/support/messages", { message: "Do you deliver to Basra?" }, SAME);
+    assert.equal(r.status, 201);
+    assert.equal(r.body.thread.orderId, null);
+    assert.deepEqual((await get("/api/support/orders")).body.orders, []);
+  });
+
+  test("a customer can link their own order (and only theirs)", async () => {
+    mine = await cashOrder();
+    theirs = await cashOrder();
+    const own = await get("/api/support/orders", { Cookie: mine.cookie });
+    assert.deepEqual(own.body.orders.map((o) => o.id), [mine.order.id]);
+
+    // Someone else's order id is refused — when starting a conversation, and when linking later.
+    const steal = await post("/api/support/messages", { message: "About this order", orderId: theirs.order.id }, { ...SAME, Cookie: mine.cookie });
+    assert.equal(steal.status, 403);
+    assert.equal(steal.body.code, "SUPPORT_ORDER_NOT_YOURS");
+    const sent = await post("/api/support/messages", { message: "Hello, about my order", orderId: mine.order.id }, { ...SAME, Cookie: mine.cookie });
+    assert.equal(sent.status, 201);
+    assert.equal(sent.body.thread.orderId, mine.order.id);
+    const supportCookie = cookieOf(sent).find((c) => c.startsWith("jk_support="));
+    const both = `${mine.cookie}; ${supportCookie}`;
+    assert.equal((await post("/api/support/order", { orderId: theirs.order.id }, { ...SAME, Cookie: both })).status, 403);
+    assert.equal((await post("/api/support/order", { orderId: "JK-261207-FAKE" }, { ...SAME, Cookie: both })).status, 403);
+    // Unlink, then link again.
+    assert.equal((await post("/api/support/order", { orderId: null }, { ...SAME, Cookie: both })).body.thread.orderId, null);
+    assert.equal((await post("/api/support/order", { orderId: mine.order.id }, { ...SAME, Cookie: both })).body.thread.orderId, mine.order.id);
+
+    // The admin sees it as verified, with the order's payment context.
+    const threadId = (await get("/api/support", { Cookie: both })).body.thread.id;
+    const t = (await adminGet(`/api/admin/support/${threadId}`)).body.thread;
+    assert.equal(t.orderVerified, true);
+    assert.equal(t.order.id, mine.order.id);
+    assert.equal(t.order.paymentMethod, "CASH_PAYMENT_POINT");
+    assert.equal(t.customer.orderName, "Deposit Test");
+  });
+});
+
 describe("paid-zone notice is display only", () => {
   test("the notice's amount is the pricing rule's own surcharge; the price never changes because of it", async () => {
     const S = await loadShared();
-    // The configurator notice reads zoneSurcharge (EMBROIDERY_SURCHARGES); the order is priced by priceJacket.
     assert.equal(S.EMBROIDERY_SURCHARGES.leftSleeveMiddle, 10000);
     assert.equal(S.priceJacket(design(), "individual").unitPrice, 110000);
   });
 });
 
-describe("cash code brute force", () => {
-  test("repeated wrong codes from one client are slowed down", async () => {
-    let status = 0;
-    for (let i = 0; i < 12 && status !== 429; i++) {
-      status = (await placeOrder(order({ method: "CASH_PAYMENT_POINT", code: "000-000-001" }))).status;
+describe("the cashier PIN stays on the server", () => {
+  /** The configured PIN (from the real environment or .env.local), read without ever printing it. */
+  const realPin = () => {
+    if (process.env.BOOK_CENTER_CASHIER_PIN) return process.env.BOOK_CENTER_CASHIER_PIN.trim();
+    const file = join(ROOT, ".env.local");
+    if (!existsSync(file)) return null;
+    const m = /^\s*BOOK_CENTER_CASHIER_PIN\s*=\s*["']?([^"'\r\n]+)/m.exec(readFileSync(file, "utf8"));
+    return m ? m[1].trim() : null;
+  };
+  const filesUnder = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? filesUnder(join(dir, e.name)) : [join(dir, e.name)]));
+
+  test("not in the production bundle (dist/)", (t) => {
+    const dist = join(ROOT, "dist");
+    if (!existsSync(dist)) return t.skip("no dist/ — run `npm run build` first");
+    const pins = [realPin(), PIN].filter(Boolean);
+    for (const f of filesUnder(dist).filter((f) => /\.(js|html|css|json|map|txt)$/.test(f))) {
+      const text = readFileSync(f, "utf8");
+      for (const pin of pins) assert.ok(!text.includes(pin), `cashier PIN found in ${f}`);
+      assert.ok(!text.includes("BOOK_CENTER_CASHIER_PIN"), `PIN setting name in ${f}`);
     }
-    assert.equal(status, 429);
+  });
+
+  test("not in any file Git tracks; its env file is ignored; the template has no value", () => {
+    const pin = realPin();
+    const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8" }).split("\0").filter(Boolean);
+    if (pin) {
+      let hits = "";
+      try {
+        hits = execFileSync("git", ["grep", "-l", "-F", "-e", pin, "--", "."], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+      } catch (err) {
+        if (err.status !== 1) throw err; // 1 = no match
+      }
+      assert.equal(hits, "", "the cashier PIN is in a tracked file");
+    }
+    assert.ok(!tracked.includes(".env.local"));
+    assert.equal(execFileSync("git", ["check-ignore", ".env.local"], { cwd: ROOT, encoding: "utf8" }).trim(), ".env.local");
+    assert.match(readFileSync(join(ROOT, ".env.example"), "utf8"), /^BOOK_CENTER_CASHIER_PIN=\r?$/m);
   });
 });

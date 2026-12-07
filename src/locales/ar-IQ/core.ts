@@ -10,6 +10,7 @@ export const meta: Messages<typeof en.meta> = {
     cart: "سلّتك — JACKETEK",
     checkout: "إتمام الطلب — JACKETEK",
     orderConfirmed: "تم تثبيت طلبك — JACKETEK",
+    cashPayment: "دفع كاش — JACKETEK",
     notFound: "الصفحة مو موجودة — JACKETEK",
     groups: "الطلبات الجماعية — JACKETEK",
     group: "طلب جماعي — JACKETEK",

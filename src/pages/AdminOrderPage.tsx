@@ -14,10 +14,11 @@ import {
   type LedgerEntry,
   type Measurements,
   type ProductionRecord,
+  type ReceiptEntry,
   type RfqLine,
 } from "@/features/admin/api";
 import { formatPrice } from "@/features/cart/pricing";
-import type { Order } from "@/features/cart/types";
+import type { CashPayment, Order } from "@/features/cart/types";
 import { describeDesign, describeEmbroidery, type DesignField } from "@/features/configurator";
 import { getColour } from "@/features/configurator/model/catalog";
 import type { JacketConfig } from "@/features/configurator/model/types";
@@ -41,6 +42,8 @@ function OrderDetail() {
     embroidery: EmbroideryDesign[];
     embroideryError: string | null;
     transactions: LedgerEntry[];
+    receipts: ReceiptEntry[];
+    cashPayment: CashPayment | null;
   } | null>(null);
   const [production, setProduction] = useState<ProductionRecord | null>(null);
   const [rfq, setRfq] = useState<RfqLine[]>([]);
@@ -49,7 +52,7 @@ function OrderDetail() {
   useEffect(() => {
     fetchOrder(orderId).then(
       (r) => {
-        setData({ order: r.order, measurements: r.measurements, embroidery: r.embroidery ?? [], embroideryError: r.embroideryError ?? null, transactions: r.transactions ?? [] });
+        setData({ order: r.order, measurements: r.measurements, embroidery: r.embroidery ?? [], embroideryError: r.embroideryError ?? null, transactions: r.transactions ?? [], receipts: r.receipts ?? [], cashPayment: r.cashPayment ?? null });
         setProduction(r.production);
         setRfq(r.rfq ?? []);
       },
@@ -90,7 +93,7 @@ function OrderDetail() {
             </Section>
 
             <Section title="Payment and accounting">
-              <PaymentReview order={order} transactions={data.transactions} />
+              <PaymentReview order={order} transactions={data.transactions} receipts={data.receipts} cashPayment={data.cashPayment} />
             </Section>
 
             {order.items.map((item, i) => {

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import AdminShell from "@/features/admin/AdminShell";
 import { fetchPayments, receiptUrl, type PaymentRow } from "@/features/admin/api";
 import { StatusPill } from "@/features/admin/PaymentReview";
-import { METHOD_LABEL } from "@/features/admin/paymentLabels";
+import { METHOD_LABEL, POINT_LABEL } from "@/features/admin/paymentLabels";
 import { formatPrice } from "@/features/cart/pricing";
 import { ROUTES } from "@/lib/routes";
 
@@ -101,7 +101,7 @@ function Payments() {
           <table className="w-full min-w-[1180px] border-collapse text-left text-[13.5px]">
             <thead>
               <tr className="border-b border-jk-ink">
-                {["Order", "Customer", "Phones", "Total", "Deposit", "Received", "Remaining", "Method", "Submitted", "Code / receipt", "Status"].map((h) => (
+                {["Order", "Customer", "Phones", "Total", "Deposit", "Received", "Remaining", "Method · point", "Submitted · confirmed", "Reference / receipt", "Status"].map((h) => (
                   <th key={h} scope="col" className="jk-label py-3 pr-4 font-semibold text-jk-muted">
                     {h}
                   </th>
@@ -125,18 +125,32 @@ function Payments() {
                   <td className="whitespace-nowrap py-3 pr-4">{formatPrice(r.depositRequired)}</td>
                   <td className="whitespace-nowrap py-3 pr-4">{formatPrice(r.depositReceived)}</td>
                   <td className="whitespace-nowrap py-3 pr-4">{formatPrice(r.balance)}</td>
-                  <td className="py-3 pr-4">{METHOD_LABEL[r.method] ?? r.method}</td>
-                  <td className="whitespace-nowrap py-3 pr-4 text-jk-muted">{when(r.submittedAt)}</td>
                   <td className="py-3 pr-4">
-                    {r.cashCode ? (
-                      `Code ${r.cashCode.toLowerCase()}`
+                    {METHOD_LABEL[r.method] ?? r.method}
+                    {r.pointId && <span className="block text-[12.5px] text-jk-muted">{POINT_LABEL[r.pointId] ?? r.pointId}</span>}
+                  </td>
+                  <td className="whitespace-nowrap py-3 pr-4 text-jk-muted">
+                    {when(r.submittedAt)}
+                    {r.depositConfirmedAt && <span className="block text-jk-ink">✓ {when(r.depositConfirmedAt)}</span>}
+                  </td>
+                  <td className="py-3 pr-4">
+                    {r.cashReference ? (
+                      <span className="font-mono text-[13px]" data-testid="payment-reference">
+                        {r.cashReference}
+                      </span>
+                    ) : r.cashCode ? (
+                      `Printed code ${r.cashCode.toLowerCase()} (retired)`
                     ) : r.receiptId ? (
-                      <a href={receiptUrl(r.id, r.receiptId)} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-jk-accent">
-                        View receipt
-                      </a>
+                      <>
+                        <a href={receiptUrl(r.id, r.receiptId)} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-jk-accent">
+                          View receipt
+                        </a>
+                        {r.rejectedReceipts > 0 && <span className="block text-[12.5px] text-jk-accent">{r.rejectedReceipts} earlier rejected</span>}
+                      </>
                     ) : (
                       "—"
                     )}
+                    {r.transactionId && <span className="block break-all text-[11px] text-jk-muted">{r.transactionId}</span>}
                   </td>
                   <td className="py-3 pr-4">
                     <StatusPill status={r.status} />

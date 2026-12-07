@@ -8,6 +8,8 @@ export const ROUTES = {
   auth: "/auth",
   /** Confirmation for a placed order: /order/:orderId */
   order: "/order",
+  /** The payment point cashier: /cash-payment (type a reference) and /cash-payment/verify/:token (from the QR) */
+  cashPayment: "/cash-payment",
   /** Group orders: /groups (mine), /groups/:groupId (one group). */
   groups: "/groups",
   /** An invitation to a group: /join/:token */

@@ -10,6 +10,7 @@ export const meta = {
     cart: "Your Cart — JACKETEK",
     checkout: "Checkout — JACKETEK",
     orderConfirmed: "Order Confirmed — JACKETEK",
+    cashPayment: "Cash Payment — JACKETEK",
     notFound: "Page not found — JACKETEK",
     groups: "Group Orders — JACKETEK",
     group: "Group Order — JACKETEK",

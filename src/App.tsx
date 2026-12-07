@@ -16,6 +16,7 @@ const CartPage = lazy(() => import("@/pages/CartPage"));
 const AuthPage = lazy(() => import("@/pages/AuthPage"));
 const CheckoutPage = lazy(() => import("@/pages/CheckoutPage"));
 const OrderConfirmedPage = lazy(() => import("@/pages/OrderConfirmedPage"));
+const CashPaymentPage = lazy(() => import("@/pages/CashPaymentPage"));
 const MyGroupsPage = lazy(() => import("@/pages/MyGroupsPage"));
 const GroupPage = lazy(() => import("@/pages/GroupPage"));
 const GroupJoinPage = lazy(() => import("@/pages/GroupJoinPage"));
@@ -40,6 +41,8 @@ export default function App() {
             <Route path={ROUTES.auth} element={<AuthPage />} />
             <Route path={ROUTES.checkout} element={<CheckoutPage />} />
             <Route path={`${ROUTES.order}/:orderId`} element={<OrderConfirmedPage />} />
+            <Route path={ROUTES.cashPayment} element={<CashPaymentPage />} />
+            <Route path={`${ROUTES.cashPayment}/verify/:token`} element={<CashPaymentPage />} />
             <Route path={ROUTES.groups} element={<MyGroupsPage />} />
             <Route path={`${ROUTES.groups}/:groupId`} element={<GroupPage />} />
             <Route path={`${ROUTES.join}/:token`} element={<GroupJoinPage />} />

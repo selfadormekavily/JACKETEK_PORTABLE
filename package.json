@@ -16,14 +16,14 @@
     "test:techpack": "node --test --test-concurrency=1 scripts/techpack/rfq.test.mjs",
     "test:groups": "node --test --test-concurrency=1 scripts/groups/groups.test.mjs",
     "test:pricing": "node --test scripts/pricing/pricing.test.mjs",
-    "test:payments": "node --test --test-concurrency=1 scripts/payments/payments.test.mjs",
-    "payment-codes": "node scripts/payments/generate-cash-codes.mjs"
+    "test:payments": "node --test --test-concurrency=1 scripts/payments/payments.test.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
     "country-flag-emoji-polyfill": "^0.1.10",
     "libphonenumber-js": "^1.13.14",
+    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.4",
@@ -32,6 +32,7 @@
   "devDependencies": {
     "@eslint/js": "^9.14.0",
     "@types/node": "^22.9.0",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@types/three": "^0.170.0",

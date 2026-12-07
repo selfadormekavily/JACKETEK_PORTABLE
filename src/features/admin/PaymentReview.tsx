@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { formatPrice } from "@/features/cart/pricing";
-import type { Order } from "@/features/cart/types";
-import { approveDeposit, ApiError, receiptUrl, recordBalance, rejectDeposit, type LedgerEntry } from "./api";
-import { METHOD_LABEL, STATUS_LABEL } from "./paymentLabels";
+import type { CashPayment, Order } from "@/features/cart/types";
+import { approveDeposit, ApiError, receiptUrl, recordBalance, rejectDeposit, type LedgerEntry, type ReceiptEntry } from "./api";
+import { METHOD_LABEL, POINT_LABEL, SOURCE_LABEL, STATUS_LABEL } from "./paymentLabels";
 
 const STATUS_TONE: Record<string, string> = {
   DEPOSIT_PENDING: "bg-[rgb(var(--brand-crimson)/.12)] text-jk-crimson",
   DEPOSIT_PAID: "bg-[rgb(var(--brand-navy)/.1)] text-jk-ink",
   FULLY_PAID: "bg-jk-navy text-jk-paper",
   PAYMENT_REJECTED: "bg-jk-crimson text-jk-paper",
+  RECEIPT_PENDING: "bg-[rgb(var(--brand-crimson)/.12)] text-jk-crimson",
+  RECEIPT_APPROVED: "bg-[rgb(var(--brand-navy)/.1)] text-jk-ink",
+  RECEIPT_REJECTED: "bg-jk-crimson text-jk-paper",
 };
 
 export function StatusPill({ status }: { status: string }) {
@@ -24,12 +27,24 @@ const NAME_KEY = "jacketek-admin-name";
 
 /**
  * One order's money: the accounting summary (total / deposit required /
- * received / remaining), the cash code or transfer receipt, the review
- * actions for a pending Qi Card deposit, and the ledger rows.
+ * received / remaining), the cash payment QR's reference (the cashier's
+ * PIN is never shown or known here), every transfer screenshot — rejected
+ * ones stay — with the review actions for the pending one, and the ledger.
  */
-export default function PaymentReview({ order, transactions: initial }: { order: Order; transactions: LedgerEntry[] }) {
+export default function PaymentReview({
+  order,
+  transactions: initial,
+  receipts: initialReceipts,
+  cashPayment,
+}: {
+  order: Order;
+  transactions: LedgerEntry[];
+  receipts: ReceiptEntry[];
+  cashPayment: CashPayment | null;
+}) {
   const [payment, setPayment] = useState(order.payment);
   const [transactions, setTransactions] = useState(initial);
+  const [receipts, setReceipts] = useState(initialReceipts);
   const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? "");
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
@@ -46,6 +61,7 @@ export default function PaymentReview({ order, transactions: initial }: { order:
       const r = kind === "approve" ? await approveDeposit(order.id, name) : kind === "reject" ? await rejectDeposit(order.id, name, reason) : await recordBalance(order.id, name, "");
       setPayment(r.payment);
       setTransactions(r.transactions);
+      setReceipts(r.receipts);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Couldn't update the payment.");
     } finally {
@@ -81,21 +97,38 @@ export default function PaymentReview({ order, transactions: initial }: { order:
         <Row label="Remaining" value={formatPrice(payment.balance ?? null)} strong />
         <Row label="Submitted" value={when(payment.submittedAt)} />
         <Row label="Deposit confirmed" value={when(payment.depositConfirmedAt)} />
-        {payment.location && <Row label="Payment point" value={payment.location} />}
-        {payment.cashCode && <Row label="Cash code" value={`${payment.cashCode.status} · ${when(payment.cashCode.redeemedAt)} · ${payment.cashCode.id}`} />}
+        {payment.location && <Row label="Payment point" value={POINT_LABEL[payment.pointId ?? ""] ?? payment.location} />}
+        {cashPayment && <Row label="Payment reference" value={`${cashPayment.reference} · QR ${cashPayment.status.toLowerCase()}`} />}
+        {payment.cashCode && <Row label="Printed cash code (retired)" value={`${payment.cashCode.status} · ${when(payment.cashCode.redeemedAt)} · ${payment.cashCode.id}`} />}
         {payment.reviewedAt && <Row label="Reviewed" value={`${when(payment.reviewedAt)} by ${payment.reviewedBy ?? "admin"}`} />}
         {payment.rejectionReason && <Row label="Rejection reason" value={payment.rejectionReason} />}
       </dl>
 
-      {payment.receipt && (
-        <div className="mt-5">
-          <p className="jk-label-xs text-jk-muted">Transfer screenshot · uploaded {when(payment.receipt.uploadedAt)}</p>
-          <a href={receiptUrl(order.id, payment.receipt.id)} target="_blank" rel="noreferrer" className="mt-2 block w-fit border border-[rgb(var(--t-head)/.18)] bg-jk-raised p-2">
-            <img src={receiptUrl(order.id, payment.receipt.id)} alt="Customer's Qi Card transfer screenshot" className="max-h-[360px] max-w-full object-contain" />
-          </a>
-          <p className="mt-2 text-[13px] text-jk-muted">
-            Compare the amount ({formatPrice(payment.depositRequired ?? null)}) and the transfer time with the Qi Card wallet before approving.
+      {receipts.length > 0 && (
+        <div className="mt-5 flex flex-col gap-5" data-testid="receipt-history">
+          <p className="jk-label-xs text-jk-muted">
+            Transfer screenshots ({receipts.length}){receipts.length > 1 ? " — newest first; earlier ones are kept for the record" : ""}
           </p>
+          {[...receipts].reverse().map((r, i) => (
+            <div key={r.id} className={i > 0 ? "opacity-80" : ""} data-testid={`receipt-${r.status.toLowerCase()}`}>
+              <p className="flex flex-wrap items-center gap-2 text-[13px]">
+                <StatusPill status={`RECEIPT_${r.status}`} />
+                <span className="text-jk-muted">
+                  Uploaded {when(r.uploadedAt)}
+                  {r.reviewedAt ? ` · reviewed ${when(r.reviewedAt)} by ${r.reviewedBy ?? "admin"}` : ""}
+                </span>
+              </p>
+              {r.rejectionReason && <p className="mt-1 text-[13px] text-jk-accent">Reason: {r.rejectionReason}</p>}
+              <a href={receiptUrl(order.id, r.id)} target="_blank" rel="noreferrer" className="mt-2 block w-fit border border-[rgb(var(--t-head)/.18)] bg-jk-raised p-2">
+                <img src={receiptUrl(order.id, r.id)} alt={`Qi Card transfer screenshot ${receipts.length - i}`} className={`${i === 0 ? "max-h-[360px]" : "max-h-[160px]"} max-w-full object-contain`} />
+              </a>
+            </div>
+          ))}
+          {pending && (
+            <p className="text-[13px] text-jk-muted">
+              Compare the amount ({formatPrice(payment.depositRequired ?? null)}) and the transfer time with the Qi Card wallet before approving.
+            </p>
+          )}
         </div>
       )}
 
@@ -150,7 +183,10 @@ export default function PaymentReview({ order, transactions: initial }: { order:
                 <td className="py-2 pr-3">{METHOD_LABEL[t.method] ?? t.method}</td>
                 <td className="py-2 pr-3 whitespace-nowrap">{formatPrice(t.amount)}</td>
                 <td className="py-2 pr-3">{t.status.toLowerCase()}</td>
-                <td className="py-2 pr-3 text-jk-muted">{[t.actor, t.notes].filter(Boolean).join(" · ")}</td>
+                <td className="py-2 pr-3 text-jk-muted">
+                  {[t.actor, t.notes, t.source ? SOURCE_LABEL[t.source] ?? t.source : null, t.reference].filter(Boolean).join(" · ")}
+                  <span className="block text-[11px] opacity-70">{t.id}</span>
+                </td>
               </tr>
             ))}
             {transactions.length === 0 && (

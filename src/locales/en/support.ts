@@ -11,6 +11,9 @@ const support = {
   you: "You",
   team: "JACKETEK",
   orderRef: "About order {order}",
+  linkLabel: "About an order (optional)",
+  noOrder: "No order — general question",
+  orderOption: "{order} · {date}",
   error: "Your message couldn't be sent. Please try again.",
   newReply: "New reply from JACKETEK",
 };

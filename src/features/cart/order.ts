@@ -19,7 +19,7 @@ export type OrderRequest = {
   items: Order["items"];
   customer: Required<CustomerDetails>;
   delivery: DeliveryDetails;
-  payment: { method: "CASH_PAYMENT_POINT"; code: string } | { method: "QI_CARD_TRANSFER"; receipt: { dataUrl: string } };
+  payment: { method: "CASH_PAYMENT_POINT" } | { method: "QI_CARD_TRANSFER"; receipt: { dataUrl: string } };
 };
 
 /**

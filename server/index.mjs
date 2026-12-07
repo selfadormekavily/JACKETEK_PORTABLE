@@ -7,8 +7,16 @@
 //     ADMIN_KEY  the admin sign-in key (16+ characters)   PORT  default 8787
 //     DATA_DIR   default ./server-data (database + PDFs)
 //
-// Public:  POST /api/orders                 — checkout places an order with its 50 % deposit
-//                                            (cash code redeemed, or Qi Card receipt stored — server/payments.mjs)
+// Public:  POST /api/orders                 — checkout places an order with its 50 % deposit due
+//                                            (cash: a payment QR for the Book Center cashier; Qi Card:
+//                                            the transfer screenshot stored for review — server/payments.mjs)
+// The order's owner (their account, or the browser that placed it — server/ownership.mjs):
+//          GET  /api/orders/:id              — the order's current status (+ its payment QR / receipts)
+//          POST /api/orders/:id/payment/receipt — a new transfer screenshot after a rejected one
+// Cash payment point (the cashier's phone; the QR is the key, the PIN confirms):
+//          GET  /api/cash-payment/verify/:token          — the order and the deposit to collect
+//          GET  /api/cash-payment/reference/:reference   — the same, from the typed PAY-XXXXXX reference
+//          POST /api/cash-payment/verify/:token/confirm  {pin} — record the cash deposit (once)
 // Support chat (server/support.mjs; the caller's own thread only):
 //          GET  /api/support                 — my conversation + unread count
 //          POST /api/support/messages        — send a message (creates the conversation)
@@ -56,8 +64,12 @@ import { handleDevelopmentTechPack } from "./techpack/routes.mjs";
 import { closeAfterResponse, HttpError, readJsonBody, send } from "./http.mjs";
 import { handleGroups } from "./groupRoutes.mjs";
 import { afterOrderPlaced, checkoutApprovals, handleProductionTechPack } from "./productionTechpack/routes.mjs";
-import { approveDeposit, checkPayment, cleanupFailed, initialPayment, METHOD, paymentOverview, receiptFile, recordBalancePayment, recordPayment, rejectDeposit, transactionsOf, withPayment } from "./payments.mjs";
+import {
+  approveDeposit, cashierLookup, cashierLookupByReference, cashPaymentOf, checkPayment, cleanupFailed, confirmCashDeposit, initialPayment, METHOD,
+  paymentOverview, receiptFile, receiptsOf, recordBalancePayment, recordPayment, rejectDeposit, resubmitReceipt, transactionsOf, withPayment,
+} from "./payments.mjs";
 import { handleAdminSupport, handleSupport } from "./support.mjs";
+import { browserKey, ownsOrder } from "./ownership.mjs";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -273,6 +285,31 @@ const summary = (o, summariseDesign) => ({
  * (or one from an older engine) and stores them. Orders placed before
  * digitizing existed get theirs the first time they're needed.
  */
+/**
+ * An order as its customer sees it: their details, prices and payment —
+ * with the payment QR of a cash order and the history of transfer
+ * screenshots (status only, no images) — but no uploaded artwork or
+ * production data. Admin-only fields (who reviewed) are left out.
+ */
+function customerView(order, { withDesigns = false } = {}) {
+  const { reviewedBy: _reviewedBy, depositConfirmedBy: _confirmedBy, ...payment } = order.payment ?? {};
+  return {
+    id: order.id,
+    createdAt: order.createdAt,
+    status: order.status,
+    customer: order.customer,
+    delivery: order.delivery,
+    pricing: order.pricing,
+    // Just after checkout the customer's own designs come back as sent; later reads leave the artwork out.
+    items: withDesigns ? order.items : order.items.map((i) => ({ ...i, customization: { ...i.customization, embroidery: [] } })),
+    payment: {
+      ...payment,
+      cash: payment.method === METHOD.CASH ? cashPaymentOf(order.id) : null,
+      receipts: payment.method === METHOD.QI ? receiptsOf(order.id).map(({ id, uploadedAt, status, rejectionReason }) => ({ id, uploadedAt, status, rejectionReason })) : [],
+    },
+  };
+}
+
 async function ensureDesigns(order) {
   const stored = listDesigns(order.id);
   // A stored design is reused only at the size production now asks for.
@@ -343,6 +380,8 @@ function serveStatic(req, res, path) {
     "Content-Type": TYPES[extname(file)] ?? "application/octet-stream",
     "Cache-Control": file.includes(`${sep}assets${sep}`) ? "public, max-age=31536000, immutable" : "no-cache",
     "X-Content-Type-Options": "nosniff",
+    // The cashier page's address holds the payment token: never sent on as a referrer.
+    ...(path.startsWith("/cash-payment") ? { "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" } : {}),
   });
   createReadStream(file).pipe(res);
 }
@@ -374,21 +413,55 @@ async function handle(req, res) {
     const plan = checkPayment(body, req.socket.remoteAddress ?? "?", await loadShared());
     accepted.payment = initialPayment(plan, accepted.pricing, accepted.createdAt);
     const userId = currentUser(req)?.id ?? null;
+    // The browser placing the order becomes its owner (with the account, if signed in).
+    const owner = browserKey(req, true);
     let order;
     try {
-      order = createOrder(accepted, (o) => recordPayment(o, plan, { userId }));
+      order = createOrder(accepted, (o) => recordPayment(o, plan, { userId, ownerKey: owner.key }));
     } catch (err) {
       cleanupFailed(plan);
       throw err;
     }
-    order = withPayment(order);
+    order = customerView(withPayment(order), { withDesigns: true });
     console.log(`order ${order.id} placed (${order.items.length} line${order.items.length > 1 ? "s" : ""})`);
     // Approved lines: Jacket ID + frozen snapshot recorded; Production Tech Pack generated in the background.
     afterOrderPlaced(order, approvals);
     // Digitize uploaded artwork in the background (never delays or fails checkout;
     // anything missed is digitized when the order is next opened).
-    ensureDesigns(order).catch((err) => console.error(`digitizing ${order.id} failed:`, err));
-    return send(res, 201, { order });
+    ensureDesigns(getOrder(order.id)).catch((err) => console.error(`digitizing ${order.id} failed:`, err));
+    return send(res, 201, { order }, owner.cookie ? { "Set-Cookie": owner.cookie } : {});
+  }
+
+  // The order's owner: its current status; a new transfer screenshot after a rejection.
+  // Anyone else gets the same "not found" as for an order that doesn't exist.
+  if (parts[0] === "api" && parts[1] === "orders" && parts.length >= 3) {
+    const id = parts[2];
+    if (!ORDER_ID.test(id) || !ownsOrder(req, id)) throw new HttpError(404, "Order not found.");
+    if (parts.length === 3 && req.method === "GET") return send(res, 200, { order: customerView(withPayment(getOrder(id))) }, { "Cache-Control": "no-store" });
+    if (parts.length === 5 && parts[3] === "payment" && parts[4] === "receipt" && req.method === "POST") {
+      checkSameSite(req);
+      const body = await readJsonBody(req);
+      const receipt = resubmitReceipt(id, body?.receipt, { userId: currentUser(req)?.id ?? null, shared: await loadShared() });
+      console.log(`order ${id}: new transfer screenshot ${receipt.id}`);
+      return send(res, 201, { order: customerView(withPayment(getOrder(id))) });
+    }
+    throw new HttpError(404, "Not found.");
+  }
+
+  // The payment point's cashier (no account: the QR token is the key, the PIN confirms).
+  // Responses are never cached; the PIN is never logged.
+  if (parts[0] === "api" && parts[1] === "cash-payment") {
+    const ip = req.socket.remoteAddress ?? "?";
+    const noStore = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
+    if (parts[2] === "verify" && parts.length === 4 && req.method === "GET") return send(res, 200, { payment: cashierLookup(parts[3], ip) }, noStore);
+    if (parts[2] === "reference" && parts.length === 4 && req.method === "GET") return send(res, 200, { payment: cashierLookupByReference(decodeURIComponent(parts[3]), ip) }, noStore);
+    if (parts[2] === "verify" && parts.length === 5 && parts[4] === "confirm" && req.method === "POST") {
+      checkSameSite(req);
+      const result = confirmCashDeposit(parts[3], await readJsonBody(req, 2 * 1024), ip);
+      if (!result.already) console.log(`cash deposit confirmed on ${result.orderId} at ${result.paymentPoint.name}`);
+      return send(res, 200, { payment: result }, noStore);
+    }
+    throw new HttpError(404, "Not found.");
   }
 
   if (parts[0] === "api" && parts[1] === "groups") return handleGroups(req, res, url, parts);
@@ -455,12 +528,14 @@ async function handle(req, res) {
         embroidery,
         embroideryError,
         transactions: transactionsOf(id),
+        receipts: receiptsOf(id),
+        cashPayment: cashPaymentOf(id),
       });
     }
 
     // Deposits: the ledger, admin review of transfers, the balance on delivery.
     if (parts[4] === "payment") {
-      if (parts.length === 5 && req.method === "GET") return send(res, 200, { payment: order.payment, transactions: transactionsOf(id) });
+      if (parts.length === 5 && req.method === "GET") return send(res, 200, { payment: order.payment, transactions: transactionsOf(id), receipts: receiptsOf(id) });
       if (parts.length === 6 && req.method === "POST") {
         const body = await readJsonBody(req, 4 * 1024);
         const by = adminActor(req, body?.by);
@@ -472,7 +547,7 @@ async function handle(req, res) {
         } else throw new HttpError(404, "Not found.");
         console.log(`payment ${parts[5]} on ${id} by ${by}`);
         const fresh = withPayment(getOrder(id));
-        return send(res, 200, { payment: fresh.payment, transactions: transactionsOf(id) });
+        return send(res, 200, { payment: fresh.payment, transactions: transactionsOf(id), receipts: receiptsOf(id) });
       }
     }
 

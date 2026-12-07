@@ -1,5 +1,6 @@
 import auth from "@/locales/en/auth";
 import cart from "@/locales/en/cart";
+import cashier from "@/locales/en/cashier";
 import catalog from "@/locales/en/catalog";
 import checkout from "@/locales/en/checkout";
 import configurator from "@/locales/en/configurator";
@@ -34,6 +35,7 @@ const en = {
   checkout,
   order,
   support,
+  cashier,
   serverErrors,
 };
 

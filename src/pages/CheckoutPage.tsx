@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 import { CheckoutProgress, ProductStage, Receipt } from "@/features/cart/components/editorial";
@@ -6,15 +6,8 @@ import { ArrowRight, DepositRows, Field, PageShell, PageTitle, Price, PriceRows,
 import { useCart } from "@/features/cart/context";
 import { buildOrder, cartTotals, checkoutAmounts, type OrderRequest } from "@/features/cart/order";
 import { OrderSubmitError, submitOrder } from "@/features/cart/orderService";
-import {
-  formatCashCode,
-  isCompleteCashCode,
-  PAYMENT_POINT,
-  QI_CARD_WALLET,
-  RECEIPT_MAX_BYTES,
-  RECEIPT_TYPES,
-  type PaymentMethod,
-} from "@/features/cart/payment";
+import { PaymentPointCard, ReceiptPicker } from "@/features/cart/components/payment";
+import { QI_CARD_WALLET, RECEIPT_MAX_BYTES, RECEIPT_TYPES, type PaymentMethod } from "@/features/cart/payment";
 import { formatIqd, type OrderAmounts } from "@/features/cart/pricing";
 import type { CartItem } from "@/features/cart/types";
 import Ltr from "@/i18n/Ltr";
@@ -34,8 +27,6 @@ type Form = {
   address: string;
   notes: string;
   payment: PaymentMethod | null;
-  /** Cash: the code from the payment point, formatted 123-456-789 as typed. */
-  code: string;
 };
 type FieldName = keyof Form | "receipt";
 
@@ -52,7 +43,6 @@ type ErrorId =
   | "area"
   | "address"
   | "payment"
-  | "cashCode"
   | "receipt"
   | "receiptType"
   | "receiptSize";
@@ -61,7 +51,7 @@ type Errors = Partial<Record<FieldName | "cart", ErrorId>>;
 /** Why placing the order failed (worded at render). */
 type SubmitError = { kind: "network" } | { kind: "server"; message: string } | { kind: "notPlaced" } | { kind: "generic" };
 
-const EMPTY: Form = { fullName: "", phone: "", phoneAlt: "", city: "", area: "", address: "", notes: "", payment: null, code: "" };
+const EMPTY: Form = { fullName: "", phone: "", phoneAlt: "", city: "", area: "", address: "", notes: "", payment: null };
 
 /**
  * A phone number in E.164, or null: Iraqi numbers may be typed locally
@@ -94,7 +84,6 @@ function validate(form: Form, receipt: File | null, items: CartItem[]): Errors {
   if (!form.area.trim()) e.area = "area";
   if (form.address.trim().length < 5) e.address = "address";
   if (!form.payment) e.payment = "payment";
-  else if (form.payment === "CASH_PAYMENT_POINT" && !isCompleteCashCode(form.code)) e.code = "cashCode";
   else if (form.payment === "QI_CARD_TRANSFER") {
     const problem = receiptProblem(receipt);
     if (problem) e.receipt = problem;
@@ -102,7 +91,7 @@ function validate(form: Form, receipt: File | null, items: CartItem[]): Errors {
   return e;
 }
 
-const ORDER: FieldName[] = ["fullName", "phone", "phoneAlt", "city", "area", "address", "payment", "code", "receipt"];
+const ORDER: FieldName[] = ["fullName", "phone", "phoneAlt", "city", "area", "address", "payment", "receipt"];
 
 const readDataUrl = (file: File) =>
   new Promise<string>((ok, fail) => {
@@ -114,10 +103,10 @@ const readDataUrl = (file: File) =>
 
 /**
  * /checkout — contact, delivery, the 50 % deposit, then how it's paid
- * (cash at Book Center with a one-time code, or a Qi Card transfer with
+ * (cash at Book Center — a payment QR follows the order — or a Qi Card transfer with
  * its screenshot), with the order summary beside it (desktop) or folded
  * above it with a sticky total (phones). Errors appear inline after the
- * first attempt. The server recomputes every amount and checks the code.
+ * first attempt. The server recomputes every amount.
  */
 export default function CheckoutPage() {
   const i18n = useI18n();
@@ -141,7 +130,7 @@ export default function CheckoutPage() {
   useDocumentTitle("meta.title.checkout");
 
   const set = (name: keyof Form) => (value: string) => setForm((f) => ({ ...f, [name]: value }));
-  const text = (name: Exclude<keyof Form, "payment" | "code">) => ({
+  const text = (name: Exclude<keyof Form, "payment">) => ({
     name,
     value: form[name],
     error: errors[name],
@@ -166,7 +155,7 @@ export default function CheckoutPage() {
       const delivery = { ...form, city: cityValue(form.city, (key) => t(`checkout.cities.${key}`)) };
       const payment: OrderRequest["payment"] =
         form.payment === "CASH_PAYMENT_POINT"
-          ? { method: "CASH_PAYMENT_POINT", code: formatCashCode(form.code) }
+          ? { method: "CASH_PAYMENT_POINT" }
           : { method: "QI_CARD_TRANSFER", receipt: { dataUrl: await readDataUrl(receipt!) } };
       const order = buildOrder(items, form, delivery, payment);
       // The server assigns the order its ID, date and every amount, and checks the deposit.
@@ -338,7 +327,7 @@ export default function CheckoutPage() {
                 </p>
               )}
               {form.payment === "CASH_PAYMENT_POINT" && amounts && (
-                <CashDetails amounts={amounts} code={form.code} error={errors.code} onCode={(v) => set("code")(formatCashCode(v))} />
+                <CashDetails amounts={amounts} />
               )}
               {form.payment === "QI_CARD_TRANSFER" && amounts && (
                 <QiDetails amounts={amounts} file={receipt} error={errors.receipt} onFile={setReceipt} />
@@ -444,49 +433,21 @@ function PaymentOption({
 
 const amountText = (amount: number, currency: string) => `${formatIqd(amount)} ${currency}`;
 
-/** Cash at the payment point: where, how, and the code from the cashier. */
-function CashDetails({ amounts, code, error, onCode }: { amounts: OrderAmounts; code: string; error?: string; onCode: (v: string) => void }) {
+/** Cash at the payment point: where, and how the QR after checkout works. */
+function CashDetails({ amounts }: { amounts: OrderAmounts }) {
   const { t } = useI18n();
   const amount = amountText(amounts.deposit, t("cart.price.currency"));
   return (
     <div className="jk-pay-details mt-6 flex flex-col gap-6" data-testid="cash-details">
-      <div className="jk-pay-place">
-        <span className="jk-pay-place__pin" aria-hidden="true">
-          <PinIcon />
-        </span>
-        <div className="min-w-0">
-          <p className="jk-label-xs text-jk-muted">{t("checkout.pay.cash.point")}</p>
-          <p className="jk-latin mt-1 text-[18px] font-semibold uppercase tracking-[0.12em] text-jk-ink" dir="ltr">
-            {PAYMENT_POINT.name}
-          </p>
-          <p className="mt-1 text-[14px] leading-[1.55] text-jk-body">{t("checkout.pay.cash.address")}</p>
-        </div>
-      </div>
+      <PaymentPointCard />
       <div>
         <p className="jk-label-xs text-jk-muted">{t("checkout.pay.cash.stepsTitle")}</p>
         <ol className="jk-pay-steps mt-3">
           <li>{t("checkout.pay.cash.step1")}</li>
-          <li>{t("checkout.pay.cash.step2", { amount })}</li>
-          <li>{t("checkout.pay.cash.step3")}</li>
+          <li>{t("checkout.pay.cash.step2")}</li>
+          <li>{t("checkout.pay.cash.step3", { amount })}</li>
           <li>{t("checkout.pay.cash.step4")}</li>
         </ol>
-      </div>
-      <div className="max-w-[320px]">
-        <Field
-          name="code"
-          label={t("checkout.pay.cash.codeLabel")}
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          dir="ltr"
-          maxLength={11}
-          placeholder={t("checkout.pay.cash.codePlaceholder")}
-          hint={error ? undefined : t("checkout.pay.cash.codeHint")}
-          error={error}
-          value={code}
-          onChange={(e: ChangeEvent<HTMLInputElement>) => onCode(e.target.value)}
-          data-testid="cash-code"
-          style={{ letterSpacing: "0.14em", fontVariantNumeric: "tabular-nums" }}
-        />
       </div>
     </div>
   );
@@ -496,16 +457,7 @@ function CashDetails({ amounts, code, error, onCode }: { amounts: OrderAmounts; 
 function QiDetails({ amounts, file, error, onFile }: { amounts: OrderAmounts; file: File | null; error?: string; onFile: (f: File | null) => void }) {
   const { t } = useI18n();
   const [copied, setCopied] = useState(false);
-  const [preview, setPreview] = useState<string | null>(null);
-  const input = useRef<HTMLInputElement>(null);
   const amount = amountText(amounts.deposit, t("cart.price.currency"));
-
-  useEffect(() => {
-    if (!file) return setPreview(null);
-    const url = URL.createObjectURL(file);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
   useEffect(() => {
     if (!copied) return;
     const id = setTimeout(() => setCopied(false), 2000);
@@ -544,52 +496,7 @@ function QiDetails({ amounts, file, error, onFile }: { amounts: OrderAmounts; fi
       </div>
       <p className="text-[15px] leading-[1.55] text-jk-body">{t("checkout.pay.qi.instructions", { amount })}</p>
 
-      <div className="flex flex-col gap-2">
-        <span id="receipt-label" className="jk-label text-jk-ink" style={{ fontSize: 10 }}>
-          {t("checkout.pay.qi.upload")}
-        </span>
-        <input
-          ref={input}
-          name="receipt"
-          type="file"
-          accept={RECEIPT_TYPES.join(",")}
-          className="sr-only"
-          aria-labelledby="receipt-label"
-          aria-describedby="receipt-message"
-          aria-invalid={error ? true : undefined}
-          data-testid="qi-receipt"
-          onChange={(e) => {
-            onFile(e.target.files?.[0] ?? null);
-            e.target.value = "";
-          }}
-        />
-        <div className={`jk-pay-upload ${error ? "is-invalid" : ""} ${file ? "has-file" : ""}`}>
-          {preview ? (
-            <img src={preview} alt="" className="jk-pay-upload__thumb" />
-          ) : (
-            <span className="jk-pay-upload__icon" aria-hidden="true">
-              <UploadIcon />
-            </span>
-          )}
-          <div className="min-w-0 flex-1">
-            {file ? <p className="truncate text-[14px] text-jk-ink" dir="auto">{file.name}</p> : null}
-            <p className="text-[12.5px] text-jk-muted">{t("checkout.pay.qi.formats")}</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <button type="button" className="jk-pay-copy" onClick={() => input.current?.click()}>
-              {file ? t("checkout.pay.qi.replace") : t("checkout.pay.qi.choose")}
-            </button>
-            {file && (
-              <button type="button" className="jk-label jk-link text-jk-muted" style={{ fontSize: 10 }} onClick={() => onFile(null)}>
-                {t("checkout.pay.qi.remove")}
-              </button>
-            )}
-          </div>
-        </div>
-        <p id="receipt-message" className={`text-[13px] leading-[1.5] ${error ? "text-jk-accent" : "text-jk-muted"}`}>
-          {error ?? t("checkout.pay.qi.review")}
-        </p>
-      </div>
+      <ReceiptPicker file={file} error={error} onFile={onFile} />
     </div>
   );
 }
@@ -652,27 +559,11 @@ function CardIcon() {
     </svg>
   );
 }
-function PinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22">
-      <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" {...ICON} />
-      <circle cx="12" cy="10" r="2.3" {...ICON} />
-    </svg>
-  );
-}
 function CopyIcon() {
   return (
     <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
       <rect x="8.5" y="8.5" width="11" height="11" rx="1.5" {...ICON} />
       <path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5" {...ICON} />
-    </svg>
-  );
-}
-function UploadIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22">
-      <path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" {...ICON} />
-      <path d="M4.5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-4" {...ICON} strokeDasharray="2 2" />
     </svg>
   );
 }

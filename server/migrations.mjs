@@ -228,6 +228,53 @@ export const MIGRATIONS = [
       `);
     },
   },
+  {
+    version: 5,
+    name: "cash-qr-receipt-history-ownership",
+    // Cash deposits are confirmed by the payment point's cashier from a QR
+    // page (cash_payment_tokens: only hashes of the QR token and the short
+    // reference are stored); the printed cash codes of v4 stay as history.
+    // Every Qi Card receipt keeps its own status (a rejected one is kept and a
+    // new one can be uploaded). Orders record their owner's browser key (hash)
+    // so a guest can follow their order and link it to support; a support
+    // thread records whether its order link was verified.
+    // Nothing existing is rewritten except filling the new receipt columns.
+    up() {
+      addColumn("orders", "owner_key", "TEXT");
+      addColumn("orders", "payment_point_id", "TEXT");
+      addColumn("orders", "deposit_confirmed_by", "TEXT");
+      addColumn("payment_transactions", "payment_point_id", "TEXT");
+      addColumn("payment_transactions", "source", "TEXT");
+      addColumn("payment_receipts", "status", "TEXT");
+      addColumn("payment_receipts", "transaction_id", "TEXT");
+      addColumn("payment_receipts", "reviewed_at", "TEXT");
+      addColumn("payment_receipts", "reviewed_by", "TEXT");
+      addColumn("payment_receipts", "rejection_reason", "TEXT");
+      addColumn("support_threads", "order_verified", "INTEGER NOT NULL DEFAULT 0");
+      db.exec(`
+        CREATE INDEX IF NOT EXISTS orders_owner ON orders(owner_key);
+        CREATE TABLE IF NOT EXISTS cash_payment_tokens (
+          id               TEXT PRIMARY KEY,
+          order_id         TEXT NOT NULL UNIQUE REFERENCES orders(id),
+          token_hash       TEXT NOT NULL UNIQUE,
+          reference_hash   TEXT NOT NULL UNIQUE,
+          salt             TEXT NOT NULL,
+          payment_point_id TEXT NOT NULL,
+          status           TEXT NOT NULL CHECK (status IN ('ACTIVE', 'USED', 'VOID')),
+          created_at       TEXT NOT NULL,
+          used_at          TEXT
+        );
+        -- At most one confirmed cash deposit per order, whatever happens upstream.
+        CREATE UNIQUE INDEX IF NOT EXISTS payment_tx_one_cash_deposit ON payment_transactions(order_id)
+          WHERE type = 'DEPOSIT' AND method = 'CASH_PAYMENT_POINT' AND status = 'CONFIRMED';
+        UPDATE payment_receipts SET
+          transaction_id = (SELECT t.id FROM payment_transactions t WHERE t.reference = payment_receipts.id LIMIT 1),
+          status = COALESCE((SELECT CASE t.status WHEN 'CONFIRMED' THEN 'APPROVED' WHEN 'REJECTED' THEN 'REJECTED' ELSE 'PENDING' END
+                             FROM payment_transactions t WHERE t.reference = payment_receipts.id LIMIT 1), 'PENDING')
+          WHERE status IS NULL;
+      `);
+    },
+  },
 ];
 
 function migrate() {

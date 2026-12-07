@@ -95,7 +95,24 @@ export type OrderPayment = {
   reviewedAt?: string | null;
   reviewedBy?: string | null;
   rejectionReason?: string | null;
-  /** The redeemed cash code's record (never the code itself). */
+  /** Cash: the payment point's id (e.g. BOOK_CENTER_HAY_AL_JAMIAA). */
+  pointId?: string | null;
+  /** Orders paid with a retired printed cash code: that code's record (never the code itself). */
   cashCode?: { id: string; status: string; redeemedAt?: string | null } | null;
-  receipt?: { id: string; uploadedAt: string; mimeType: string; bytes: number } | null;
+  /** The latest transfer screenshot. */
+  receipt?: { id: string; uploadedAt: string; mimeType: string; bytes: number; status?: ReceiptStatus } | null;
+  /** Cash orders (shown to their owner): the payment QR and its fallback reference. */
+  cash?: CashPayment | null;
+  /** Qi Card orders (shown to their owner): every screenshot sent, oldest first. */
+  receipts?: { id: string; uploadedAt: string; status: ReceiptStatus; rejectionReason: string | null }[];
 };
+
+export type ReceiptStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+/**
+ * A cash order's payment QR: `path` opens the cashier's page; `url` is the
+ * full address when the server has a configured public address (otherwise
+ * the page builds it from its own origin). `reference` is typed by hand if
+ * the QR can't be scanned.
+ */
+export type CashPayment = { reference: string; path: string; url: string | null; pointId: string; status: "ACTIVE" | "USED" | "VOID" };

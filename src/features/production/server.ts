@@ -6,7 +6,7 @@
 export { orderToProductionOrder, productionPdfName } from "./orderToProductionOrder";
 export { DELIVERY_FEE_IQD, DEPOSIT_RATE, EMBROIDERY_SURCHARGES, GROUP_BASE_PRICE_IQD, GROUP_MINIMUM, INDIVIDUAL_BASE_PRICE_IQD, orderAmounts, PRICING, priceJacket } from "@/features/cart/pricing";
 export { GROUP_PRICING, quoteGroup } from "@/features/cart/groupPricing";
-export { CASH_CODE_DIGITS, PAYMENT_METHODS, PAYMENT_POINT, QI_CARD_WALLET, RECEIPT_MAX_BYTES, RECEIPT_TYPES } from "@/features/cart/payment";
+export { formatPaymentReference, PAYMENT_METHODS, PAYMENT_POINT, QI_CARD_WALLET, RECEIPT_MAX_BYTES, RECEIPT_TYPES } from "@/features/cart/payment";
 export { MAX_QUANTITY, PRODUCT } from "@/features/cart/types";
 export { summariseDesign } from "@/features/configurator/model/summary";
 export { digitizeJob, embroideryJobs } from "@/features/embroidery/fromOrder";

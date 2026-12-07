@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import AdminShell from "@/features/admin/AdminShell";
+import { METHOD_LABEL, STATUS_LABEL } from "@/features/admin/paymentLabels";
+import { formatPrice } from "@/features/cart/pricing";
 import {
   ApiError,
   fetchSupportThread,
@@ -16,8 +18,8 @@ const POLL_MS = 10_000;
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 
-const who = (t: Pick<SupportThreadRow, "customer" | "orderId">) =>
-  t.customer.name ?? t.customer.orderName ?? (t.orderId ? `Guest · ${t.orderId}` : "Guest");
+const who = (t: Pick<SupportThreadRow, "customer" | "orderId" | "orderVerified">) =>
+  t.customer.name ?? t.customer.orderName ?? (t.orderId && t.orderVerified ? `Guest · ${t.orderId}` : "Guest");
 
 /**
  * /admin/support — the support inbox: conversations (open first, newest
@@ -85,7 +87,7 @@ function Inbox() {
                   </span>
                   <span className="text-[11.5px] uppercase tracking-[0.1em] text-jk-muted">
                     {t.status === "OPEN" ? "Open" : "Closed"}
-                    {t.orderId ? ` · ${t.orderId}` : ""}
+                    {t.orderId ? ` · ${t.orderId}${t.orderVerified ? " ✓" : " (unverified)"}` : ""}
                   </span>
                 </button>
               </li>
@@ -154,13 +156,24 @@ function Thread({ id, onChange }: { id: string; onChange: () => void }) {
             {c.phone || c.orderPhone ? ` · ${c.phone ?? c.orderPhone}` : ""}
             {c.email ? ` · ${c.email}` : ""}
           </p>
-          {data.thread.orderId && (
-            <p className="text-jk-muted">
-              Order mentioned by the customer:{" "}
-              <Link to={`${ROUTES.adminOrders}/${data.thread.orderId}`} className="underline underline-offset-4">
-                {data.thread.orderId}
+          {data.thread.order ? (
+            <p className="text-jk-muted" data-testid="support-verified-order">
+              <span className="font-semibold text-jk-ink">✓ Verified order</span> (placed by this customer):{" "}
+              <Link to={`${ROUTES.adminOrders}/${data.thread.order.id}`} className="underline underline-offset-4">
+                {data.thread.order.id}
               </Link>
+              {` · ${formatPrice(data.thread.order.total)} · ${METHOD_LABEL[data.thread.order.paymentMethod] ?? data.thread.order.paymentMethod} · ${STATUS_LABEL[data.thread.order.paymentStatus] ?? data.thread.order.paymentStatus}`}
             </p>
+          ) : (
+            data.thread.orderId &&
+            !data.thread.orderVerified && (
+              <p className="text-jk-muted">
+                Order number typed in an older message (not verified):{" "}
+                <Link to={`${ROUTES.adminOrders}/${data.thread.orderId}`} className="underline underline-offset-4">
+                  {data.thread.orderId}
+                </Link>
+              </p>
+            )
           )}
         </div>
         <button type="button" onClick={toggle} className="min-h-9 border border-[rgb(var(--t-head)/.3)] px-3 text-[12.5px]">

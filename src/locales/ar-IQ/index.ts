@@ -1,6 +1,7 @@
 import type { Messages } from "@/i18n/types";
 import auth from "@/locales/ar-IQ/auth";
 import cart from "@/locales/ar-IQ/cart";
+import cashier from "@/locales/ar-IQ/cashier";
 import catalog from "@/locales/ar-IQ/catalog";
 import checkout from "@/locales/ar-IQ/checkout";
 import configurator from "@/locales/ar-IQ/configurator";
@@ -40,6 +41,7 @@ const arIQ: Messages<EnMessages> = {
   checkout,
   order,
   support,
+  cashier,
   serverErrors,
 };
 

@@ -1,4 +1,4 @@
-import type { Order } from "@/features/cart/types";
+import type { CashPayment, Order } from "@/features/cart/types";
 import type { DigitizedMetadata } from "@/features/embroidery/types";
 
 /**
@@ -106,6 +106,8 @@ export async function fetchOrder(id: string) {
     embroidery: EmbroideryDesign[];
     embroideryError: string | null;
     transactions?: LedgerEntry[];
+    receipts?: ReceiptEntry[];
+    cashPayment?: CashPayment | null;
   };
 }
 
@@ -149,6 +151,22 @@ export type LedgerEntry = {
   reference: string | null;
   notes: string | null;
   actor: string | null;
+  paymentPointId?: string | null;
+  /** How it was recorded: CASHIER_PIN_QR / CASHIER_PIN_REFERENCE, CUSTOMER_UPLOAD, ADMIN_REVIEW, ADMIN_RECORDED. */
+  source?: string | null;
+};
+
+/** One transfer screenshot of an order (all are kept: rejected ones stay on record). */
+export type ReceiptEntry = {
+  id: string;
+  uploadedAt: string;
+  status: "PENDING" | "APPROVED" | "REJECTED";
+  amount: number;
+  mimeType: string;
+  bytes: number;
+  reviewedAt: string | null;
+  reviewedBy: string | null;
+  rejectionReason: string | null;
 };
 
 /** A row of the Payments view: one order on the deposit model. */
@@ -165,10 +183,19 @@ export type PaymentRow = {
   method: string;
   status: string;
   location: string | null;
+  pointId: string | null;
+  /** Retired printed cash codes: the code's status (orders paid that way). */
   cashCode: string | null;
+  /** Cash QR orders: the PAY-XXXXXX reference. */
+  cashReference: string | null;
+  /** The confirmed deposit's ledger id. */
+  transactionId: string | null;
   receiptId: string | null;
+  receiptCount: number;
+  rejectedReceipts: number;
   submittedAt: string | null;
   depositConfirmedAt: string | null;
+  depositConfirmedBy: string | null;
   reviewedAt: string | null;
   reviewedBy: string | null;
   rejectionReason: string | null;
@@ -179,7 +206,7 @@ export async function fetchPayments() {
   return ((await res.json()) as { payments: PaymentRow[] }).payments;
 }
 
-type PaymentResult = { payment: Order["payment"]; transactions: LedgerEntry[] };
+type PaymentResult = { payment: Order["payment"]; transactions: LedgerEntry[]; receipts: ReceiptEntry[] };
 const postJson = (path: string, body: unknown) =>
   call(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) => r.json() as Promise<PaymentResult>);
 
@@ -200,6 +227,8 @@ export type SupportThreadRow = {
   id: string;
   status: "OPEN" | "CLOSED";
   orderId: string | null;
+  /** True when the server confirmed the customer placed the order (older threads: an unverified mention). */
+  orderVerified: boolean;
   customer: SupportCustomer;
   unread: number;
   updatedAt: string;
@@ -213,7 +242,12 @@ export async function fetchSupportThreads() {
 }
 export async function fetchSupportThread(id: string) {
   const res = await call(`/support/${encodeURIComponent(id)}`);
-  return (await res.json()) as { thread: Omit<SupportThreadRow, "unread" | "last" | "updatedAt">; messages: SupportMessage[] };
+  return (await res.json()) as {
+    thread: Omit<SupportThreadRow, "unread" | "last" | "updatedAt"> & {
+      order: { id: string; total: number | null; paymentStatus: string; paymentMethod: string; createdAt: string } | null;
+    };
+    messages: SupportMessage[];
+  };
 }
 export async function replySupport(id: string, message: string) {
   const res = await call(`/support/${encodeURIComponent(id)}/messages`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message }) });

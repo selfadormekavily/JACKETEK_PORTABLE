@@ -193,15 +193,46 @@ describe("delivery fee and the 50 % deposit", () => {
   });
 });
 
-describe("cash code input formatting (display only; the server validates)", () => {
-  test("digits only, grouped 3-3-3, at most 9", async () => {
+describe("payment reference and checkout locations (display only; the server decides)", () => {
+  const bundle = async (spec, withDefault = spec.includes("/locales/")) => {
     const esbuild = await import("esbuild");
-    const out = await esbuild.build({ stdin: { contents: 'export * from "@/features/cart/payment";', resolveDir: ROOT, loader: "ts" }, bundle: true, platform: "node", format: "esm", write: false, alias: { "@": join(ROOT, "src") }, logLevel: "silent" });
-    const P = await import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
-    assert.equal(P.formatCashCode("1234"), "123-4");
-    assert.equal(P.formatCashCode("12a3-45 6789999"), "123-456-789");
-    assert.equal(P.isCompleteCashCode("123-456-789"), true);
-    assert.equal(P.isCompleteCashCode("123-456-78"), false);
+    const out = await esbuild.build({ stdin: { contents: `export * from "${spec}";${withDefault ? ` export { default } from "${spec}";` : ""}`, resolveDir: ROOT, loader: "ts" }, bundle: true, platform: "node", format: "esm", write: false, alias: { "@": join(ROOT, "src") }, logLevel: "silent" });
+    return import(`data:text/javascript;base64,${Buffer.from(out.outputFiles[0].text).toString("base64")}`);
+  };
+
+  test("a typed PAY- reference is normalised as typed; the retired code helpers are gone", async () => {
+    const P = await bundle("@/features/cart/payment");
+    assert.equal(P.formatPaymentReference("pay 7k3m9q"), "PAY-7K3M9Q");
+    assert.equal(P.formatPaymentReference("7K3"), "PAY-7K3");
+    assert.equal(P.formatPaymentReference("PAY-7K3M9Q-EXTRA"), "PAY-7K3M9Q");
+    assert.equal(P.formatPaymentReference(""), "");
+    assert.equal(P.formatCashCode, undefined);
     assert.equal(P.QI_CARD_WALLET, "5137641238");
+    assert.equal(P.PAYMENT_POINT.id, "BOOK_CENTER_HAY_AL_JAMIAA");
+  });
+
+  test("checkout suggests Iraq's 18 governorates, Baghdad first; older (Jordanian) cities stay readable", async () => {
+    const C = await bundle("@/features/cart/cities");
+    const values = C.CITIES.map((c) => c.value);
+    assert.deepEqual(values, [
+      "Baghdad", "Basra", "Erbil", "Sulaymaniyah", "Najaf", "Karbala", "Mosul", "Kirkuk", "Duhok",
+      "Anbar", "Diyala", "Wasit", "Babil", "Maysan", "Dhi Qar", "Muthanna", "Qadisiyah", "Salah al-Din",
+    ]);
+    assert.ok(!values.includes("Amman") && !values.includes("Zarqa"));
+    // Every governorate has a name in both languages.
+    const ar = (await bundle("@/locales/ar-IQ/checkout")).default.cities;
+    const en = (await bundle("@/locales/en/checkout")).default.cities;
+    for (const c of C.CITIES) assert.ok(ar[c.key] && en[c.key], c.key);
+    assert.equal(ar.Baghdad, "بغداد");
+    assert.equal(ar.Qadisiyah, "الديوانية");
+    // Picking the Arabic name records the English one; anything else is kept as typed.
+    assert.equal(C.cityValue("بغداد", (k) => ar[k]), "Baghdad");
+    assert.equal(C.cityValue("ذي قار", (k) => ar[k]), "Dhi Qar");
+    assert.equal(C.cityValue("Amman", (k) => ar[k]), "Amman");
+    // An order recorded with an older city has no key: it is shown exactly as stored.
+    assert.equal(C.cityKey("Amman"), undefined);
+    assert.equal(C.cityKey("Dhi Qar"), "DhiQar");
+    // The area placeholder stays.
+    assert.equal((await bundle("@/locales/ar-IQ/checkout")).default.fields.areaPlaceholder, "حي الجامعة");
   });
 });

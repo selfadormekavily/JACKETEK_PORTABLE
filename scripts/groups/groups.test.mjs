@@ -1073,7 +1073,7 @@ const tables = (file) => {
   db.close();
   return { names, migrations, orderColumns };
 };
-const EXPECTED = [{ version: 1, name: "orders-owner-columns" }, { version: 2, name: "group-orders" }, { version: 3, name: "group-item-summaries" }, { version: 4, name: "deposits-payments-support" }];
+const EXPECTED = [{ version: 1, name: "orders-owner-columns" }, { version: 2, name: "group-orders" }, { version: 3, name: "group-item-summaries" }, { version: 4, name: "deposits-payments-support" }, { version: 5, name: "cash-qr-receipt-history-ownership" }];
 
 // ---------------------------------------------------------------------------
 // Shared code (server/tsModule.mjs) when esbuild's helper process has died
@@ -1142,8 +1142,9 @@ describe("database migrations", () => {
     await s.stop();
     const t = tables(join(dir, "jacketek.db"));
     assert.deepEqual(t.migrations, EXPECTED);
-    for (const name of ["orders", "users", "group_orders", "group_members", "group_items", "group_events", "schema_migrations", "payment_codes", "payment_receipts", "payment_transactions", "support_threads", "support_messages"]) assert.ok(t.names.includes(name), name);
-    for (const column of ["phone_alt", "deposit_required", "balance_remaining", "payment_code_id", "payment_receipt_id", "payment_reviewed_by"]) assert.ok(t.orderColumns.includes(column), column);
+    for (const name of ["orders", "users", "group_orders", "group_members", "group_items", "group_events", "schema_migrations", "payment_codes", "payment_receipts", "payment_transactions", "support_threads", "support_messages", "cash_payment_tokens"]) assert.ok(t.names.includes(name), name);
+    for (const column of ["phone_alt", "deposit_required", "balance_remaining", "payment_code_id", "payment_receipt_id", "payment_reviewed_by", "owner_key", "payment_point_id", "deposit_confirmed_by"])
+      assert.ok(t.orderColumns.includes(column), column);
     assert.ok(t.orderColumns.includes("user_id") && t.orderColumns.includes("group_order_id"));
     assert.ok(!existsSync(join(dir, "backups")), "nothing to back up");
     rmSync(dir, { recursive: true, force: true });

@@ -11,25 +11,17 @@ import { ROUTES } from "@/lib/routes";
  * customer's account, or to this browser for guests — and arrives by
  * polling: every 6 s while the panel is open, every 60 s for the unread dot
  * once a conversation exists. Messages are plain text, rendered as text.
+ * An order can be linked (optional): only orders the server says this
+ * customer placed are offered, and the server checks the choice again.
  */
 type Message = { id: string; sender: "CUSTOMER" | "ADMIN"; message: string; createdAt: string; readAt: string | null };
 type Thread = { id: string; status: "OPEN" | "CLOSED"; orderId: string | null };
+type OwnOrder = { id: string; createdAt: string; total: number | null; paymentStatus: string | null };
 
 const OPEN_POLL = 6_000;
 const IDLE_POLL = 60_000;
 const MAX = 2000;
 const STARTED_KEY = "jacketek-support-started";
-const PLACED_KEY = "jacketek-placed-orders-v1";
-
-/** The latest order placed on this device (sent as context with a message). */
-function latestOrderId(): string | null {
-  try {
-    const list = JSON.parse(localStorage.getItem(PLACED_KEY) ?? "[]") as { id?: string }[];
-    return typeof list[0]?.id === "string" ? list[0].id : null;
-  } catch {
-    return null;
-  }
-}
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch(`/api/support${path}`, {
@@ -55,12 +47,16 @@ export default function SupportWidget() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [known, setKnown] = useState(() => localStorage.getItem(STARTED_KEY) === "1");
+  const [orders, setOrders] = useState<OwnOrder[]>([]);
+  /** The order chosen in the picker ("" = none); undefined until the customer touches it. */
+  const [chosen, setChosen] = useState<string | undefined>(undefined);
   const body = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const fab = useRef<HTMLButtonElement>(null);
   const panelId = useId();
 
-  const hidden = pathname.startsWith(ROUTES.admin);
+  // Not on the admin pages, nor on the payment point's cashier page.
+  const hidden = pathname.startsWith(ROUTES.admin) || pathname.startsWith(ROUTES.cashPayment);
   // Pages with a sticky bottom bar on phones: the button sits above it.
   const raised = pathname === ROUTES.checkout || pathname === ROUTES.cart;
   // The configurator: beside its panel on desktops the button moves to the jacket's
@@ -93,6 +89,14 @@ export default function SupportWidget() {
     return () => clearInterval(id);
   }, [open, known, hidden, refresh]);
 
+  // The customer's own orders (from the server), when the panel opens.
+  useEffect(() => {
+    if (!open) return;
+    api<{ orders: OwnOrder[] }>("/orders")
+      .then((r) => setOrders(r.orders))
+      .catch(() => setOrders([]));
+  }, [open]);
+
   // Replies shown in the open panel are read.
   useEffect(() => {
     if (open && unread > 0) {
@@ -123,7 +127,7 @@ export default function SupportWidget() {
     setSending(true);
     setError(null);
     try {
-      const r = await api<{ thread: Thread; message: Message }>("/messages", { message, orderId: latestOrderId() });
+      const r = await api<{ thread: Thread; message: Message }>("/messages", chosen === undefined ? { message } : { message, orderId: chosen || null });
       setThread(r.thread);
       setMessages((m) => [...m, r.message]);
       setText("");
@@ -136,7 +140,20 @@ export default function SupportWidget() {
     }
   }
 
+  async function link(orderId: string) {
+    setChosen(orderId);
+    setError(null);
+    if (!thread) return; // sent with the first message
+    try {
+      const r = await api<{ thread: Thread }>("/order", { orderId: orderId || null });
+      setThread(r.thread);
+    } catch (err) {
+      setError(err instanceof Error && err.message ? localizeServerMessage(err.message, i18n) : t("support.error"));
+    }
+  }
+
   if (hidden) return null;
+  const selected = chosen ?? thread?.orderId ?? "";
   const time = (iso: string) => new Date(iso).toLocaleTimeString(isRtl ? "ar-IQ-u-nu-latn" : "en-GB", { hour: "2-digit", minute: "2-digit" });
 
   return (
@@ -184,6 +201,20 @@ export default function SupportWidget() {
               </p>
             ))}
           </div>
+          {orders.length > 0 && (
+            <label className="jk-support-panel__order">
+              <span>{t("support.linkLabel")}</span>
+              <select value={selected} onChange={(e) => link(e.target.value)} data-testid="support-order">
+                <option value="">{t("support.noOrder")}</option>
+                {orders.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {/* An isolated left-to-right run: the order number and date keep their order in Arabic too. */}
+                    {`⁦${t("support.orderOption", { order: o.id, date: new Date(o.createdAt).toLocaleDateString("en-GB") })}⁩`}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {error && (
             <p role="alert" className="px-4 pb-2 text-[12.5px] text-jk-accent">
               {error}

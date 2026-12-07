@@ -535,3 +535,235 @@
     display: flex;
   }
 }
+
+/* ---- Order page: rejected transfer ------------------------------------ */
+.jk-deposit-state--rejected {
+  border-color: rgb(var(--brand-crimson) / 0.45);
+}
+.jk-deposit-state--rejected .jk-deposit-state__mark {
+  background: rgb(var(--brand-crimson));
+  color: rgb(var(--brand-cream));
+}
+
+/* ---- Order page: cash payment QR -------------------------------------- */
+.jk-cash-qr {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.jk-cash-qr__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px 22px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid rgb(var(--brand-navy) / 0.16);
+  background: rgb(var(--brand-cream-raised));
+}
+.jk-cash-qr__card > p {
+  grid-column: 1 / -1;
+}
+.jk-cash-qr__code {
+  /* White, with the QR's own quiet zone: scans in any light. */
+  background: #fff;
+  padding: 6px;
+  border: 1px solid rgb(var(--brand-navy) / 0.2);
+  line-height: 0;
+}
+.jk-cash-qr__code img,
+.jk-cash-qr__placeholder {
+  display: block;
+  width: 220px;
+  height: 220px;
+  image-rendering: pixelated;
+}
+.jk-cash-qr__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.jk-cash-qr__facts dt {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--brand-navy) / 0.6);
+}
+.jk-cash-qr__facts dd {
+  margin-top: 2px;
+  font-size: 16px;
+  color: rgb(var(--brand-navy));
+  overflow-wrap: anywhere;
+}
+.jk-cash-qr__amount {
+  font-size: 26px !important;
+  font-weight: 600;
+  color: rgb(var(--brand-crimson)) !important;
+  font-variant-numeric: tabular-nums;
+}
+.jk-cash-qr__ref {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 20px !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 560px) {
+  .jk-cash-qr__card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .jk-cash-qr__facts {
+    width: 100%;
+  }
+  .jk-cash-qr__code img,
+  .jk-cash-qr__placeholder {
+    width: min(240px, 64vw);
+    height: min(240px, 64vw);
+  }
+}
+
+/* ---- Cashier page (/cash-payment): phone-first, nothing but the payment -- */
+.jk-cashier {
+  min-height: 100dvh;
+  background: rgb(var(--brand-cream));
+  color: rgb(var(--brand-navy));
+}
+.jk-cashier__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgb(var(--brand-navy) / 0.12);
+  background: rgb(var(--brand-cream-raised));
+}
+.jk-cashier__body {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+}
+.jk-cashier__point {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgb(var(--brand-crimson));
+}
+.jk-cashier__card,
+.jk-cashier__pin,
+.jk-cashier__review {
+  padding: 18px;
+  border: 1px solid rgb(var(--brand-navy) / 0.16);
+  background: rgb(var(--brand-cream-raised));
+}
+.jk-cashier__pin {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jk-cashier__review {
+  text-align: center;
+  border: 2px solid rgb(var(--brand-navy));
+}
+.jk-cashier__rows {
+  display: flex;
+  flex-direction: column;
+}
+.jk-cashier__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px dashed rgb(var(--brand-navy) / 0.16);
+  font-size: 15px;
+}
+.jk-cashier__row:last-child {
+  border-bottom: 0;
+}
+.jk-cashier__row dt {
+  color: rgb(var(--brand-navy) / 0.65);
+  flex-shrink: 0;
+}
+.jk-cashier__row dd {
+  text-align: end;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.jk-cashier__deposit {
+  margin: 10px -18px;
+  padding: 16px 18px;
+  background: rgb(var(--brand-navy));
+  color: rgb(var(--brand-cream));
+  text-align: center;
+}
+.jk-cashier__amount {
+  font-size: clamp(34px, 11vw, 46px);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.jk-cashier__review .jk-cashier__amount {
+  color: rgb(var(--brand-navy));
+}
+.jk-cashier__input {
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  border: 1.5px solid rgb(var(--brand-navy) / 0.4);
+  background: #fff;
+  font-size: 22px;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: rgb(var(--brand-navy));
+}
+.jk-cashier__input:focus {
+  outline: 2px solid rgb(var(--brand-crimson));
+  outline-offset: 1px;
+}
+.jk-cashier__input[aria-invalid="true"] {
+  border-color: rgb(var(--brand-crimson));
+}
+/* Green only once the deposit is confirmed. */
+.jk-cashier__success {
+  padding: 18px;
+  border: 2px solid #1f7a4d;
+  background: #e8f4ec;
+  color: #14532d;
+}
+.jk-cashier__success .jk-cashier__row dt,
+.jk-cashier__success .jk-cashier__row dd {
+  color: #14532d;
+}
+.jk-cashier__notice {
+  padding: 18px;
+  border: 1px solid rgb(var(--brand-crimson) / 0.5);
+  border-inline-start: 4px solid rgb(var(--brand-crimson));
+  background: rgb(var(--brand-cream-raised));
+}
+
+/* Support panel: the optional order link (the customer's own orders only). */
+.jk-support-panel__order {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-top: 1px solid rgb(var(--brand-navy) / 0.1);
+  font-size: 12px;
+  color: rgb(var(--brand-navy) / 0.7);
+}
+.jk-support-panel__order span {
+  flex-shrink: 0;
+}
+.jk-support-panel__order select {
+  min-width: 0;
+  flex: 1;
+  height: 32px;
+  border: 1px solid rgb(var(--brand-navy) / 0.25);
+  background: #fff;
+  font-size: 12.5px;
+  color: rgb(var(--brand-navy));
+}

@@ -14,6 +14,9 @@ const support: Messages<typeof en> = {
   you: "إنت",
   team: "جاكيتك",
   orderRef: "بخصوص الطلب {order}",
+  linkLabel: "بخصوص طلب (اختياري)",
+  noOrder: "بدون طلب — سؤال عام",
+  orderOption: "{order} · {date}",
   error: "ما گدرنا ندز رسالتك. حاول مرة ثانية.",
   newReply: "رد جديد من جاكيتك",
 };
