@@ -351,7 +351,7 @@ async function generateForOrder(order) {
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
   ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".glb": "model/gltf-binary", ".json": "application/json",
-  ".woff2": "font/woff2", ".ttf": "font/ttf", ".ico": "image/x-icon", ".mp4": "video/mp4",
+  ".woff2": "font/woff2", ".ttf": "font/ttf", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".mp4": "video/mp4",
 };
 
 function serveStatic(req, res, path) {
