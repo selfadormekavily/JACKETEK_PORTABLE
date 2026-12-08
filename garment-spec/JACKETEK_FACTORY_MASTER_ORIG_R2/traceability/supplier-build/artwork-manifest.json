@@ -29,11 +29,11 @@
   "clearance": [
    {
     "feature": "waistband seam",
-    "distanceCm": 10.7
+    "distanceCm": 10.71
    },
    {
     "feature": "side seam",
-    "distanceCm": 12.69
+    "distanceCm": 13.5
    },
    {
     "feature": "armhole seam",
@@ -41,7 +41,7 @@
    },
    {
     "feature": "shoulder seam",
-    "distanceCm": 42.35
+    "distanceCm": 42.45
    }
   ]
  },
@@ -93,20 +93,20 @@
    ]
   ],
   "piece": "JKT_SLEEVE_L_M",
-  "rotationDeg": 8.5,
+  "rotationDeg": 8.6,
   "aspectKept": true,
   "clearance": [
    {
     "feature": "armhole seam",
-    "distanceCm": 6.98
+    "distanceCm": 7.61
    },
    {
     "feature": "sleeve underarm seam",
-    "distanceCm": 18.35
+    "distanceCm": 18.43
    },
    {
     "feature": "cuff seam",
-    "distanceCm": 35.45
+    "distanceCm": 37.01
    }
   ]
  },
@@ -145,24 +145,24 @@
   ],
   "palette": null,
   "piece": "JKT_FRONT_L_M",
-  "rotationDeg": 3.9,
+  "rotationDeg": 4.3,
   "aspectKept": true,
   "clearance": [
    {
-    "feature": "collar seam",
-    "distanceCm": 4.16
+    "feature": "CF line",
+    "distanceCm": 5.19
    },
    {
-    "feature": "CF line",
-    "distanceCm": 5.22
+    "feature": "collar seam",
+    "distanceCm": 5.83
    },
    {
     "feature": "snap line",
-    "distanceCm": 5.96
+    "distanceCm": 5.92
    },
    {
     "feature": "armhole seam",
-    "distanceCm": 6.45
+    "distanceCm": 6.32
    }
   ]
  },
@@ -218,24 +218,24 @@
    ]
   ],
   "piece": "JKT_FRONT_R_M",
-  "rotationDeg": -3.7,
+  "rotationDeg": -4.0,
   "aspectKept": true,
   "clearance": [
    {
-    "feature": "collar seam",
-    "distanceCm": 5.85
+    "feature": "CF line",
+    "distanceCm": 6.39
    },
    {
-    "feature": "CF line",
-    "distanceCm": 6.41
+    "feature": "collar seam",
+    "distanceCm": 7.56
    },
    {
     "feature": "armhole seam",
-    "distanceCm": 8.11
+    "distanceCm": 7.95
    },
    {
     "feature": "front edge (CF extension)",
-    "distanceCm": 8.38
+    "distanceCm": 8.39
    }
   ]
  },
@@ -274,7 +274,7 @@
   "clearance": [
    {
     "feature": "armhole seam",
-    "distanceCm": 8.62
+    "distanceCm": 8.38
    },
    {
     "feature": "collar seam",
@@ -286,7 +286,7 @@
    },
    {
     "feature": "side seam",
-    "distanceCm": 14.77
+    "distanceCm": 14.88
    }
   ]
  },
@@ -320,20 +320,20 @@
   ],
   "palette": null,
   "piece": "JKT_SLEEVE_R_M",
-  "rotationDeg": -5.1,
+  "rotationDeg": -5.2,
   "aspectKept": true,
   "clearance": [
    {
     "feature": "sleeve underarm seam",
-    "distanceCm": 15.39
+    "distanceCm": 15.56
    },
    {
     "feature": "armhole seam",
-    "distanceCm": 20.42
+    "distanceCm": 20.61
    },
    {
     "feature": "cuff seam",
-    "distanceCm": 24.0
+    "distanceCm": 25.57
    }
   ]
  },
@@ -362,20 +362,20 @@
   ],
   "palette": null,
   "piece": "JKT_SLEEVE_R_M",
-  "rotationDeg": -9.6,
+  "rotationDeg": -9.7,
   "aspectKept": true,
   "clearance": [
    {
     "feature": "armhole seam",
-    "distanceCm": 7.05
+    "distanceCm": 7.43
    },
    {
     "feature": "sleeve underarm seam",
-    "distanceCm": 17.95
+    "distanceCm": 18.03
    },
    {
     "feature": "cuff seam",
-    "distanceCm": 36.26
+    "distanceCm": 37.82
    }
   ]
  }

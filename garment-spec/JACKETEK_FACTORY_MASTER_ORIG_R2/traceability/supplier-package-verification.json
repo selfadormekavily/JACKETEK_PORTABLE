@@ -3,17 +3,22 @@
   {
    "check": "Chest girth on the DXF = the approved design (±1 %)",
    "result": "PASS",
-   "detail": "DXF chest line 102.01 → 115.88 cm (design target 115.22 cm, Δ +0.66); B01 57.94 cm"
+   "detail": "DXF chest line 102.01 → 115.92 cm (design target 115.22 cm, Δ +0.70); B01 57.96 cm"
   },
   {
    "check": "Silhouette verification vs the approved design (all levels, independent levels included)",
    "result": "PASS",
-   "detail": "23 lines; worst 1.71 %; waistband +5 cm 108.32 vs 108.07 cm"
+   "detail": "23 lines; worst 1.71 %; waistband +5 cm 110.22 vs 108.07 cm"
   },
   {
-   "check": "Lengths unchanged (every piece height = purchased)",
+   "check": "Lengths unchanged (every piece height = purchased, except the updated sleeves and tabs)",
    "result": "PASS",
    "detail": "max height change 0.001 mm"
+  },
+  {
+   "check": "2026-12-08 update on the delivered DXF: sleeve 55.50, back hem 55.50, across shoulder 51.00, tabs 5.50 cm",
+   "result": "PASS",
+   "detail": "sleeve cap peak → cuff seam 55.50, 55.50 cm; back hem 55.50 cm; SP–SP 51.00 cm (SP on the DXF outline: True); tabs 5.50, 5.50 cm"
   },
   {
    "check": "Sleeves: width × the solved scale, cap / armhole ease kept",
@@ -38,10 +43,10 @@
   {
    "check": "Engineering checks (widths, lengths, mirrors, notches, shoulder / side edges)",
    "result": "PASS",
-   "detail": "CHG-04: chest / waistband-seam / shoulder widths follow the ; CHG-04: lengths, heights, closure, pocket size and sleeve le; Independent edge-length check (shoulder, side, underarm); Mirrored L/R pieces are true mirrors; Armhole ↔ sleeve-cap notches line up (body notches trued to "
+   "detail": "CHG-04: chest / waistband-seam / shoulder widths follow the ; CHG-04: lengths, heights, closure, pocket size and sleeve le; CHG-05 #1: across shoulder SP–SP (back) = 51.00 cm; CHG-05 #2: sleeve cap peak → cuff seam = 55.50 cm (L and R); CHG-05 #5: back hem width (waistband seam) = 55.50 cm; CHG-05 #3/#4: chest patch centre 20.00 cm below the front HP; CHG-05: cap − armhole kept on every armhole seam (R2 values); CHG-05: production waistband rib — gentle gathering; CHG-05: front tabs = rib visible height; Independent edge-length check (shoulder, side, underarm); Mirrored L/R pieces are true mirrors; Armhole ↔ sleeve-cap notches line up (body notches trued to "
   },
   {
-   "check": "Artwork size / centre = the approved design's placement (surface-mapped)",
+   "check": "Artwork size / centre = the approved design's placement (surface-mapped); chest patches 20.00 cm below HPS (update)",
    "result": "PASS",
    "detail": "7 artworks; failures: none"
   },
@@ -49,6 +54,11 @@
    "check": "Every dimension printed on the 1:1 sheets matches the DXF geometry",
    "result": "PASS",
    "detail": "97 printed values checked; failures: none"
+  },
+  {
+   "check": "Rib sheet values = DXF rib blocks (waistband, cuff ×2, collar)",
+   "result": "PASS",
+   "detail": "7 rib values checked; failures: none; {'JKT_WB_RIB': 'QUANTITY: 1', 'JKT_CUFF_RIB': 'QUANTITY: 2', 'JKT_COLLAR_RIB': 'QUANTITY: 1'}"
   },
   {
    "check": "Artwork sizes and chest positions = DXF artwork boxes; YO on the wearer's left, flag on the wearer's right",
@@ -78,7 +88,7 @@
   {
    "check": "Chest patch position identical in Tech Pack, artwork sheets and pattern sheets",
    "result": "PASS",
-   "detail": "10.49 cm from CF, 18.32 cm below HPS"
+   "detail": "10.48 cm from CF, 20.00 cm below HPS"
   },
   {
    "check": "Tech Pack never claims bulk approval or cut-ready patterns",
@@ -88,12 +98,12 @@
   {
    "check": "No obsolete chest T geometry and no resized geometry in the DXF",
    "result": "PASS",
-   "detail": "T marks 0; pieces 9; back width 58.29 cm (resized pattern was 62.0)"
+   "detail": "T marks 0; pieces 12; back width 58.69 cm (resized pattern was 62.0)"
   },
   {
-   "check": "1:1 pattern sheets carry a true 100 mm verification square",
+   "check": "1:1 pattern sheets carry a true 100 mm verification square (the assembled flat is NOT TO SCALE, marked)",
    "result": "PASS",
-   "detail": "6/6 pages"
+   "detail": "7/7 scale pages; not-to-scale pages [8]"
   },
   {
    "check": "Full-size artwork sheets print at A2 1:1",

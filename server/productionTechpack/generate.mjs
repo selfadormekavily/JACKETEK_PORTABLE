@@ -165,6 +165,7 @@ export async function buildProductionSpec({ order, line, approval, master, maste
     master: {
       style: master.style.id, revision: master.revision, engineeringRevision: master.engineeringRevision, revisionDate: master.revisionDate, baseSize: master.baseSize,
       grading: master.grading.note, approvalStatus: master.approval.status, registry: "garment-spec/ACTIVE_TECHPACK_MASTER.json", registrySha256: masterSha256, supplierPackage: master.supplierPackage.path,
+      flatViewsNote: master.flatViewsNote ?? null,
     },
     garment: { fit: catalog.fit(c.fit), colourway },
     bom,

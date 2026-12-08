@@ -1,0 +1,447 @@
+{
+ "id": "CHG-05",
+ "date": "2026-12-08",
+ "requestedBy": "JACKETEK owner",
+ "revision": "ORIG-R2 (updated in place — no R3)",
+ "title": "Owner pattern correction from five annotated pattern-sheet screenshots + 5.5 cm production ribs",
+ "source": {
+  "date": "2026-12-08",
+  "requestedBy": "JACKETEK owner",
+  "screenshots": [
+   "Screenshot 2026-12-08 164027.png",
+   "Screenshot 2026-12-08 164203.png",
+   "Screenshot 2026-12-08 182916.png",
+   "Screenshot 2026-12-08 183145.png",
+   "Screenshot 2026-12-08 183623.png"
+  ],
+  "folder": "C:/Users/VICTUS/Downloads/sample real"
+ },
+ "register": [
+  {
+   "no": 1,
+   "screenshot": "Screenshot 2026-12-08 164027.png",
+   "sheet": "page 1 — JKT_BACK",
+   "dimension": "Across shoulder (SP–SP)",
+   "printedCm": 52.46,
+   "ownerCm": 51.0,
+   "resultCm": 51.0,
+   "pom": "B09",
+   "geometry": "each back and front shoulder point slid 7.85 mm along its own shoulder line toward the HPS (slope, HPS, neck unchanged); armholes blended (smoothstep) from the new SP to the unchanged underarm; back − front shoulder ease kept",
+   "status": "APPLIED — pattern geometry changed (not a label edit)"
+  },
+  {
+   "no": 2,
+   "screenshot": "Screenshot 2026-12-08 183623.png",
+   "sheet": "pages 4–5 — JKT_SLEEVE_L / _R",
+   "dimension": "Sleeve length (cap peak → cuff seam)",
+   "printedCm": 53.29,
+   "ownerCm": 55.5,
+   "resultCm": 55.5,
+   "pom": "S02",
+   "geometry": "cap re-solved to the new armholes (cap y × 1.0677, peak shift 0.46 mm) so cap − armhole stays at the R2 values; then the cuff seam lowered 15.66 mm parallel (cuff width unchanged, underarm seams straight and equal)",
+   "status": "APPLIED — pattern geometry changed (not a label edit)"
+  },
+  {
+   "no": 3,
+   "screenshot": "Screenshot 2026-12-08 183145.png",
+   "sheet": "page 3 — JKT_FRONT_R",
+   "dimension": "Patch HPS level → centre (ART-04 Iraq flag)",
+   "printedCm": 18.19,
+   "ownerCm": 20.0,
+   "resultCm": 20.0,
+   "pom": "placement ART-04",
+   "geometry": "patch moved straight down; horizontal position from CF, size and rotation unchanged",
+   "status": "APPLIED — pattern geometry changed (not a label edit)"
+  },
+  {
+   "no": 4,
+   "screenshot": "Screenshot 2026-12-08 182916.png",
+   "sheet": "page 2 — JKT_FRONT_L",
+   "dimension": "Patch HPS level → centre (ART-03 YO)",
+   "printedCm": 18.32,
+   "ownerCm": 20.0,
+   "resultCm": 20.0,
+   "pom": "placement ART-03",
+   "geometry": "patch moved straight down; horizontal position from CF, size and rotation unchanged",
+   "status": "APPLIED — pattern geometry changed (not a label edit)"
+  },
+  {
+   "no": 5,
+   "screenshot": "Screenshot 2026-12-08 164203.png",
+   "sheet": "page 1 — JKT_BACK",
+   "dimension": "Hem width (waistband seam)",
+   "printedCm": 53.5,
+   "ownerCm": 55.5,
+   "resultCm": 55.5,
+   "pom": "back hem (B03 back part)",
+   "geometry": "back widened about CB by × 1.03743 at the hem, blended (smoothstep) to 0 at the underarm; hem straight; fronts unchanged (owner marked the back only)",
+   "status": "APPLIED — pattern geometry changed (not a label edit)"
+  }
+ ],
+ "ribRequest": {
+  "owner": "cuff rib about 20–21 cm flat, 5.5 cm visible; waistband rib 5.5 cm visible with gentle gathering, about 66 cm (to be checked)",
+  "adopted": {
+   "cuff": {
+    "flatLengthMm": 210.0,
+    "visibleHeightMm": 55.0,
+    "ribToBodyRatio": 0.7011,
+    "contractionPct": 29.9,
+    "attachStretchPct": 42.6
+   },
+   "waistband": {
+    "flatLengthMm": 870.0,
+    "visibleHeightMm": 55.0,
+    "bodyAttachLengthMm": 1022.55,
+    "ribToBodyRatio": 0.8508,
+    "contractionPct": 14.9,
+    "attachStretchPct": 17.5
+   },
+   "waistband66cmCheck": {
+    "flatLengthMm": 660.0,
+    "ratio": 0.6454,
+    "contractionPct": 35.5,
+    "attachStretchPct": 54.9,
+    "interpretationsChecked": {
+     "full rib length (tab to tab)": "0.645 of the 102.26 cm body edge → 35.5 % contraction (55 % rib stretch while sewing): strong elastic pull-in, not the gentle blouson asked for",
+     "half circumference": "half of the body edge is 51.13 cm; 66 cm would be longer than the body it is sewn to (no gathering, rib would ripple)",
+     "back section only": "back hem is 55.50 cm; 66 cm is longer than the back (rib would be eased in, not stretched)",
+     "length excluding the fabric tabs": "the rib already excludes the tabs (tabs are body fabric); same as the first line",
+     "a rib segment": "the rib is one continuous knitted piece between the tabs; no 66 cm segment exists"
+    },
+    "decision": "NOT ADOPTED — 66 cm gives about 35 % contraction; production uses the gentle-gather ratio below"
+   }
+  },
+  "tabs": {
+   "ids": [
+    "JKT_WB_FRONT_TAB_L_M",
+    "JKT_WB_FRONT_TAB_R_M"
+   ],
+   "widthMm": 52.57,
+   "heightMm": 55.0,
+   "heightBeforeMm": 60.0,
+   "rule": "fabric tab height = rib visible height (the rib's short ends are sewn to the tab edges)"
+  }
+ },
+ "geometry": {
+  "source": "scripts/jacketek-r2/r2_chg05.py",
+  "targets": {
+   "acrossShoulderMm": 510.0,
+   "backHemMm": 555.0,
+   "sleeveLengthMm": 555.0,
+   "patchCentreBelowHpsMm": 200.0,
+   "ribVisibleHeightMm": 55.0
+  },
+  "shoulderSlideMm": 7.853224458795536,
+  "backHem": {
+   "sigma": 0.03743199172295597,
+   "y0": 952.027466,
+   "y1": 1281.281494,
+   "widthBeforeMm": 534.9748267144355
+  },
+  "sleeves": {
+   "JKT_SLEEVE_L_M": {
+    "k": 1.0677117421560205,
+    "dx": 0.4625808543013152,
+    "capBaseY": 1410.181763,
+    "h": 94.68261699999994,
+    "cuffY": 972.027588,
+    "drop": 15.657639631984807,
+    "peakBefore": [
+     907.362366,
+     1504.86438
+    ],
+    "peakAfter": [
+     907.8249468543013,
+     1511.2755049489613
+    ],
+    "capMinusArmholeKeptMm": {
+     "1": -2.985,
+     "2": -0.359
+    },
+    "residualMm": [
+     0.0,
+     0.0
+    ]
+   },
+   "JKT_SLEEVE_R_M": {
+    "k": 1.0677140795632614,
+    "dx": -0.462507474189998,
+    "capBaseY": 1406.382324,
+    "h": 94.68261700000016,
+    "cuffY": 968.228149,
+    "drop": 15.657416966677829,
+    "peakBefore": [
+     -798.133484,
+     1501.064941
+    ],
+    "peakAfter": [
+     -798.59599147419,
+     1507.476287260796
+    ],
+    "capMinusArmholeKeptMm": {
+     "1": -2.985,
+     "2": -0.358
+    },
+    "residualMm": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "tabs": {
+   "JKT_WB_FRONT_TAB_L_M": {
+    "top": 933.237671,
+    "heightBefore": 60.00091599999996,
+    "scale": 0.9166526724358681
+   },
+   "JKT_WB_FRONT_TAB_R_M": {
+    "top": 933.233032,
+    "heightBefore": 60.000914999999964,
+    "scale": 0.9166526877131796
+   }
+  }
+ },
+ "seamEffects": {
+  "capMinusArmholeMm": [
+   {
+    "pair": "JKT_FRONT_R_M ↔ JKT_SLEEVE_R_M",
+    "mm": -2.99
+   },
+   {
+    "pair": "JKT_BACK_M ↔ JKT_SLEEVE_R_M",
+    "mm": -0.36
+   },
+   {
+    "pair": "JKT_FRONT_L_M ↔ JKT_SLEEVE_L_M",
+    "mm": -2.99
+   },
+   {
+    "pair": "JKT_BACK_M ↔ JKT_SLEEVE_L_M",
+    "mm": -0.36
+   }
+  ],
+  "notes": [
+   "armhole (B16) and sleeve cap (S11) both longer by the same amount; cap height S10 rises (dropped shoulder narrower)",
+   "side seam: back edge −0.57 mm by the hem blend; back − front 0.49 mm (R2 0.07 mm), within the 1.0 mm rule",
+   "shoulder drop B11 shorter (SP slides along the unchanged slope)",
+   "finished lengths with the 5.5 cm rib: CB B06 and sleeve S02-E follow"
+  ]
+ },
+ "pomsBeforeCm": {
+  "B01": 57.94,
+  "B01-C": 115.88,
+  "B03": 53.38,
+  "B04": 47.96,
+  "B05": null,
+  "B06": 66.6,
+  "B07": 69.3,
+  "B08": 68.9,
+  "B09": 52.46,
+  "SC-1": null,
+  "B10": 17.72,
+  "B11": 6.62,
+  "B12": 44.24,
+  "B13": 44.8,
+  "B14": 30.28,
+  "B15": 23.81,
+  "B16": 53.71,
+  "B17": 33.06,
+  "C01": 4.0,
+  "C02": 4.0,
+  "C03": 41.0,
+  "C04": 43.51,
+  "C05": 19.59,
+  "C06": 10.59,
+  "C07": 2.7,
+  "F01": null,
+  "F02": 2.0,
+  "F03": 7,
+  "F04": 2.47,
+  "F05": 1.65,
+  "F06": 10.8,
+  "F07": 1.27,
+  "F08": 52.22,
+  "P01": 15.0,
+  "P02": 2.0,
+  "P03": 41.98,
+  "P04": 16.68,
+  "P05": 12.9,
+  "P06": null,
+  "P07": null,
+  "S02": 53.29,
+  "S02-E": 59.29,
+  "S01": 85.52,
+  "S03": 44.86,
+  "S04": 24.03,
+  "S05": null,
+  "S06": 14.98,
+  "S07": 12.37,
+  "S08": null,
+  "S09": 6.0,
+  "S10": 9.47,
+  "S11": 53.38,
+  "R01": 6.09,
+  "R02": 89.41,
+  "R03": 24.73,
+  "R04": 41.0,
+  "R05": null,
+  "L01": null,
+  "L02": null,
+  "L03": null,
+  "L04": null
+ },
+ "pomsChanged": {
+  "B01": {
+   "beforeCm": 57.94,
+   "afterCm": 57.96
+  },
+  "B01-C": {
+   "beforeCm": 115.88,
+   "afterCm": 115.92
+  },
+  "B03": {
+   "beforeCm": 53.38,
+   "afterCm": 54.39
+  },
+  "B04": {
+   "beforeCm": 47.96,
+   "afterCm": 46.76
+  },
+  "B06": {
+   "beforeCm": 66.6,
+   "afterCm": 66.01
+  },
+  "B07": {
+   "beforeCm": 69.3,
+   "afterCm": 68.71
+  },
+  "B08": {
+   "beforeCm": 68.9,
+   "afterCm": 68.31
+  },
+  "B09": {
+   "beforeCm": 52.46,
+   "afterCm": 51.0
+  },
+  "B10": {
+   "beforeCm": 17.72,
+   "afterCm": 16.93
+  },
+  "B11": {
+   "beforeCm": 6.62,
+   "afterCm": 6.32
+  },
+  "B12": {
+   "beforeCm": 44.24,
+   "afterCm": 43.66
+  },
+  "B13": {
+   "beforeCm": 44.8,
+   "afterCm": 44.28
+  },
+  "B15": {
+   "beforeCm": 23.81,
+   "afterCm": 24.19
+  },
+  "B16": {
+   "beforeCm": 53.71,
+   "afterCm": 54.27
+  },
+  "B17": {
+   "beforeCm": 33.06,
+   "afterCm": 33.0
+  },
+  "F05": {
+   "beforeCm": 1.65,
+   "afterCm": 1.43
+  },
+  "S02": {
+   "beforeCm": 53.29,
+   "afterCm": 55.5
+  },
+  "S02-E": {
+   "beforeCm": 59.29,
+   "afterCm": 61.0
+  },
+  "S01": {
+   "beforeCm": 85.52,
+   "afterCm": 86.5
+  },
+  "S03": {
+   "beforeCm": 44.86,
+   "afterCm": 46.39
+  },
+  "S04": {
+   "beforeCm": 24.03,
+   "afterCm": 24.05
+  },
+  "S07": {
+   "beforeCm": 12.37,
+   "afterCm": 10.5
+  },
+  "S09": {
+   "beforeCm": 6.0,
+   "afterCm": 5.5
+  },
+  "S10": {
+   "beforeCm": 9.47,
+   "afterCm": 10.11
+  },
+  "S11": {
+   "beforeCm": 53.38,
+   "afterCm": 53.93
+  },
+  "R01": {
+   "beforeCm": 6.09,
+   "afterCm": 5.5
+  },
+  "R02": {
+   "beforeCm": 89.41,
+   "afterCm": 87.0
+  },
+  "R03": {
+   "beforeCm": 24.73,
+   "afterCm": 21.0
+  }
+ },
+ "checks": {
+  "CHG-04: chest / waistband-seam / shoulder widths follow the website ratios (B03, B09 superseded by CHG-05 — chest checked)": {
+   "result": "PASS",
+   "detail": "B01 51.0 → 57.96 cm (×1.1365; website chest girth ×1.1362) · B03 49.16 → 54.39 cm (×1.1064; website ×1.0860) · B09 50.64 → 51.0 cm (×1.0071; website shoulder ×1.0306)"
+  },
+  "CHG-04: lengths, heights, closure, pocket size and sleeve length unchanged (CHG-05 POMs excluded, checked below)": {
+   "result": "PASS",
+   "detail": "16 POMs vs ORIG-BASE-01, max |Δ| 0.06 cm: B17 +0.06"
+  },
+  "CHG-05 #1: across shoulder SP–SP (back) = 51.00 cm": {
+   "result": "PASS",
+   "detail": "B09 51.000 cm (owner 51.00); each SP slid 7.85 mm along its shoulder line; back − front shoulder ease 3.51 mm kept"
+  },
+  "CHG-05 #2: sleeve cap peak → cuff seam = 55.50 cm (L and R)": {
+   "result": "PASS",
+   "detail": "S02 L 55.500 / R 55.500 cm (owner 55.5); cap y × 1.0677, cuff seam lowered 15.66 mm; cuff width 29.95 cm unchanged"
+  },
+  "CHG-05 #5: back hem width (waistband seam) = 55.50 cm": {
+   "result": "PASS",
+   "detail": "back hem corner to corner 55.500 cm (owner 55.5); side seam blended to 0 at the underarm"
+  },
+  "CHG-05 #3/#4: chest patch centre 20.00 cm below the front HPS (ART-03 YO, ART-04 flag)": {
+   "result": "PASS",
+   "detail": "ART-03-LEFT_CHEST 20.00 cm below HPS, 10.48 cm from CF; ART-04-RIGHT_CHEST 20.00 cm below HPS, 10.21 cm from CF"
+  },
+  "CHG-05: cap − armhole kept on every armhole seam (R2 values)": {
+   "result": "PASS",
+   "detail": "FRONT_R↔SLEEVE_R -2.99 mm; BACK↔SLEEVE_R -0.36 mm; FRONT_L↔SLEEVE_L -2.99 mm; BACK↔SLEEVE_L -0.36 mm"
+  },
+  "CHG-05: production waistband rib — gentle gathering": {
+   "result": "PASS",
+   "detail": "87.0 cm rib on 102.25 cm body edge: ratio 0.8508, contraction 14.9 %; owner's 66 cm → 35.5 % (not adopted)"
+  },
+  "CHG-05: front tabs = rib visible height": {
+   "result": "PASS",
+   "detail": "tabs 5.26 × 5.50 cm"
+  }
+ },
+ "status": "ENGINEERING DRAFT — NOT PRODUCTION APPROVED; SEW LINE ONLY — SEAM ALLOWANCE NOT INCLUDED — NOT CUT-READY; rib stretch test FC-10 open",
+ "backup": "C:\\JACKETEK_BACKUPS\\pattern-correction-2026-12-08"
+}

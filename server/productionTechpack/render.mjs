@@ -58,7 +58,7 @@ function garment(spec, flats) {
       <h3>Technical flats — numbered markers = this jacket's artwork</h3>
       <div class="flats"><div class="flat"><img src="${flats.front}"><div class="mks">${marker("front")}</div><span class="cap">FRONT</span></div>
       <div class="flat"><img src="${flats.back}"><div class="mks">${marker("back")}</div><span class="cap">BACK</span></div></div>
-      <p class="small">Line drawing from the R2 pattern geometry (pale grey = sleeves). Dashed boxes are the R2 reference artwork boundaries; this jacket's artwork is listed in section 3 by number. Artwork in a zone without a marker has no R2 reference position (see its status).</p>
+      <p class="small">Line drawing from the R2 pattern geometry (pale grey = sleeves). Dashed boxes are the R2 reference artwork boundaries; this jacket's artwork is listed in section 3 by number. Artwork in a zone without a marker has no R2 reference position (see its status).${spec.master.flatViewsNote ? ` ${esc(spec.master.flatViewsNote)}` : ""}</p>
     </div></div>`;
 }
 

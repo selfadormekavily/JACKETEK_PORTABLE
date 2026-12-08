@@ -1,33 +1,33 @@
 {
- "generated": "2026-10-28 16:27 UTC",
+ "generated": "2026-12-08 17:16 UTC",
  "unit": "cm (pattern geometry mm, verified)",
  "status": "ENGINEERING DRAFT — NOT PRODUCTION APPROVED",
- "revision": "ORIG-R2 (CHG-02 + CHG-04)",
+ "revision": "ORIG-R2 (CHG-02 + CHG-04 + CHG-05)",
  "size": "ORIGINAL BASE SIZE",
  "pattern": "ORIGINAL purchased CLO pattern varsity_mv2_toshitimo.zpac — geometry unchanged; chest T elements removed (CHG-02)",
  "landmarks": {
   "wbBodyEdgesMm": [
-   534.9748269807117,
+   555.0000001803032,
    233.7902048949442,
    233.7902740654253
   ],
   "underarmY": 1281.29,
   "b01Y": 1255.8899999999999,
-  "b13Y": 1369.29,
+  "b13Y": 1380.29,
   "b12": [
    [
-    221.21338007753243,
-    95.0
+    218.2922876757651,
+    102.0
    ],
    [
-    221.21337592717464,
-    95.0
+    218.29228767576507,
+    102.0
    ]
   ],
-  "cbX": 413.1875,
+  "cbX": 413.18649999999997,
   "frontTopY": 1474.307,
   "hemY": 952.027,
-  "cbNeckY": 1557.1332303865602,
+  "cbNeckY": 1557.1332488174849,
   "hpsY": 1584.112,
   "back": [
    {
@@ -40,8 +40,8 @@
      1281.281
     ],
     "sp": [
-     675.484,
-     1517.939
+     668.199,
+     1520.872
     ],
     "hps": [
      511.143,
@@ -58,8 +58,8 @@
      1281.299
     ],
     "sp": [
-     150.914,
-     1517.957
+     158.199,
+     1520.889
     ],
     "hps": [
      315.259,
@@ -78,8 +78,8 @@
      1281.312
     ],
     "sp": [
-     55.378,
-     1508.938
+     48.216,
+     1512.161
     ],
     "hps": [
      -102.979,
@@ -99,8 +99,8 @@
      1281.307
     ],
     "sp": [
-     -522.426,
-     1508.933
+     -515.264,
+     1512.156
     ],
     "hps": [
      -364.069,
@@ -114,12 +114,12 @@
   "sleeves": {
    "JKT_SLEEVE_L_M": {
     "peak": [
-     907.362,
-     1504.864
+     907.825,
+     1511.276
     ],
     "cuffMid": [
      918.06,
-     972.0275
+     956.37
     ],
     "capEdges": [
      1,
@@ -138,8 +138,8 @@
     ],
     "capBaseY": 1410.182,
     "capBaseWidth": 491.702,
-    "bicepWidth": 480.56112895993874,
-    "cuffWidth": 299.5200000016693,
+    "bicepWidth": 480.9455131728557,
+    "cuffWidth": 299.52,
     "underarmEdges": [
      0,
      3
@@ -147,12 +147,12 @@
    },
    "JKT_SLEEVE_R_M": {
     "peak": [
-     -798.133,
-     1501.065
+     -798.596,
+     1507.476
     ],
     "cuffMid": [
      -808.831,
-     968.228
+     952.571
     ],
     "capEdges": [
      1,
@@ -171,7 +171,7 @@
     ],
     "capBaseY": 1406.382,
     "capBaseWidth": 491.702,
-    "bicepWidth": 480.5611162011529,
+    "bicepWidth": 480.945489470286,
     "cuffWidth": 299.52,
     "underarmEdges": [
      0,
@@ -185,7 +185,7 @@
    "id": "B01",
    "group": "Body",
    "name": "Half chest — flat width, 2.54 cm below the armhole (underarm) point",
-   "patternCm": 57.94,
+   "patternCm": 57.96,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Horizontal slice 2.54 cm below the underarm point (side seam ∩ armhole): back width side→side + each front CF→side seam, ÷ 2.",
@@ -195,7 +195,7 @@
    "chartTargetCm": 62,
    "chartClass": "DEVELOPMENT_TARGET",
    "chartRole": "REFERENCE ONLY — not applied (future grading decision)",
-   "deltaVsChartCm": -4.06,
+   "deltaVsChartCm": -4.04,
    "sourcePatternCm": 51.0,
    "finishedGarmentCm": null,
    "finishedStatus": "MISSING — measure on the physical M sample",
@@ -207,7 +207,7 @@
    "id": "B01-C",
    "group": "Body",
    "name": "Chest circumference (derived: 2 × B01)",
-   "patternCm": 115.88,
+   "patternCm": 115.92,
    "perSideCm": null,
    "class": "CALCULATED",
    "method": "2 × B01; never measured separately.",
@@ -217,7 +217,7 @@
    "chartTargetCm": 124,
    "chartClass": "DERIVED",
    "chartRole": "REFERENCE ONLY — not applied (future grading decision)",
-   "deltaVsChartCm": -8.12,
+   "deltaVsChartCm": -8.08,
    "sourcePatternCm": 102.0,
    "finishedGarmentCm": null,
    "finishedStatus": "MISSING — measure on the physical M sample",
@@ -229,7 +229,7 @@
    "id": "B03",
    "group": "Body",
    "name": "Body width at waistband seam — flat (shell edge, before rib)",
-   "patternCm": 53.38,
+   "patternCm": 54.39,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Body side of the waistband seam: (back hem + both fronts CF→side seam at the hem) ÷ 2.",
@@ -239,7 +239,7 @@
    "chartTargetCm": 62,
    "chartClass": "DERIVED",
    "chartRole": "REFERENCE ONLY — not applied (future grading decision)",
-   "deltaVsChartCm": -8.62,
+   "deltaVsChartCm": -7.61,
    "sourcePatternCm": 49.2,
    "finishedGarmentCm": null,
    "finishedStatus": "MISSING — measure on the physical M sample",
@@ -251,7 +251,7 @@
    "id": "B04",
    "group": "Body",
    "name": "Bottom opening — rib band length at the waistband seam, flat (calculated)",
-   "patternCm": 47.96,
+   "patternCm": 46.76,
    "perSideCm": null,
    "class": "CALCULATED",
    "method": "Rib side of the waistband seam: back rib attached edge + both front rib attached edges + both front tabs − 2 × front extension (closed, overlap removed), ÷ 2. The finished relaxed opening depends on rib recovery.",
@@ -295,7 +295,7 @@
    "id": "B06",
    "group": "Body",
    "name": "Centre-back length — collar seam → finished waistband edge",
-   "patternCm": 66.6,
+   "patternCm": 66.01,
    "perSideCm": null,
    "class": "PATTERN + RIB",
    "method": "Back piece along CB: CB neck point → hem, + waistband rib height R01 (sum of the 5 CLO rib strip heights, relaxed).",
@@ -305,7 +305,7 @@
    "chartTargetCm": 68,
    "chartClass": "DEVELOPMENT_TARGET",
    "chartRole": "REFERENCE ONLY — not applied (future grading decision)",
-   "deltaVsChartCm": -1.4,
+   "deltaVsChartCm": -1.99,
    "sourcePatternCm": 66.6,
    "finishedGarmentCm": null,
    "finishedStatus": "MISSING — measure on the physical M sample",
@@ -317,7 +317,7 @@
    "id": "B07",
    "group": "Body",
    "name": "Back length from HPS (vertical)",
-   "patternCm": 69.3,
+   "patternCm": 68.71,
    "perSideCm": null,
    "class": "PATTERN + RIB",
    "method": "HPS level → hem, vertical, + R01. = B06 + C07.",
@@ -339,10 +339,10 @@
    "id": "B08",
    "group": "Body",
    "name": "Front length from HPS (vertical)",
-   "patternCm": 68.9,
+   "patternCm": 68.31,
    "perSideCm": [
-    68.9,
-    68.9
+    68.31,
+    68.31
    ],
    "class": "PATTERN + RIB",
    "method": "Front HPS (shoulder seam ∩ neck) → front hem, vertical, + R01.",
@@ -364,7 +364,7 @@
    "id": "B09",
    "group": "Body",
    "name": "Across shoulder — shoulder point to shoulder point, straight (back)",
-   "patternCm": 52.46,
+   "patternCm": 51.0,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Straight distance between the back's two shoulder points (shoulder seam ∩ armhole seam).",
@@ -374,7 +374,7 @@
    "chartTargetCm": 59.5,
    "chartClass": "DERIVED",
    "chartRole": "REFERENCE ONLY — not applied (future grading decision)",
-   "deltaVsChartCm": -7.04,
+   "deltaVsChartCm": -8.5,
    "sourcePatternCm": 50.6,
    "finishedGarmentCm": null,
    "finishedStatus": "MISSING — measure on the physical M sample",
@@ -408,7 +408,7 @@
    "id": "B10",
    "group": "Body",
    "name": "Shoulder seam length — back edge (front edge in note)",
-   "patternCm": 17.72,
+   "patternCm": 16.93,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Along the back shoulder edge HPS → SP.",
@@ -424,13 +424,13 @@
    "finishedStatus": "MISSING — measure on the physical M sample",
    "status": "PROPOSED",
    "basis": "Measured on the ORIGINAL purchased CLO pattern (geometry unchanged)",
-   "note": "Front shoulder edge 17.37 cm; back − front = 0.35 cm (shoulder ease kept from the source)."
+   "note": "Front shoulder edge 16.58 cm; back − front = 0.35 cm (shoulder ease kept from the source)."
   },
   {
    "id": "B11",
    "group": "Body",
    "name": "Shoulder drop — HPS level to SP level (back)",
-   "patternCm": 6.62,
+   "patternCm": 6.32,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Vertical distance HPS → SP on the back.",
@@ -452,7 +452,7 @@
    "id": "B12",
    "group": "Body",
    "name": "Across front — narrowest, CF → armhole × 2",
-   "patternCm": 44.24,
+   "patternCm": 43.66,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Narrowest CF → armhole distance between the underarm and the shoulder point on one front, × 2.",
@@ -468,13 +468,13 @@
    "finishedStatus": "MISSING — measure on the physical M sample",
    "status": "PROPOSED",
    "basis": "Measured on the ORIGINAL purchased CLO pattern (geometry unchanged)",
-   "note": "At 9.5 cm above the underarm level. JACKETEK method says 'at a fixed distance below HPS' (not yet set) — measured at the narrowest point."
+   "note": "At 10.2 cm above the underarm level. JACKETEK method says 'at a fixed distance below HPS' (not yet set) — measured at the narrowest point."
   },
   {
    "id": "B13",
    "group": "Body",
    "name": "Across back — narrowest, armhole → armhole",
-   "patternCm": 44.8,
+   "patternCm": 44.28,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Narrowest back width between the underarm and the shoulder point.",
@@ -490,7 +490,7 @@
    "finishedStatus": "MISSING — measure on the physical M sample",
    "status": "PROPOSED",
    "basis": "Measured on the ORIGINAL purchased CLO pattern (geometry unchanged)",
-   "note": "At 8.8 cm above the underarm level (same caveat as B12)."
+   "note": "At 9.9 cm above the underarm level (same caveat as B12)."
   },
   {
    "id": "B14",
@@ -518,7 +518,7 @@
    "id": "B15",
    "group": "Armhole",
    "name": "Armhole straight — SP → underarm (back edge; front in note)",
-   "patternCm": 23.81,
+   "patternCm": 24.19,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Straight SP → underarm on the back piece.",
@@ -534,13 +534,13 @@
    "finishedStatus": "MISSING — measure on the physical M sample",
    "status": "PROPOSED",
    "basis": "Measured on the ORIGINAL purchased CLO pattern (geometry unchanged)",
-   "note": "Front piece SP → underarm 23.01 cm."
+   "note": "Front piece SP → underarm 23.44 cm."
   },
   {
    "id": "B16",
    "group": "Armhole",
    "name": "Armhole along the seam — back edge + front edge (one side)",
-   "patternCm": 53.71,
+   "patternCm": 54.27,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Back armhole edge + front armhole edge, sew line.",
@@ -556,13 +556,13 @@
    "finishedStatus": "MISSING — measure on the physical M sample",
    "status": "PROPOSED",
    "basis": "Measured on the ORIGINAL purchased CLO pattern (geometry unchanged)",
-   "note": "Back 27.76 + front 25.95 cm."
+   "note": "Back 28.00 + front 26.27 cm."
   },
   {
    "id": "B17",
    "group": "Body",
    "name": "Side seam length (underarm → hem)",
-   "patternCm": 33.06,
+   "patternCm": 33.0,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Back side edge; front side edge identical within 0.01 mm.",
@@ -826,7 +826,7 @@
    "id": "F05",
    "group": "Opening",
    "name": "Lowest snap above the finished waistband edge",
-   "patternCm": 1.65,
+   "patternCm": 1.43,
    "perSideCm": null,
    "class": "PATTERN + RIB",
    "method": "Snap 7 (waistband tab) centre → finished rib edge (R01 below the waistband seam).",
@@ -864,7 +864,7 @@
    "finishedStatus": "MISSING — measure on the physical M sample",
    "status": "PROPOSED",
    "basis": "Measured on the ORIGINAL purchased CLO pattern (geometry unchanged)",
-   "note": "Snap 5 → 6 7.89 cm (across the waistband seam); snap 6 → 7 3.11 cm (on the tab)."
+   "note": "Snap 5 → 6 7.78 cm (across the waistband seam); snap 6 → 7 2.85 cm (on the tab)."
   },
   {
    "id": "F07",
@@ -1068,10 +1068,10 @@
    "id": "S02",
    "group": "Sleeve",
    "name": "Sleeve — shoulder point → cuff seam (primary)",
-   "patternCm": 53.29,
+   "patternCm": 55.5,
    "perSideCm": [
-    53.29,
-    53.29
+    55.5,
+    55.5
    ],
    "class": "PATTERN",
    "method": "Sleeve cap peak (= SP) → midpoint of the cuff seam, straight, sleeve flat.",
@@ -1093,10 +1093,10 @@
    "id": "S02-E",
    "group": "Sleeve",
    "name": "Sleeve — shoulder point → finished cuff edge (secondary)",
-   "patternCm": 59.29,
+   "patternCm": 61.0,
    "perSideCm": [
-    59.29,
-    59.29
+    61.0,
+    61.0
    ],
    "class": "PATTERN + RIB",
    "method": "S02 + cuff rib height S09.",
@@ -1106,7 +1106,7 @@
    "chartTargetCm": 60.4,
    "chartClass": "DERIVED",
    "chartRole": "REFERENCE ONLY — not applied (future grading decision)",
-   "deltaVsChartCm": -1.11,
+   "deltaVsChartCm": 0.6,
    "sourcePatternCm": 59.3,
    "finishedGarmentCm": null,
    "finishedStatus": "MISSING — measure on the physical M sample",
@@ -1118,7 +1118,7 @@
    "id": "S01",
    "group": "Sleeve",
    "name": "Sleeve from CB → finished cuff edge (reference only)",
-   "patternCm": 85.52,
+   "patternCm": 86.5,
    "perSideCm": null,
    "class": "CALCULATED",
    "method": "B09 ÷ 2 + S02-E (chart convention). Comparison only.",
@@ -1128,7 +1128,7 @@
    "chartTargetCm": 90.2,
    "chartClass": "DERIVED",
    "chartRole": "REFERENCE ONLY — not applied (future grading decision)",
-   "deltaVsChartCm": -4.68,
+   "deltaVsChartCm": -3.7,
    "sourcePatternCm": 84.6,
    "finishedGarmentCm": null,
    "finishedStatus": "MISSING — measure on the physical M sample",
@@ -1140,7 +1140,7 @@
    "id": "S03",
    "group": "Sleeve",
    "name": "Underarm sleeve seam — underarm → cuff seam",
-   "patternCm": 44.86,
+   "patternCm": 46.39,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Underarm edge of the one-piece sleeve (pattern, to the cuff seam).",
@@ -1156,13 +1156,13 @@
    "finishedStatus": "MISSING — measure on the physical M sample",
    "status": "PROPOSED",
    "basis": "Measured on the ORIGINAL purchased CLO pattern (geometry unchanged)",
-   "note": "To the finished cuff edge (JACKETEK S03 definition) = 50.86 cm."
+   "note": "To the finished cuff edge (JACKETEK S03 definition) = 51.89 cm."
   },
   {
    "id": "S04",
    "group": "Sleeve",
    "name": "Bicep — flat width 2.54 cm below the underarm level",
-   "patternCm": 24.03,
+   "patternCm": 24.05,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Horizontal slice of the sleeve 2.54 cm below the cap base, ÷ 2.",
@@ -1228,10 +1228,10 @@
    "id": "S07",
    "group": "Sleeve",
    "name": "Cuff opening relaxed — cuff rib band length, flat (calculated)",
-   "patternCm": 12.37,
+   "patternCm": 10.5,
    "perSideCm": null,
    "class": "CALCULATED",
-   "method": "Cuff rib strip 1 attached edge (closed ring) ÷ 2. Finished value depends on rib recovery.",
+   "method": "Production cuff rib ring ÷ 2 (CHG-05). Finished value depends on rib recovery.",
    "start": null,
    "end": null,
    "condition": "flat pattern, sew line (net), no seam allowance",
@@ -1271,11 +1271,11 @@
   {
    "id": "S09",
    "group": "Sleeve",
-   "name": "Cuff rib height (5 CLO strips)",
-   "patternCm": 6.0,
+   "name": "Cuff rib visible height (production rib, CHG-05)",
+   "patternCm": 5.5,
    "perSideCm": null,
-   "class": "PATTERN (CLO STRIPS)",
-   "method": "Sum of the 5 cuff strip heights (relaxed).",
+   "class": "PRODUCTION RIB (CHG-05)",
+   "method": "Owner request 2026-12-08: 5.5 cm visible, single-layer knitted-to-size rib.",
    "start": null,
    "end": null,
    "condition": "flat pattern, sew line (net), no seam allowance",
@@ -1294,7 +1294,7 @@
    "id": "S10",
    "group": "Armhole",
    "name": "Sleeve cap height (pattern)",
-   "patternCm": 9.47,
+   "patternCm": 10.11,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Cap peak → cap base line (mean of the two cap ends).",
@@ -1316,7 +1316,7 @@
    "id": "S11",
    "group": "Armhole",
    "name": "Sleeve cap seam length (both cap edges)",
-   "patternCm": 53.38,
+   "patternCm": 53.93,
    "perSideCm": null,
    "class": "PATTERN",
    "method": "Sum of the two cap edges.",
@@ -1337,11 +1337,11 @@
   {
    "id": "R01",
    "group": "Rib",
-   "name": "Waistband rib height (5 CLO strips)",
-   "patternCm": 6.09,
+   "name": "Waistband rib visible height (production rib, CHG-05)",
+   "patternCm": 5.5,
    "perSideCm": null,
-   "class": "PATTERN (CLO STRIPS)",
-   "method": "Sum of the 5 back waistband strip heights (relaxed).",
+   "class": "PRODUCTION RIB (CHG-05)",
+   "method": "Owner request 2026-12-08: 5.5 cm visible, single-layer knitted-to-size rib.",
    "start": null,
    "end": null,
    "condition": "flat pattern, sew line (net), no seam allowance",
@@ -1359,11 +1359,11 @@
   {
    "id": "R02",
    "group": "Rib",
-   "name": "Waistband rib attached length (pattern) — back + fronts",
-   "patternCm": 89.41,
+   "name": "Waistband rib flat length (production rib, tab to tab)",
+   "patternCm": 87.0,
    "perSideCm": null,
-   "class": "PATTERN (CLO STRIPS)",
-   "method": "CLO rib strip 1 attached edges. Production cut length = from the knitted rib's stretch ratio (supplier).",
+   "class": "PRODUCTION RIB (CHG-05)",
+   "method": "Rib length relaxed; sewn to 102.25 cm of body edge (back 55.50 + fronts 23.38 + 23.38).",
    "start": null,
    "end": null,
    "condition": "flat pattern, sew line (net), no seam allowance",
@@ -1376,16 +1376,16 @@
    "finishedStatus": "MISSING — measure on the physical M sample",
    "status": "PROPOSED",
    "basis": "Measured on the ORIGINAL purchased CLO pattern (geometry unchanged)",
-   "note": "Back 49.14 on a 53.50 cm body edge (ratio 0.9186); each front 20.13 on 23.38 cm."
+   "note": "Rib : body 0.8508 = 14.9 % contraction, 17.5 % stretch while sewing. Owner's 66 cm checked: 35.5 % contraction — not adopted. Stretch test FC-10."
   },
   {
    "id": "R03",
    "group": "Rib",
-   "name": "Cuff rib attached length (pattern, per cuff)",
-   "patternCm": 24.73,
+   "name": "Cuff rib flat length (production rib, per cuff, before the join)",
+   "patternCm": 21.0,
    "perSideCm": null,
-   "class": "PATTERN (CLO STRIPS)",
-   "method": "CLO cuff strip 1 attached edge (ring).",
+   "class": "PRODUCTION RIB (CHG-05)",
+   "method": "Joined into a ring of 21.0 cm, stretched to the 29.95 cm sleeve cuff edge.",
    "start": null,
    "end": null,
    "condition": "flat pattern, sew line (net), no seam allowance",
@@ -1398,7 +1398,7 @@
    "finishedStatus": "MISSING — measure on the physical M sample",
    "status": "PROPOSED",
    "basis": "Measured on the ORIGINAL purchased CLO pattern (geometry unchanged)",
-   "note": "On a 29.95 cm sleeve cuff edge (ratio 0.8257)."
+   "note": "Rib : sleeve 0.7011 = 29.9 % contraction, 42.6 % stretch while sewing."
   },
   {
    "id": "R04",
@@ -1541,7 +1541,7 @@
    "aboveHemSeamCm": 49.75,
    "fromFrontEdgeCm": 1.27,
    "fromCfCm": 0.73,
-   "aboveFinishedEdgeCm": 55.84
+   "aboveFinishedEdgeCm": 55.25
   },
   {
    "no": 2,
@@ -1550,7 +1550,7 @@
    "aboveHemSeamCm": 38.95,
    "fromFrontEdgeCm": 1.27,
    "fromCfCm": 0.73,
-   "aboveFinishedEdgeCm": 45.04
+   "aboveFinishedEdgeCm": 44.45
   },
   {
    "no": 3,
@@ -1559,7 +1559,7 @@
    "aboveHemSeamCm": 28.15,
    "fromFrontEdgeCm": 1.27,
    "fromCfCm": 0.73,
-   "aboveFinishedEdgeCm": 34.24
+   "aboveFinishedEdgeCm": 33.65
   },
   {
    "no": 4,
@@ -1568,7 +1568,7 @@
    "aboveHemSeamCm": 17.35,
    "fromFrontEdgeCm": 1.27,
    "fromCfCm": 0.73,
-   "aboveFinishedEdgeCm": 23.44
+   "aboveFinishedEdgeCm": 22.85
   },
   {
    "no": 5,
@@ -1577,25 +1577,25 @@
    "aboveHemSeamCm": 6.55,
    "fromFrontEdgeCm": 1.27,
    "fromCfCm": 0.73,
-   "aboveFinishedEdgeCm": 12.64
+   "aboveFinishedEdgeCm": 12.05
   },
   {
    "no": 6,
    "piece": "JKT_WB_FRONT_TAB_L_M",
-   "belowFrontTopCm": 53.56,
-   "aboveHemSeamCm": -1.34,
+   "belowFrontTopCm": 53.45,
+   "aboveHemSeamCm": -1.23,
    "fromFrontEdgeCm": 1.3,
    "fromCfCm": 0.7,
-   "aboveFinishedEdgeCm": 4.75
+   "aboveFinishedEdgeCm": 4.27
   },
   {
    "no": 7,
    "piece": "JKT_WB_FRONT_TAB_L_M",
-   "belowFrontTopCm": 56.67,
-   "aboveHemSeamCm": -4.44,
+   "belowFrontTopCm": 56.3,
+   "aboveHemSeamCm": -4.07,
    "fromFrontEdgeCm": 1.3,
    "fromCfCm": 0.7,
-   "aboveFinishedEdgeCm": 1.65
+   "aboveFinishedEdgeCm": 1.43
   }
  ],
  "snapSpacingCm": [
@@ -1603,8 +1603,8 @@
   10.8,
   10.8,
   10.8,
-  7.89,
-  3.11
+  7.78,
+  2.85
  ],
  "pockets": [
   {
@@ -1867,7 +1867,7 @@
    "strip": 1,
    "piece": "JKT_WB_RIB_BACK_S1_M",
    "heightCm": 1.2,
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "colourSlot": "color2",
    "grainDeg": 0.0
   },
@@ -1876,7 +1876,7 @@
    "strip": 2,
    "piece": "JKT_WB_RIB_BACK_S2_M",
    "heightCm": 1.2,
-   "lengthCm": 24.59,
+   "lengthCm": 25.52,
    "colourSlot": "color1",
    "grainDeg": 0.0
   },
@@ -1885,7 +1885,7 @@
    "strip": 3,
    "piece": "JKT_WB_RIB_BACK_S3_M",
    "heightCm": 1.28,
-   "lengthCm": 24.59,
+   "lengthCm": 25.52,
    "colourSlot": "color2",
    "grainDeg": 0.0
   },
@@ -1894,7 +1894,7 @@
    "strip": 4,
    "piece": "JKT_WB_RIB_BACK_S4_M",
    "heightCm": 1.2,
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "colourSlot": "color1",
    "grainDeg": 0.0
   },
@@ -1903,7 +1903,7 @@
    "strip": 5,
    "piece": "JKT_WB_RIB_BACK_S5_M",
    "heightCm": 1.2,
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "colourSlot": "color2",
    "grainDeg": 0.0
   },
@@ -2004,19 +2004,19 @@
    "bodyEdge": [
     1
    ],
-   "bodyMm": 259.54,
+   "bodyMm": 262.71,
    "sleeve": "JKT_SLEEVE_R_M",
    "sleeveEdge": [
     1
    ],
-   "capMm": 256.55,
+   "capMm": 259.72,
    "capMinusArmholeMm": -2.99,
    "v01CapMinusArmholeMm": -2.97,
    "bodyNotchesFromUnderarmMm": [
-    130.2
+    131.8
    ],
    "capNotchesFromUnderarmMm": [
-    128.7
+    130.3
    ],
    "notchMismatchMm": [
     -1.5
@@ -2027,21 +2027,21 @@
    "bodyEdge": [
     2
    ],
-   "bodyMm": 277.6,
+   "bodyMm": 279.96,
    "sleeve": "JKT_SLEEVE_R_M",
    "sleeveEdge": [
     2
    ],
-   "capMm": 277.24,
+   "capMm": 279.6,
    "capMinusArmholeMm": -0.36,
    "v01CapMinusArmholeMm": -0.38,
    "bodyNotchesFromUnderarmMm": [
-    138.8,
-    150.3
+    140.4,
+    152.1
    ],
    "capNotchesFromUnderarmMm": [
-    138.6,
-    150.1
+    140.2,
+    151.9
    ],
    "notchMismatchMm": [
     -0.2,
@@ -2053,19 +2053,19 @@
    "bodyEdge": [
     1
    ],
-   "bodyMm": 259.54,
+   "bodyMm": 262.71,
    "sleeve": "JKT_SLEEVE_L_M",
    "sleeveEdge": [
     1
    ],
-   "capMm": 256.55,
+   "capMm": 259.72,
    "capMinusArmholeMm": -2.99,
    "v01CapMinusArmholeMm": -2.97,
    "bodyNotchesFromUnderarmMm": [
-    130.2
+    131.8
    ],
    "capNotchesFromUnderarmMm": [
-    128.7
+    130.3
    ],
    "notchMismatchMm": [
     -1.5
@@ -2076,21 +2076,21 @@
    "bodyEdge": [
     7
    ],
-   "bodyMm": 277.6,
+   "bodyMm": 279.96,
    "sleeve": "JKT_SLEEVE_L_M",
    "sleeveEdge": [
     2
    ],
-   "capMm": 277.24,
+   "capMm": 279.6,
    "capMinusArmholeMm": -0.36,
    "v01CapMinusArmholeMm": -0.38,
    "bodyNotchesFromUnderarmMm": [
-    138.8,
-    150.3
+    140.4,
+    152.1
    ],
    "capNotchesFromUnderarmMm": [
-    138.6,
-    150.1
+    140.2,
+    151.9
    ],
    "notchMismatchMm": [
     -0.2,
@@ -2102,74 +2102,74 @@
   {
    "piece": "JKT_SLEEVE_L_M",
    "edge": 1,
-   "fromStartMm": 128.7,
-   "edgeLengthMm": 256.6
+   "fromStartMm": 130.3,
+   "edgeLengthMm": 259.7
   },
   {
    "piece": "JKT_SLEEVE_L_M",
    "edge": 2,
-   "fromStartMm": 127.1,
-   "edgeLengthMm": 277.2
+   "fromStartMm": 127.7,
+   "edgeLengthMm": 279.6
   },
   {
    "piece": "JKT_SLEEVE_L_M",
    "edge": 2,
-   "fromStartMm": 138.7,
-   "edgeLengthMm": 277.2
+   "fromStartMm": 139.4,
+   "edgeLengthMm": 279.6
   },
   {
    "piece": "JKT_SLEEVE_R_M",
    "edge": 1,
-   "fromStartMm": 128.7,
-   "edgeLengthMm": 256.6
+   "fromStartMm": 130.3,
+   "edgeLengthMm": 259.7
   },
   {
    "piece": "JKT_SLEEVE_R_M",
    "edge": 2,
-   "fromStartMm": 127.1,
-   "edgeLengthMm": 277.2
+   "fromStartMm": 127.7,
+   "edgeLengthMm": 279.6
   },
   {
    "piece": "JKT_SLEEVE_R_M",
    "edge": 2,
-   "fromStartMm": 138.7,
-   "edgeLengthMm": 277.2
+   "fromStartMm": 139.4,
+   "edgeLengthMm": 279.6
   },
   {
    "piece": "JKT_BACK_M",
    "edge": 2,
-   "fromStartMm": 138.8,
-   "edgeLengthMm": 277.6
+   "fromStartMm": 140.4,
+   "edgeLengthMm": 280.0
   },
   {
    "piece": "JKT_BACK_M",
    "edge": 2,
-   "fromStartMm": 150.3,
-   "edgeLengthMm": 277.6
+   "fromStartMm": 152.1,
+   "edgeLengthMm": 280.0
   },
   {
    "piece": "JKT_BACK_M",
    "edge": 7,
-   "fromStartMm": 127.3,
-   "edgeLengthMm": 277.6
+   "fromStartMm": 127.8,
+   "edgeLengthMm": 280.0
   },
   {
    "piece": "JKT_BACK_M",
    "edge": 7,
-   "fromStartMm": 138.8,
-   "edgeLengthMm": 277.6
+   "fromStartMm": 139.6,
+   "edgeLengthMm": 280.0
   },
   {
    "piece": "JKT_FRONT_L_M",
    "edge": 1,
-   "fromStartMm": 130.2,
-   "edgeLengthMm": 259.5
+   "fromStartMm": 131.8,
+   "edgeLengthMm": 262.7
   },
   {
    "piece": "JKT_FRONT_R_M",
    "edge": 1,
-   "fromStartMm": 130.2,
-   "edgeLengthMm": 259.5
+   "fromStartMm": 131.8,
+   "edgeLengthMm": 262.7
   }
  ],
  "geometry": {
@@ -2180,135 +2180,135 @@
      952.037
     ],
     [
-     680.665,
+     690.677,
      952.027
     ],
     [
-     681.73,
+     691.755,
      962.005
     ],
     [
-     682.799,
+     692.784,
      971.982
     ],
     [
-     683.87,
+     693.765,
      981.96
     ],
     [
-     684.943,
+     694.703,
      991.937
     ],
     [
-     686.019,
+     695.598,
      1001.914
     ],
     [
-     687.097,
+     696.456,
      1011.892
     ],
     [
-     688.177,
+     697.277,
      1021.869
     ],
     [
-     689.26,
+     698.066,
      1031.847
     ],
     [
-     690.355,
+     698.835,
      1041.824
     ],
     [
-     691.46,
+     699.586,
      1051.801
     ],
     [
-     692.563,
+     700.309,
      1061.779
     ],
     [
-     693.651,
+     700.994,
      1071.756
     ],
     [
-     694.712,
+     701.632,
      1081.734
     ],
     [
-     695.749,
+     702.23,
      1091.711
     ],
     [
-     696.772,
+     702.801,
      1101.688
     ],
     [
-     697.777,
+     703.346,
      1111.666
     ],
     [
-     698.763,
+     703.865,
      1121.643
     ],
     [
-     699.726,
+     704.359,
      1131.621
     ],
     [
-     700.755,
+     704.923,
      1141.598
     ],
     [
-     701.844,
+     705.553,
      1151.575
     ],
     [
-     702.872,
+     706.13,
      1161.553
     ],
     [
-     703.715,
+     706.534,
      1171.53
     ],
     [
-     704.251,
+     706.646,
      1181.508
     ],
     [
-     704.521,
+     706.512,
      1191.485
     ],
     [
-     704.65,
+     706.263,
      1201.462
     ],
     [
-     704.657,
+     705.921,
      1211.44
     ],
     [
-     704.559,
+     705.51,
      1221.417
     ],
     [
-     704.375,
+     705.05,
      1231.395
     ],
     [
-     704.124,
+     704.565,
      1241.372
     ],
     [
-     703.822,
+     704.075,
      1251.349
     ],
     [
-     703.419,
+     703.534,
      1261.327
     ],
     [
-     702.606,
+     702.635,
      1271.304
     ],
     [
@@ -2320,116 +2320,116 @@
      1281.783
     ],
     [
-     685.119,
+     685.118,
      1283.073
     ],
     [
-     678.028,
-     1285.125
+     678.022,
+     1285.127
     ],
     [
-     671.607,
-     1287.912
+     671.59,
+     1287.919
     ],
     [
-     665.827,
-     1291.408
+     665.788,
+     1291.424
     ],
     [
-     660.659,
-     1295.585
+     660.583,
+     1295.616
     ],
     [
-     656.074,
-     1300.417
+     655.939,
+     1300.471
     ],
     [
-     652.045,
-     1305.876
+     651.826,
+     1305.964
     ],
     [
-     648.553,
-     1311.936
+     648.218,
+     1312.071
     ],
     [
-     645.581,
-     1318.57
+     645.095,
+     1318.766
     ],
     [
-     643.124,
-     1325.751
+     642.449,
+     1326.023
     ],
     [
-     641.186,
-     1333.453
+     640.28,
+     1333.818
     ],
     [
-     639.781,
-     1341.648
+     638.601,
+     1342.123
     ],
     [
-     638.677,
-     1350.309
+     637.18,
+     1350.912
     ],
     [
-     637.757,
-     1359.41
+     635.899,
+     1360.158
     ],
     [
-     637.204,
-     1368.924
+     634.947,
+     1369.833
     ],
     [
-     637.275,
-     1378.823
+     634.583,
+     1379.907
     ],
     [
-     638.303,
-     1389.082
+     635.145,
+     1390.353
     ],
     [
-     640.328,
-     1399.673
+     636.683,
+     1401.141
     ],
     [
-     642.754,
-     1410.569
+     638.607,
+     1412.239
     ],
     [
-     645.524,
-     1421.744
+     640.871,
+     1423.617
     ],
     [
-     648.605,
-     1433.17
+     643.455,
+     1435.243
     ],
     [
-     651.962,
-     1444.82
+     646.334,
+     1447.087
     ],
     [
-     655.568,
-     1456.669
+     649.495,
+     1459.114
     ],
     [
-     659.379,
-     1468.689
+     652.909,
+     1471.294
     ],
     [
-     663.346,
-     1480.852
+     656.541,
+     1483.592
     ],
     [
-     667.412,
-     1493.133
+     660.35,
+     1495.976
     ],
     [
-     671.474,
-     1505.505
+     664.247,
+     1508.414
     ],
     [
-     675.484,
-     1517.939
+     668.199,
+     1520.872
     ],
     [
      511.143,
@@ -2668,116 +2668,116 @@
      1584.112
     ],
     [
-     150.914,
-     1517.957
+     158.199,
+     1520.889
     ],
     [
-     154.922,
-     1505.521
+     162.149,
+     1508.431
     ],
     [
-     158.983,
-     1493.15
+     166.045,
+     1495.993
     ],
     [
-     163.049,
-     1480.869
+     169.853,
+     1483.608
     ],
     [
-     167.014,
-     1468.705
+     173.484,
+     1471.309
     ],
     [
-     170.825,
-     1456.685
+     176.898,
+     1459.129
     ],
     [
-     174.429,
-     1444.836
+     180.058,
+     1447.101
     ],
     [
-     177.786,
-     1433.185
+     182.936,
+     1435.258
     ],
     [
-     180.866,
-     1421.758
+     185.519,
+     1423.631
     ],
     [
-     183.636,
-     1410.584
+     187.783,
+     1412.253
     ],
     [
-     186.06,
-     1399.687
+     189.706,
+     1401.155
     ],
     [
-     188.086,
-     1389.096
+     191.243,
+     1390.367
     ],
     [
-     189.114,
-     1378.838
+     191.806,
+     1379.921
     ],
     [
-     189.185,
-     1368.938
+     191.442,
+     1369.846
     ],
     [
-     188.632,
-     1359.424
+     190.49,
+     1360.172
     ],
     [
-     187.71,
-     1350.323
+     189.208,
+     1350.926
     ],
     [
-     186.605,
-     1341.662
+     187.785,
+     1342.137
     ],
     [
-     185.2,
-     1333.467
+     186.106,
+     1333.832
     ],
     [
-     183.262,
-     1325.766
+     183.937,
+     1326.037
     ],
     [
-     180.804,
-     1318.584
+     181.29,
+     1318.78
     ],
     [
-     177.832,
-     1311.95
+     178.167,
+     1312.085
     ],
     [
-     174.339,
-     1305.89
+     174.559,
+     1305.979
     ],
     [
-     170.31,
-     1300.431
+     170.446,
+     1300.486
     ],
     [
-     165.725,
-     1295.6
+     165.801,
+     1295.631
     ],
     [
-     160.556,
-     1291.423
+     160.595,
+     1291.439
     ],
     [
-     154.776,
-     1287.928
+     154.793,
+     1287.935
     ],
     [
-     148.355,
-     1285.141
+     148.361,
+     1285.143
     ],
     [
-     141.264,
-     1283.089
+     141.265,
+     1283.09
     ],
     [
      133.475,
@@ -2788,135 +2788,135 @@
      1281.299
     ],
     [
-     123.776,
+     123.747,
      1271.321
     ],
     [
-     122.961,
+     122.846,
      1261.344
     ],
     [
-     122.557,
+     122.304,
      1251.366
     ],
     [
-     122.255,
+     121.814,
      1241.389
     ],
     [
-     122.002,
+     121.327,
      1231.412
     ],
     [
-     121.817,
+     120.867,
      1221.434
     ],
     [
-     121.718,
+     120.455,
      1211.457
     ],
     [
-     121.724,
+     120.112,
      1201.479
     ],
     [
-     121.853,
+     119.862,
      1191.502
     ],
     [
-     122.122,
+     119.727,
      1181.525
     ],
     [
-     122.656,
+     119.837,
      1171.547
     ],
     [
-     123.498,
+     120.24,
      1161.57
     ],
     [
-     124.525,
+     120.816,
      1151.592
     ],
     [
-     125.613,
+     121.446,
      1141.615
     ],
     [
-     126.642,
+     122.008,
      1131.638
     ],
     [
-     127.604,
+     122.502,
      1121.66
     ],
     [
-     128.589,
+     123.021,
      1111.683
     ],
     [
-     129.594,
+     123.565,
      1101.705
     ],
     [
-     130.616,
+     124.135,
      1091.728
     ],
     [
-     131.652,
+     124.732,
      1081.75
     ],
     [
-     132.712,
+     125.369,
      1071.773
     ],
     [
-     133.799,
+     126.053,
      1061.796
     ],
     [
-     134.902,
+     126.775,
      1051.818
     ],
     [
-     136.006,
+     127.525,
      1041.841
     ],
     [
-     137.1,
+     128.293,
      1031.863
     ],
     [
-     138.182,
+     129.081,
      1021.886
     ],
     [
-     139.262,
+     129.902,
      1011.909
     ],
     [
-     140.34,
+     130.759,
      1001.931
     ],
     [
-     141.415,
+     131.654,
      991.954
     ],
     [
-     142.487,
+     132.59,
      981.976
     ],
     [
-     143.557,
+     133.571,
      971.999
     ],
     [
-     144.625,
+     134.599,
      962.021
     ],
     [
-     145.69,
+     135.677,
      952.044
     ]
    ],
@@ -2929,145 +2929,145 @@
        952.037
       ],
       [
-       680.665,
+       690.677,
        952.027
       ]
      ],
-     "lengthMm": 267.4866219021044
+     "lengthMm": 277.49917890587574
     },
     {
      "index": 1,
      "points": [
       [
-       680.665,
+       690.677,
        952.027
       ],
       [
-       681.73,
+       691.755,
        962.005
       ],
       [
-       682.799,
+       692.784,
        971.982
       ],
       [
-       683.87,
+       693.765,
        981.96
       ],
       [
-       684.943,
+       694.703,
        991.937
       ],
       [
-       686.019,
+       695.598,
        1001.914
       ],
       [
-       687.097,
+       696.456,
        1011.892
       ],
       [
-       688.177,
+       697.277,
        1021.869
       ],
       [
-       689.26,
+       698.066,
        1031.847
       ],
       [
-       690.355,
+       698.835,
        1041.824
       ],
       [
-       691.46,
+       699.586,
        1051.801
       ],
       [
-       692.563,
+       700.309,
        1061.779
       ],
       [
-       693.651,
+       700.994,
        1071.756
       ],
       [
-       694.712,
+       701.632,
        1081.734
       ],
       [
-       695.749,
+       702.23,
        1091.711
       ],
       [
-       696.772,
+       702.801,
        1101.688
       ],
       [
-       697.777,
+       703.346,
        1111.666
       ],
       [
-       698.763,
+       703.865,
        1121.643
       ],
       [
-       699.726,
+       704.359,
        1131.621
       ],
       [
-       700.755,
+       704.923,
        1141.598
       ],
       [
-       701.844,
+       705.553,
        1151.575
       ],
       [
-       702.872,
+       706.13,
        1161.553
       ],
       [
-       703.715,
+       706.534,
        1171.53
       ],
       [
-       704.251,
+       706.646,
        1181.508
       ],
       [
-       704.521,
+       706.512,
        1191.485
       ],
       [
-       704.65,
+       706.263,
        1201.462
       ],
       [
-       704.657,
+       705.921,
        1211.44
       ],
       [
-       704.559,
+       705.51,
        1221.417
       ],
       [
-       704.375,
+       705.05,
        1231.395
       ],
       [
-       704.124,
+       704.565,
        1241.372
       ],
       [
-       703.822,
+       704.075,
        1251.349
       ],
       [
-       703.419,
+       703.534,
        1261.327
       ],
       [
-       702.606,
+       702.635,
        1271.304
       ],
       [
@@ -3075,7 +3075,7 @@
        1281.281
       ]
      ],
-     "lengthMm": 330.6053344841867
+     "lengthMm": 330.0448707527313
     },
     {
      "index": 2,
@@ -3089,133 +3089,133 @@
        1281.783
       ],
       [
-       685.119,
+       685.118,
        1283.073
       ],
       [
-       678.028,
-       1285.125
+       678.022,
+       1285.127
       ],
       [
-       671.607,
-       1287.912
+       671.59,
+       1287.919
       ],
       [
-       665.827,
-       1291.408
+       665.788,
+       1291.424
       ],
       [
-       660.659,
-       1295.585
+       660.583,
+       1295.616
       ],
       [
-       656.074,
-       1300.417
+       655.939,
+       1300.471
       ],
       [
-       652.045,
-       1305.876
+       651.826,
+       1305.964
       ],
       [
-       648.553,
-       1311.936
+       648.218,
+       1312.071
       ],
       [
-       645.581,
-       1318.57
+       645.095,
+       1318.766
       ],
       [
-       643.124,
-       1325.751
+       642.449,
+       1326.023
       ],
       [
-       641.186,
-       1333.453
+       640.28,
+       1333.818
       ],
       [
-       639.781,
-       1341.648
+       638.601,
+       1342.123
       ],
       [
-       638.677,
-       1350.309
+       637.18,
+       1350.912
       ],
       [
-       637.757,
-       1359.41
+       635.899,
+       1360.158
       ],
       [
-       637.204,
-       1368.924
+       634.947,
+       1369.833
       ],
       [
-       637.275,
-       1378.823
+       634.583,
+       1379.907
       ],
       [
-       638.303,
-       1389.082
+       635.145,
+       1390.353
       ],
       [
-       640.328,
-       1399.673
+       636.683,
+       1401.141
       ],
       [
-       642.754,
-       1410.569
+       638.607,
+       1412.239
       ],
       [
-       645.524,
-       1421.744
+       640.871,
+       1423.617
       ],
       [
-       648.605,
-       1433.17
+       643.455,
+       1435.243
       ],
       [
-       651.962,
-       1444.82
+       646.334,
+       1447.087
       ],
       [
-       655.568,
-       1456.669
+       649.495,
+       1459.114
       ],
       [
-       659.379,
-       1468.689
+       652.909,
+       1471.294
       ],
       [
-       663.346,
-       1480.852
+       656.541,
+       1483.592
       ],
       [
-       667.412,
-       1493.133
+       660.35,
+       1495.976
       ],
       [
-       671.474,
-       1505.505
+       664.247,
+       1508.414
       ],
       [
-       675.484,
-       1517.939
+       668.199,
+       1520.872
       ]
      ],
-     "lengthMm": 277.6022489204708
+     "lengthMm": 279.9594635163613
     },
     {
      "index": 3,
      "points": [
       [
-       675.484,
-       1517.939
+       668.199,
+       1520.872
       ],
       [
        511.143,
        1584.105
       ]
      ],
-     "lengthMm": 177.16086208619583
+     "lengthMm": 169.3076376274004
     },
     {
      "index": 4,
@@ -3477,126 +3477,126 @@
        1584.112
       ],
       [
-       150.914,
-       1517.957
+       158.199,
+       1520.889
       ]
      ],
-     "lengthMm": 177.16032077072475
+     "lengthMm": 169.30709631192923
     },
     {
      "index": 7,
      "points": [
       [
-       150.914,
-       1517.957
+       158.199,
+       1520.889
       ],
       [
-       154.922,
-       1505.521
+       162.149,
+       1508.431
       ],
       [
-       158.983,
-       1493.15
+       166.045,
+       1495.993
       ],
       [
-       163.049,
-       1480.869
+       169.853,
+       1483.608
       ],
       [
-       167.014,
-       1468.705
+       173.484,
+       1471.309
       ],
       [
-       170.825,
-       1456.685
+       176.898,
+       1459.129
       ],
       [
-       174.429,
-       1444.836
+       180.058,
+       1447.101
       ],
       [
-       177.786,
-       1433.185
+       182.936,
+       1435.258
       ],
       [
-       180.866,
-       1421.758
+       185.519,
+       1423.631
       ],
       [
-       183.636,
-       1410.584
+       187.783,
+       1412.253
       ],
       [
-       186.06,
-       1399.687
+       189.706,
+       1401.155
       ],
       [
-       188.086,
-       1389.096
+       191.243,
+       1390.367
       ],
       [
-       189.114,
-       1378.838
+       191.806,
+       1379.921
       ],
       [
-       189.185,
-       1368.938
+       191.442,
+       1369.846
       ],
       [
-       188.632,
-       1359.424
+       190.49,
+       1360.172
       ],
       [
-       187.71,
-       1350.323
+       189.208,
+       1350.926
       ],
       [
-       186.605,
-       1341.662
+       187.785,
+       1342.137
       ],
       [
-       185.2,
-       1333.467
+       186.106,
+       1333.832
       ],
       [
-       183.262,
-       1325.766
+       183.937,
+       1326.037
       ],
       [
-       180.804,
-       1318.584
+       181.29,
+       1318.78
       ],
       [
-       177.832,
-       1311.95
+       178.167,
+       1312.085
       ],
       [
-       174.339,
-       1305.89
+       174.559,
+       1305.979
       ],
       [
-       170.31,
-       1300.431
+       170.446,
+       1300.486
       ],
       [
-       165.725,
-       1295.6
+       165.801,
+       1295.631
       ],
       [
-       160.556,
-       1291.423
+       160.595,
+       1291.439
       ],
       [
-       154.776,
-       1287.928
+       154.793,
+       1287.935
       ],
       [
-       148.355,
-       1285.141
+       148.361,
+       1285.143
       ],
       [
-       141.264,
-       1283.089
+       141.265,
+       1283.09
       ],
       [
        133.475,
@@ -3607,7 +3607,7 @@
        1281.299
       ]
      ],
-     "lengthMm": 277.6036924062157
+     "lengthMm": 279.96074402191493
     },
     {
      "index": 8,
@@ -3617,145 +3617,145 @@
        1281.299
       ],
       [
-       123.776,
+       123.747,
        1271.321
       ],
       [
-       122.961,
+       122.846,
        1261.344
       ],
       [
-       122.557,
+       122.304,
        1251.366
       ],
       [
-       122.255,
+       121.814,
        1241.389
       ],
       [
-       122.002,
+       121.327,
        1231.412
       ],
       [
-       121.817,
+       120.867,
        1221.434
       ],
       [
-       121.718,
+       120.455,
        1211.457
       ],
       [
-       121.724,
+       120.112,
        1201.479
       ],
       [
-       121.853,
+       119.862,
        1191.502
       ],
       [
-       122.122,
+       119.727,
        1181.525
       ],
       [
-       122.656,
+       119.837,
        1171.547
       ],
       [
-       123.498,
+       120.24,
        1161.57
       ],
       [
-       124.525,
+       120.816,
        1151.592
       ],
       [
-       125.613,
+       121.446,
        1141.615
       ],
       [
-       126.642,
+       122.008,
        1131.638
       ],
       [
-       127.604,
+       122.502,
        1121.66
       ],
       [
-       128.589,
+       123.021,
        1111.683
       ],
       [
-       129.594,
+       123.565,
        1101.705
       ],
       [
-       130.616,
+       124.135,
        1091.728
       ],
       [
-       131.652,
+       124.732,
        1081.75
       ],
       [
-       132.712,
+       125.369,
        1071.773
       ],
       [
-       133.799,
+       126.053,
        1061.796
       ],
       [
-       134.902,
+       126.775,
        1051.818
       ],
       [
-       136.006,
+       127.525,
        1041.841
       ],
       [
-       137.1,
+       128.293,
        1031.863
       ],
       [
-       138.182,
+       129.081,
        1021.886
       ],
       [
-       139.262,
+       129.902,
        1011.909
       ],
       [
-       140.34,
+       130.759,
        1001.931
       ],
       [
-       141.415,
+       131.654,
        991.954
       ],
       [
-       142.487,
+       132.59,
        981.976
       ],
       [
-       143.557,
+       133.571,
        971.999
       ],
       [
-       144.625,
+       134.599,
        962.021
       ],
       [
-       145.69,
+       135.677,
        952.044
       ]
      ],
-     "lengthMm": 330.6045741295149
+     "lengthMm": 330.0447471992697
     },
     {
      "index": 9,
      "points": [
       [
-       145.69,
+       135.677,
        952.044
       ],
       [
@@ -3763,36 +3763,36 @@
        952.037
       ]
      ],
-     "lengthMm": 267.48820507860734
+     "lengthMm": 277.50082127442755
     }
    ],
    "internal": [],
    "notches": [
     [
-     637.843,
-     1384.495
+     634.891,
+     1385.634
     ],
     [
-     639.605,
-     1395.893
+     636.131,
+     1397.271
     ],
     [
-     186.783,
-     1395.908
+     190.257,
+     1397.285
     ],
     [
-     188.546,
-     1384.509
+     191.497,
+     1385.647
     ]
    ],
    "snaps": [],
    "grainLine": [
     [
-     413.188,
+     413.186,
      1178.07
     ],
     [
-     413.188,
+     413.186,
      1358.07
     ]
    ],
@@ -4514,7 +4514,7 @@
        1606.47
       ]
      ],
-     "lengthMm": 8.00856423010801
+     "lengthMm": 8.008564229188543
     },
     {
      "index": 1,
@@ -4528,7 +4528,7 @@
        1499.843
       ]
      ],
-     "lengthMm": 118.57886364756637
+     "lengthMm": 118.57886358604276
     },
     {
      "index": 2,
@@ -4556,7 +4556,7 @@
        1609.857
       ]
      ],
-     "lengthMm": 121.95288984598822
+     "lengthMm": 121.9528897823053
     }
    ],
    "internal": [],
@@ -4606,7 +4606,7 @@
        1610.247
       ]
      ],
-     "lengthMm": 8.008511360869186
+     "lengthMm": 8.008511359949745
     },
     {
      "index": 1,
@@ -4620,7 +4620,7 @@
        1500.233
       ]
      ],
-     "lengthMm": 121.95288984598822
+     "lengthMm": 121.95288978230488
     },
     {
      "index": 2,
@@ -4648,7 +4648,7 @@
        1613.635
       ]
      ],
-     "lengthMm": 125.3319449880236
+     "lengthMm": 125.3319449221824
     }
    ],
    "internal": [],
@@ -4698,7 +4698,7 @@
        1614.05
       ]
      ],
-     "lengthMm": 8.008591839971306
+     "lengthMm": 8.00859183905184
     },
     {
      "index": 1,
@@ -4712,7 +4712,7 @@
        1500.648
       ]
      ],
-     "lengthMm": 125.3319458991099
+     "lengthMm": 125.33194583326912
     },
     {
      "index": 2,
@@ -4740,7 +4740,7 @@
        1617.437
       ]
      ],
-     "lengthMm": 128.71582832696953
+     "lengthMm": 128.71582825897227
     }
    ],
    "internal": [],
@@ -4790,7 +4790,7 @@
        1617.618
       ]
      ],
-     "lengthMm": 8.00851136086916
+     "lengthMm": 8.00851135994972
     },
     {
      "index": 1,
@@ -4804,7 +4804,7 @@
        1500.829
       ]
      ],
-     "lengthMm": 128.71582832696973
+     "lengthMm": 128.71582825897207
     },
     {
      "index": 2,
@@ -4832,7 +4832,7 @@
        1621.005
       ]
      ],
-     "lengthMm": 132.1039820506464
+     "lengthMm": 132.1039819804936
     }
    ],
    "internal": [],
@@ -4896,7 +4896,7 @@
        1625.116
       ]
      ],
-     "lengthMm": 135.49629800501077
+     "lengthMm": 135.49629793270404
     },
     {
      "index": 2,
@@ -4910,7 +4910,7 @@
        1621.729
       ]
      ],
-     "lengthMm": 8.008563749910639
+     "lengthMm": 8.00856374899117
     },
     {
      "index": 3,
@@ -4924,7 +4924,7 @@
        1501.553
       ]
      ],
-     "lengthMm": 132.10398205064644
+     "lengthMm": 132.1039819804936
     }
    ],
    "internal": [],
@@ -4974,7 +4974,7 @@
        1604.875
       ]
      ],
-     "lengthMm": 8.00856461451962
+     "lengthMm": 8.00856461359294
     },
     {
      "index": 1,
@@ -4988,7 +4988,7 @@
        1498.248
       ]
      ],
-     "lengthMm": 118.57886086935642
+     "lengthMm": 118.57886080734927
     },
     {
      "index": 2,
@@ -5016,7 +5016,7 @@
        1608.262
       ]
      ],
-     "lengthMm": 121.95288787862775
+     "lengthMm": 121.95288781444435
     }
    ],
    "internal": [],
@@ -5066,7 +5066,7 @@
        1608.652
       ]
      ],
-     "lengthMm": 8.008511745270917
+     "lengthMm": 8.008511744344265
     },
     {
      "index": 1,
@@ -5080,7 +5080,7 @@
        1498.638
       ]
      ],
-     "lengthMm": 121.95288697026713
+     "lengthMm": 121.95288690608352
     },
     {
      "index": 2,
@@ -5108,7 +5108,7 @@
        1612.039
       ]
      ],
-     "lengthMm": 125.33194292594703
+     "lengthMm": 125.33194285958865
     }
    ],
    "internal": [],
@@ -5158,7 +5158,7 @@
        1612.454
       ]
      ],
-     "lengthMm": 8.008591798449734
+     "lengthMm": 8.00859179752296
     },
     {
      "index": 1,
@@ -5172,7 +5172,7 @@
        1499.053
       ]
      ],
-     "lengthMm": 125.33194335176874
+     "lengthMm": 125.33194328541036
     },
     {
      "index": 2,
@@ -5200,7 +5200,7 @@
        1615.842
       ]
      ],
-     "lengthMm": 128.71581895040893
+     "lengthMm": 128.7158188818769
     }
    ],
    "internal": [],
@@ -5250,7 +5250,7 @@
        1616.282
       ]
      ],
-     "lengthMm": 8.008511745270917
+     "lengthMm": 8.008511744344169
     },
     {
      "index": 1,
@@ -5264,7 +5264,7 @@
        1499.493
       ]
      ],
-     "lengthMm": 128.7158252564231
+     "lengthMm": 128.71582518789108
     },
     {
      "index": 2,
@@ -5292,7 +5292,7 @@
        1619.669
       ]
      ],
-     "lengthMm": 132.10397979880315
+     "lengthMm": 132.1039797280989
     }
    ],
    "internal": [],
@@ -5356,7 +5356,7 @@
        1623.521
       ]
      ],
-     "lengthMm": 135.49629473987733
+     "lengthMm": 135.49629466700245
     },
     {
      "index": 2,
@@ -5370,7 +5370,7 @@
        1620.134
       ]
      ],
-     "lengthMm": 8.008564614519523
+     "lengthMm": 8.008564613592746
     },
     {
      "index": 3,
@@ -5384,7 +5384,7 @@
        1499.957
       ]
      ],
-     "lengthMm": 132.10397929802426
+     "lengthMm": 132.10397922732042
     }
    ],
    "internal": [],
@@ -6461,192 +6461,192 @@
      1281.312
     ],
     [
-     84.684,
+     84.682,
      1283.322
     ],
     [
-     80.429,
-     1285.4
+     80.422,
+     1285.403
     ],
     [
-     76.25,
-     1287.618
+     76.234,
+     1287.625
     ],
     [
-     73.213,
-     1289.39
+     73.186,
+     1289.402
     ],
     [
-     70.238,
-     1291.263
+     70.198,
+     1291.281
     ],
     [
-     67.321,
-     1293.223
+     67.265,
+     1293.248
     ],
     [
-     64.46,
-     1295.256
+     64.383,
+     1295.291
     ],
     [
-     61.583,
-     1297.405
+     61.481,
+     1297.451
     ],
     [
-     58.772,
-     1299.619
+     58.64,
+     1299.678
     ],
     [
-     56.033,
-     1301.903
+     55.867,
+     1301.977
     ],
     [
-     53.373,
-     1304.26
+     53.17,
+     1304.352
     ],
     [
-     50.79,
-     1306.707
+     50.542,
+     1306.819
     ],
     [
-     48.311,
-     1309.231
+     48.015,
+     1309.364
     ],
     [
-     45.952,
-     1311.831
+     45.6,
+     1311.989
     ],
     [
-     43.726,
-     1314.508
+     43.314,
+     1314.694
     ],
     [
-     41.63,
-     1317.282
+     41.15,
+     1317.498
     ],
     [
-     39.679,
-     1320.12
+     39.126,
+     1320.369
     ],
     [
-     37.867,
-     1323.013
+     37.234,
+     1323.298
     ],
     [
-     36.185,
-     1325.95
+     35.467,
+     1326.273
     ],
     [
-     34.612,
-     1328.957
+     33.802,
+     1329.322
     ],
     [
-     33.17,
-     1331.994
+     32.263,
+     1332.402
     ],
     [
-     31.864,
-     1335.057
+     30.855,
+     1335.511
     ],
     [
-     30.696,
-     1338.145
+     29.579,
+     1338.648
     ],
     [
-     29.358,
-     1342.278
+     28.092,
+     1342.847
     ],
     [
-     28.174,
-     1346.435
+     26.751,
+     1347.076
     ],
     [
-     27.11,
-     1350.611
+     25.523,
+     1351.325
     ],
     [
-     26.163,
-     1354.82
+     24.405,
+     1355.612
     ],
     [
-     25.348,
-     1359.033
+     23.413,
+     1359.903
     ],
     [
-     24.666,
-     1363.247
+     22.55,
+     1364.199
     ],
     [
-     23.918,
-     1369.525
+     21.525,
+     1370.601
     ],
     [
-     23.54,
-     1375.789
+     20.863,
+     1376.994
     ],
     [
-     23.567,
-     1381.722
+     20.616,
+     1383.05
     ],
     [
-     23.966,
-     1387.642
+     20.738,
+     1389.095
     ],
     [
-     24.031,
-     1388.286
+     20.773,
+     1389.752
     ],
     [
-     25.789,
-     1400.714
+     21.944,
+     1402.444
     ],
     [
-     26.858,
-     1406.894
+     22.723,
+     1408.754
     ],
     [
-     28.073,
-     1413.048
+     23.653,
+     1415.037
     ],
     [
-     29.438,
-     1419.157
+     24.74,
+     1421.271
     ],
     [
-     30.924,
-     1425.24
+     25.955,
+     1427.476
     ],
     [
-     34.121,
-     1437.345
+     28.639,
+     1439.812
     ],
     [
-     37.476,
-     1449.387
+     31.529,
+     1452.063
     ],
     [
-     40.855,
-     1461.401
+     34.5,
+     1464.26
     ],
     [
-     43.104,
-     1469.394
+     36.516,
+     1472.359
     ],
     [
-     45.386,
-     1477.37
+     38.599,
+     1480.424
     ],
     [
-     47.744,
-     1485.324
+     40.798,
+     1488.45
     ],
     [
-     51.48,
-     1497.169
+     44.374,
+     1500.367
     ],
     [
-     55.378,
-     1508.938
+     48.216,
+     1512.161
     ],
     [
      -102.979,
@@ -6820,209 +6820,209 @@
        1281.312
       ],
       [
-       84.684,
+       84.682,
        1283.322
       ],
       [
-       80.429,
-       1285.4
+       80.422,
+       1285.403
       ],
       [
-       76.25,
-       1287.618
+       76.234,
+       1287.625
       ],
       [
-       73.213,
-       1289.39
+       73.186,
+       1289.402
       ],
       [
-       70.238,
-       1291.263
+       70.198,
+       1291.281
       ],
       [
-       67.321,
-       1293.223
+       67.265,
+       1293.248
       ],
       [
-       64.46,
-       1295.256
+       64.383,
+       1295.291
       ],
       [
-       61.583,
-       1297.405
+       61.481,
+       1297.451
       ],
       [
-       58.772,
-       1299.619
+       58.64,
+       1299.678
       ],
       [
-       56.033,
-       1301.903
+       55.867,
+       1301.977
       ],
       [
-       53.373,
-       1304.26
+       53.17,
+       1304.352
       ],
       [
-       50.79,
-       1306.707
+       50.542,
+       1306.819
       ],
       [
-       48.311,
-       1309.231
+       48.015,
+       1309.364
       ],
       [
-       45.952,
-       1311.831
+       45.6,
+       1311.989
       ],
       [
-       43.726,
-       1314.508
+       43.314,
+       1314.694
       ],
       [
-       41.63,
-       1317.282
+       41.15,
+       1317.498
       ],
       [
-       39.679,
-       1320.12
+       39.126,
+       1320.369
       ],
       [
-       37.867,
-       1323.013
+       37.234,
+       1323.298
       ],
       [
-       36.185,
-       1325.95
+       35.467,
+       1326.273
       ],
       [
-       34.612,
-       1328.957
+       33.802,
+       1329.322
       ],
       [
-       33.17,
-       1331.994
+       32.263,
+       1332.402
       ],
       [
-       31.864,
-       1335.057
+       30.855,
+       1335.511
       ],
       [
-       30.696,
-       1338.145
+       29.579,
+       1338.648
       ],
       [
-       29.358,
-       1342.278
+       28.092,
+       1342.847
       ],
       [
-       28.174,
-       1346.435
+       26.751,
+       1347.076
       ],
       [
-       27.11,
-       1350.611
+       25.523,
+       1351.325
       ],
       [
-       26.163,
-       1354.82
+       24.405,
+       1355.612
       ],
       [
-       25.348,
-       1359.033
+       23.413,
+       1359.903
       ],
       [
-       24.666,
-       1363.247
+       22.55,
+       1364.199
       ],
       [
-       23.918,
-       1369.525
+       21.525,
+       1370.601
       ],
       [
-       23.54,
-       1375.789
+       20.863,
+       1376.994
       ],
       [
-       23.567,
-       1381.722
+       20.616,
+       1383.05
       ],
       [
-       23.966,
-       1387.642
+       20.738,
+       1389.095
       ],
       [
-       24.031,
-       1388.286
+       20.773,
+       1389.752
       ],
       [
-       25.789,
-       1400.714
+       21.944,
+       1402.444
       ],
       [
-       26.858,
-       1406.894
+       22.723,
+       1408.754
       ],
       [
-       28.073,
-       1413.048
+       23.653,
+       1415.037
       ],
       [
-       29.438,
-       1419.157
+       24.74,
+       1421.271
       ],
       [
-       30.924,
-       1425.24
+       25.955,
+       1427.476
       ],
       [
-       34.121,
-       1437.345
+       28.639,
+       1439.812
       ],
       [
-       37.476,
-       1449.387
+       31.529,
+       1452.063
       ],
       [
-       40.855,
-       1461.401
+       34.5,
+       1464.26
       ],
       [
-       43.104,
-       1469.394
+       36.516,
+       1472.359
       ],
       [
-       45.386,
-       1477.37
+       38.599,
+       1480.424
       ],
       [
-       47.744,
-       1485.324
+       40.798,
+       1488.45
       ],
       [
-       51.48,
-       1497.169
+       44.374,
+       1500.367
       ],
       [
-       55.378,
-       1508.938
+       48.216,
+       1512.161
       ]
      ],
-     "lengthMm": 259.53993778301174
+     "lengthMm": 262.7088451373977
     },
     {
      "index": 2,
      "points": [
       [
-       55.378,
-       1508.938
+       48.216,
+       1512.161
       ],
       [
        -102.979,
        1580.199
       ]
      ],
-     "lengthMm": 173.65190742141024
+     "lengthMm": 165.79868296261466
     },
     {
      "index": 3,
@@ -7225,8 +7225,8 @@
    ],
    "notches": [
     [
-     23.706,
-     1383.781
+     20.646,
+     1384.551
     ]
    ],
    "snaps": [
@@ -7402,192 +7402,192 @@
      1281.307
     ],
     [
-     -551.733,
-     1283.317
+     -551.731,
+     1283.318
     ],
     [
-     -547.478,
-     1285.395
+     -547.471,
+     1285.398
     ],
     [
-     -543.298,
-     1287.613
+     -543.282,
+     1287.62
     ],
     [
-     -540.261,
-     1289.386
+     -540.235,
+     1289.398
     ],
     [
-     -537.286,
-     1291.259
+     -537.247,
+     1291.276
     ],
     [
-     -534.37,
-     1293.218
+     -534.313,
+     1293.244
     ],
     [
-     -531.509,
-     1295.251
+     -531.432,
+     1295.286
     ],
     [
-     -528.632,
-     1297.401
+     -528.529,
+     1297.447
     ],
     [
-     -525.82,
-     1299.615
+     -525.689,
+     1299.674
     ],
     [
-     -523.081,
-     1301.898
+     -522.916,
+     1301.972
     ],
     [
-     -520.422,
-     1304.256
+     -520.218,
+     1304.347
     ],
     [
-     -517.838,
-     1306.703
+     -517.591,
+     1306.814
     ],
     [
-     -515.36,
-     1309.226
+     -515.063,
+     1309.36
     ],
     [
-     -513.001,
-     1311.826
+     -512.649,
+     1311.985
     ],
     [
-     -510.775,
-     1314.504
+     -510.362,
+     1314.689
     ],
     [
-     -508.679,
-     1317.277
+     -508.199,
+     1317.493
     ],
     [
-     -506.728,
-     1320.115
+     -506.174,
+     1320.364
     ],
     [
-     -504.915,
-     1323.008
+     -504.282,
+     1323.293
     ],
     [
-     -503.233,
-     1325.946
+     -502.515,
+     1326.269
     ],
     [
-     -501.66,
-     1328.953
+     -500.85,
+     1329.317
     ],
     [
-     -500.219,
-     1331.989
+     -499.312,
+     1332.397
     ],
     [
-     -498.912,
-     1335.052
+     -497.903,
+     1335.507
     ],
     [
-     -497.744,
-     1338.141
+     -496.628,
+     1338.643
     ],
     [
-     -496.406,
-     1342.273
+     -495.14,
+     1342.843
     ],
     [
-     -495.223,
-     1346.431
+     -493.8,
+     1347.071
     ],
     [
-     -494.158,
-     1350.606
+     -492.571,
+     1351.321
     ],
     [
-     -493.212,
-     1354.816
+     -491.454,
+     1355.607
     ],
     [
-     -492.396,
-     1359.028
+     -490.461,
+     1359.899
     ],
     [
-     -491.714,
-     1363.242
+     -489.599,
+     1364.194
     ],
     [
-     -490.966,
-     1369.52
+     -488.573,
+     1370.597
     ],
     [
-     -490.588,
-     1375.785
+     -487.911,
+     1376.989
     ],
     [
-     -490.615,
-     1381.717
+     -487.664,
+     1383.045
     ],
     [
-     -491.014,
-     1387.638
+     -487.786,
+     1389.09
     ],
     [
-     -491.079,
-     1388.281
+     -487.82,
+     1389.747
     ],
     [
-     -492.837,
-     1400.709
+     -488.992,
+     1402.439
     ],
     [
-     -493.905,
-     1406.889
+     -489.771,
+     1408.75
     ],
     [
-     -495.121,
-     1413.044
+     -490.701,
+     1415.033
     ],
     [
-     -496.486,
-     1419.152
+     -491.788,
+     1421.267
     ],
     [
-     -497.972,
-     1425.235
+     -493.003,
+     1427.471
     ],
     [
-     -501.169,
-     1437.341
+     -495.687,
+     1439.807
     ],
     [
-     -504.524,
-     1449.382
+     -498.576,
+     1452.058
     ],
     [
-     -507.902,
-     1461.396
+     -501.547,
+     1464.256
     ],
     [
-     -510.152,
-     1469.389
+     -503.564,
+     1472.354
     ],
     [
-     -512.434,
-     1477.365
+     -505.647,
+     1480.419
     ],
     [
-     -514.792,
-     1485.319
+     -507.846,
+     1488.445
     ],
     [
-     -518.528,
-     1497.165
+     -511.422,
+     1500.362
     ],
     [
-     -522.426,
-     1508.933
+     -515.264,
+     1512.156
     ],
     [
      -364.069,
@@ -7761,209 +7761,209 @@
        1281.307
       ],
       [
-       -551.733,
-       1283.317
+       -551.731,
+       1283.318
       ],
       [
-       -547.478,
-       1285.395
+       -547.471,
+       1285.398
       ],
       [
-       -543.298,
-       1287.613
+       -543.282,
+       1287.62
       ],
       [
-       -540.261,
-       1289.386
+       -540.235,
+       1289.398
       ],
       [
-       -537.286,
-       1291.259
+       -537.247,
+       1291.276
       ],
       [
-       -534.37,
-       1293.218
+       -534.313,
+       1293.244
       ],
       [
-       -531.509,
-       1295.251
+       -531.432,
+       1295.286
       ],
       [
-       -528.632,
-       1297.401
+       -528.529,
+       1297.447
       ],
       [
-       -525.82,
-       1299.615
+       -525.689,
+       1299.674
       ],
       [
-       -523.081,
-       1301.898
+       -522.916,
+       1301.972
       ],
       [
-       -520.422,
-       1304.256
+       -520.218,
+       1304.347
       ],
       [
-       -517.838,
-       1306.703
+       -517.591,
+       1306.814
       ],
       [
-       -515.36,
-       1309.226
+       -515.063,
+       1309.36
       ],
       [
-       -513.001,
-       1311.826
+       -512.649,
+       1311.985
       ],
       [
-       -510.775,
-       1314.504
+       -510.362,
+       1314.689
       ],
       [
-       -508.679,
-       1317.277
+       -508.199,
+       1317.493
       ],
       [
-       -506.728,
-       1320.115
+       -506.174,
+       1320.364
       ],
       [
-       -504.915,
-       1323.008
+       -504.282,
+       1323.293
       ],
       [
-       -503.233,
-       1325.946
+       -502.515,
+       1326.269
       ],
       [
-       -501.66,
-       1328.953
+       -500.85,
+       1329.317
       ],
       [
-       -500.219,
-       1331.989
+       -499.312,
+       1332.397
       ],
       [
-       -498.912,
-       1335.052
+       -497.903,
+       1335.507
       ],
       [
-       -497.744,
-       1338.141
+       -496.628,
+       1338.643
       ],
       [
-       -496.406,
-       1342.273
+       -495.14,
+       1342.843
       ],
       [
-       -495.223,
-       1346.431
+       -493.8,
+       1347.071
       ],
       [
-       -494.158,
-       1350.606
+       -492.571,
+       1351.321
       ],
       [
-       -493.212,
-       1354.816
+       -491.454,
+       1355.607
       ],
       [
-       -492.396,
-       1359.028
+       -490.461,
+       1359.899
       ],
       [
-       -491.714,
-       1363.242
+       -489.599,
+       1364.194
       ],
       [
-       -490.966,
-       1369.52
+       -488.573,
+       1370.597
       ],
       [
-       -490.588,
-       1375.785
+       -487.911,
+       1376.989
       ],
       [
-       -490.615,
-       1381.717
+       -487.664,
+       1383.045
       ],
       [
-       -491.014,
-       1387.638
+       -487.786,
+       1389.09
       ],
       [
-       -491.079,
-       1388.281
+       -487.82,
+       1389.747
       ],
       [
-       -492.837,
-       1400.709
+       -488.992,
+       1402.439
       ],
       [
-       -493.905,
-       1406.889
+       -489.771,
+       1408.75
       ],
       [
-       -495.121,
-       1413.044
+       -490.701,
+       1415.033
       ],
       [
-       -496.486,
-       1419.152
+       -491.788,
+       1421.267
       ],
       [
-       -497.972,
-       1425.235
+       -493.003,
+       1427.471
       ],
       [
-       -501.169,
-       1437.341
+       -495.687,
+       1439.807
       ],
       [
-       -504.524,
-       1449.382
+       -498.576,
+       1452.058
       ],
       [
-       -507.902,
-       1461.396
+       -501.547,
+       1464.256
       ],
       [
-       -510.152,
-       1469.389
+       -503.564,
+       1472.354
       ],
       [
-       -512.434,
-       1477.365
+       -505.647,
+       1480.419
       ],
       [
-       -514.792,
-       1485.319
+       -507.846,
+       1488.445
       ],
       [
-       -518.528,
-       1497.165
+       -511.422,
+       1500.362
       ],
       [
-       -522.426,
-       1508.933
+       -515.264,
+       1512.156
       ]
      ],
-     "lengthMm": 259.539975548659
+     "lengthMm": 262.7089145604789
     },
     {
      "index": 2,
      "points": [
       [
-       -522.426,
-       1508.933
+       -515.264,
+       1512.156
       ],
       [
        -364.069,
        1580.194
       ]
      ],
-     "lengthMm": 173.65202068608906
+     "lengthMm": 165.79879622729354
     },
     {
      "index": 3,
@@ -8166,8 +8166,8 @@
    ],
    "notches": [
     [
-     -490.754,
-     1383.777
+     -487.694,
+     1384.546
     ]
    ],
    "snaps": [],
@@ -8371,343 +8371,343 @@
    "outline": [
     [
      768.3,
-     972.027
+     956.37
     ],
     [
      671.866,
      1410.182
     ],
     [
-     678.434,
-     1411.242
+     678.44,
+     1411.313
     ],
     [
-     684.981,
-     1412.41
+     684.992,
+     1412.56
     ],
     [
-     691.452,
-     1413.763
+     691.469,
+     1414.005
     ],
     [
-     697.88,
-     1415.299
+     697.905,
+     1415.645
     ],
     [
-     704.263,
-     1416.994
+     704.296,
+     1417.455
     ],
     [
-     710.597,
-     1418.848
+     710.64,
+     1419.434
     ],
     [
-     716.86,
-     1420.861
+     716.913,
+     1421.584
     ],
     [
-     723.056,
-     1423.055
+     723.119,
+     1423.927
     ],
     [
-     729.153,
-     1425.43
+     729.228,
+     1426.463
     ],
     [
-     735.177,
-     1427.972
+     735.264,
+     1429.177
     ],
     [
-     741.122,
-     1430.648
+     741.222,
+     1432.034
     ],
     [
-     747.009,
-     1433.44
+     747.122,
+     1435.015
     ],
     [
-     752.827,
-     1436.32
+     752.955,
+     1438.09
     ],
     [
-     758.593,
-     1439.297
+     758.736,
+     1441.268
     ],
     [
-     764.282,
-     1442.37
+     764.44,
+     1444.549
     ],
     [
-     769.889,
-     1445.577
+     770.062,
+     1447.974
     ],
     [
-     775.374,
-     1448.922
+     775.563,
+     1451.545
     ],
     [
-     780.79,
-     1452.368
+     780.996,
+     1455.225
     ],
     [
-     789.968,
-     1458.337
+     790.204,
+     1461.597
     ],
     [
-     802.29,
-     1466.36
+     802.564,
+     1470.164
     ],
     [
-     807.708,
-     1469.804
+     807.999,
+     1473.841
     ],
     [
-     813.188,
-     1473.157
+     813.495,
+     1477.421
     ],
     [
-     818.777,
-     1476.391
+     819.1,
+     1480.875
     ],
     [
-     824.446,
-     1479.497
+     824.785,
+     1484.19
     ],
     [
-     830.198,
-     1482.493
+     830.551,
+     1487.389
     ],
     [
-     836.015,
-     1485.37
+     836.383,
+     1490.461
     ],
     [
-     841.923,
-     1488.133
+     842.304,
+     1493.411
     ],
     [
-     847.904,
-     1490.75
+     848.297,
+     1496.205
     ],
     [
-     851.943,
-     1492.402
+     852.345,
+     1497.97
     ],
     [
-     856.02,
-     1493.963
+     856.429,
+     1499.636
     ],
     [
-     860.14,
-     1495.417
+     860.557,
+     1501.189
     ],
     [
-     864.324,
-     1496.76
+     864.747,
+     1502.622
     ],
     [
-     868.545,
-     1497.988
+     868.974,
+     1503.934
     ],
     [
-     872.798,
-     1499.114
+     873.233,
+     1505.135
     ],
     [
-     879.246,
-     1500.631
+     879.688,
+     1506.756
     ],
     [
-     885.74,
-     1501.954
+     886.189,
+     1508.168
     ],
     [
-     890.63,
-     1502.822
+     891.083,
+     1509.095
     ],
     [
-     895.541,
-     1503.562
+     895.997,
+     1509.885
     ],
     [
-     901.444,
-     1504.269
+     901.904,
+     1510.639
     ],
     [
-     907.362,
-     1504.864
+     907.825,
+     1511.276
     ],
     [
-     914.426,
-     1505.23
+     914.89,
+     1511.666
     ],
     [
-     921.493,
-     1505.442
+     921.959,
+     1511.892
     ],
     [
-     926.178,
-     1505.432
+     926.644,
+     1511.882
     ],
     [
-     930.861,
-     1505.301
+     931.326,
+     1511.741
     ],
     [
-     935.542,
-     1505.06
+     936.006,
+     1511.484
     ],
     [
-     940.229,
-     1504.719
+     940.691,
+     1511.12
     ],
     [
-     944.905,
-     1504.278
+     945.365,
+     1510.649
     ],
     [
-     949.57,
-     1503.733
+     950.027,
+     1510.067
     ],
     [
-     954.214,
-     1503.082
+     954.667,
+     1509.372
     ],
     [
-     958.837,
-     1502.319
+     959.287,
+     1508.558
     ],
     [
-     963.439,
-     1501.439
+     963.885,
+     1507.618
     ],
     [
-     968.002,
-     1500.443
+     968.443,
+     1506.555
     ],
     [
-     972.535,
-     1499.336
+     972.971,
+     1505.372
     ],
     [
-     977.042,
-     1498.125
+     977.471,
+     1504.08
     ],
     [
-     981.513,
-     1496.822
+     981.936,
+     1502.688
     ],
     [
-     985.954,
-     1495.431
+     986.37,
+     1501.203
     ],
     [
-     990.367,
-     1493.956
+     990.776,
+     1499.629
     ],
     [
-     996.911,
-     1491.606
+     997.308,
+     1497.119
     ],
     [
-     1003.384,
-     1489.084
+     1003.77,
+     1494.427
     ],
     [
-     1007.648,
-     1487.312
+     1008.025,
+     1492.535
     ],
     [
-     1011.872,
-     1485.461
+     1012.24,
+     1490.558
     ],
     [
-     1016.056,
-     1483.524
+     1016.415,
+     1488.49
     ],
     [
-     1022.219,
-     1480.472
+     1022.563,
+     1485.231
     ],
     [
-     1028.291,
-     1477.256
+     1028.618,
+     1481.797
     ],
     [
-     1029.449,
-     1476.623
+     1029.774,
+     1481.122
     ],
     [
-     1030.009,
-     1476.317
+     1030.332,
+     1480.795
     ],
     [
-     1039.495,
-     1470.964
+     1039.792,
+     1475.08
     ],
     [
-     1047.943,
-     1466.054
+     1048.216,
+     1469.837
     ],
     [
-     1055.828,
-     1461.291
+     1056.078,
+     1464.752
     ],
     [
-     1063.712,
-     1456.521
+     1063.938,
+     1459.659
     ],
     [
-     1069.603,
-     1453.037
+     1069.812,
+     1455.939
     ],
     [
-     1075.527,
-     1449.609
+     1075.719,
+     1452.279
     ],
     [
-     1081.481,
-     1446.23
+     1081.657,
+     1448.671
     ],
     [
-     1087.463,
-     1442.892
+     1087.622,
+     1445.107
     ],
     [
-     1099.53,
-     1436.34
+     1099.658,
+     1438.112
     ],
     [
-     1105.638,
-     1433.176
+     1105.75,
+     1434.733
     ],
     [
-     1111.815,
-     1430.138
+     1111.912,
+     1431.489
     ],
     [
-     1118.092,
-     1427.248
+     1118.176,
+     1428.404
     ],
     [
-     1124.438,
-     1424.498
+     1124.508,
+     1425.468
     ],
     [
-     1130.85,
-     1421.854
+     1130.907,
+     1422.645
     ],
     [
-     1137.306,
-     1419.31
+     1137.351,
+     1419.928
     ],
     [
-     1143.808,
-     1416.861
+     1143.841,
+     1417.313
     ],
     [
-     1150.356,
-     1414.527
+     1150.377,
+     1414.822
     ],
     [
      1163.568,
@@ -8715,7 +8715,7 @@
     ],
     [
      1067.82,
-     972.028
+     956.37
     ]
    ],
    "edges": [
@@ -8724,14 +8724,14 @@
      "points": [
       [
        768.3,
-       972.027
+       956.37
       ],
       [
        671.866,
        1410.182
       ]
      ],
-     "lengthMm": 448.6409133883861
+     "lengthMm": 463.9447758258236
     },
     {
      "index": 1,
@@ -8741,353 +8741,353 @@
        1410.182
       ],
       [
-       678.434,
-       1411.242
+       678.44,
+       1411.313
       ],
       [
-       684.981,
-       1412.41
+       684.992,
+       1412.56
       ],
       [
-       691.452,
-       1413.763
+       691.469,
+       1414.005
       ],
       [
-       697.88,
-       1415.299
+       697.905,
+       1415.645
       ],
       [
-       704.263,
-       1416.994
+       704.296,
+       1417.455
       ],
       [
-       710.597,
-       1418.848
+       710.64,
+       1419.434
       ],
       [
-       716.86,
-       1420.861
+       716.913,
+       1421.584
       ],
       [
-       723.056,
-       1423.055
+       723.119,
+       1423.927
       ],
       [
-       729.153,
-       1425.43
+       729.228,
+       1426.463
       ],
       [
-       735.177,
-       1427.972
+       735.264,
+       1429.177
       ],
       [
-       741.122,
-       1430.648
+       741.222,
+       1432.034
       ],
       [
-       747.009,
-       1433.44
+       747.122,
+       1435.015
       ],
       [
-       752.827,
-       1436.32
+       752.955,
+       1438.09
       ],
       [
-       758.593,
-       1439.297
+       758.736,
+       1441.268
       ],
       [
-       764.282,
-       1442.37
+       764.44,
+       1444.549
       ],
       [
-       769.889,
-       1445.577
+       770.062,
+       1447.974
       ],
       [
-       775.374,
-       1448.922
+       775.563,
+       1451.545
       ],
       [
-       780.79,
-       1452.368
+       780.996,
+       1455.225
       ],
       [
-       789.968,
-       1458.337
+       790.204,
+       1461.597
       ],
       [
-       802.29,
-       1466.36
+       802.564,
+       1470.164
       ],
       [
-       807.708,
-       1469.804
+       807.999,
+       1473.841
       ],
       [
-       813.188,
-       1473.157
+       813.495,
+       1477.421
       ],
       [
-       818.777,
-       1476.391
+       819.1,
+       1480.875
       ],
       [
-       824.446,
-       1479.497
+       824.785,
+       1484.19
       ],
       [
-       830.198,
-       1482.493
+       830.551,
+       1487.389
       ],
       [
-       836.015,
-       1485.37
+       836.383,
+       1490.461
       ],
       [
-       841.923,
-       1488.133
+       842.304,
+       1493.411
       ],
       [
-       847.904,
-       1490.75
+       848.297,
+       1496.205
       ],
       [
-       851.943,
-       1492.402
+       852.345,
+       1497.97
       ],
       [
-       856.02,
-       1493.963
+       856.429,
+       1499.636
       ],
       [
-       860.14,
-       1495.417
+       860.557,
+       1501.189
       ],
       [
-       864.324,
-       1496.76
+       864.747,
+       1502.622
       ],
       [
-       868.545,
-       1497.988
+       868.974,
+       1503.934
       ],
       [
-       872.798,
-       1499.114
+       873.233,
+       1505.135
       ],
       [
-       879.246,
-       1500.631
+       879.688,
+       1506.756
       ],
       [
-       885.74,
-       1501.954
+       886.189,
+       1508.168
       ],
       [
-       890.63,
-       1502.822
+       891.083,
+       1509.095
       ],
       [
-       895.541,
-       1503.562
+       895.997,
+       1509.885
       ],
       [
-       901.444,
-       1504.269
+       901.904,
+       1510.639
       ],
       [
-       907.362,
-       1504.864
+       907.825,
+       1511.276
       ]
      ],
-     "lengthMm": 256.5548119774674
+     "lengthMm": 259.7237193318908
     },
     {
      "index": 2,
      "points": [
       [
-       907.362,
-       1504.864
+       907.825,
+       1511.276
       ],
       [
-       914.426,
-       1505.23
+       914.89,
+       1511.666
       ],
       [
-       921.493,
-       1505.442
+       921.959,
+       1511.892
       ],
       [
-       926.178,
-       1505.432
+       926.644,
+       1511.882
       ],
       [
-       930.861,
-       1505.301
+       931.326,
+       1511.741
       ],
       [
-       935.542,
-       1505.06
+       936.006,
+       1511.484
       ],
       [
-       940.229,
-       1504.719
+       940.691,
+       1511.12
       ],
       [
-       944.905,
-       1504.278
+       945.365,
+       1510.649
       ],
       [
-       949.57,
-       1503.733
+       950.027,
+       1510.067
       ],
       [
-       954.214,
-       1503.082
+       954.667,
+       1509.372
       ],
       [
-       958.837,
-       1502.319
+       959.287,
+       1508.558
       ],
       [
-       963.439,
-       1501.439
+       963.885,
+       1507.618
       ],
       [
-       968.002,
-       1500.443
+       968.443,
+       1506.555
       ],
       [
-       972.535,
-       1499.336
+       972.971,
+       1505.372
       ],
       [
-       977.042,
-       1498.125
+       977.471,
+       1504.08
       ],
       [
-       981.513,
-       1496.822
+       981.936,
+       1502.688
       ],
       [
-       985.954,
-       1495.431
+       986.37,
+       1501.203
       ],
       [
-       990.367,
-       1493.956
+       990.776,
+       1499.629
       ],
       [
-       996.911,
-       1491.606
+       997.308,
+       1497.119
       ],
       [
-       1003.384,
-       1489.084
+       1003.77,
+       1494.427
       ],
       [
-       1007.648,
-       1487.312
+       1008.025,
+       1492.535
       ],
       [
-       1011.872,
-       1485.461
+       1012.24,
+       1490.558
       ],
       [
-       1016.056,
-       1483.524
+       1016.415,
+       1488.49
       ],
       [
-       1022.219,
-       1480.472
+       1022.563,
+       1485.231
       ],
       [
-       1028.291,
-       1477.256
+       1028.618,
+       1481.797
       ],
       [
-       1029.449,
-       1476.623
+       1029.774,
+       1481.122
       ],
       [
-       1030.009,
-       1476.317
+       1030.332,
+       1480.795
       ],
       [
-       1039.495,
-       1470.964
+       1039.792,
+       1475.08
       ],
       [
-       1047.943,
-       1466.054
+       1048.216,
+       1469.837
       ],
       [
-       1055.828,
-       1461.291
+       1056.078,
+       1464.752
       ],
       [
-       1063.712,
-       1456.521
+       1063.938,
+       1459.659
       ],
       [
-       1069.603,
-       1453.037
+       1069.812,
+       1455.939
       ],
       [
-       1075.527,
-       1449.609
+       1075.719,
+       1452.279
       ],
       [
-       1081.481,
-       1446.23
+       1081.657,
+       1448.671
       ],
       [
-       1087.463,
-       1442.892
+       1087.622,
+       1445.107
       ],
       [
-       1099.53,
-       1436.34
+       1099.658,
+       1438.112
       ],
       [
-       1105.638,
-       1433.176
+       1105.75,
+       1434.733
       ],
       [
-       1111.815,
-       1430.138
+       1111.912,
+       1431.489
       ],
       [
-       1118.092,
-       1427.248
+       1118.176,
+       1428.404
       ],
       [
-       1124.438,
-       1424.498
+       1124.508,
+       1425.468
       ],
       [
-       1130.85,
-       1421.854
+       1130.907,
+       1422.645
       ],
       [
-       1137.306,
-       1419.31
+       1137.351,
+       1419.928
       ],
       [
-       1143.808,
-       1416.861
+       1143.841,
+       1417.313
       ],
       [
-       1150.356,
-       1414.527
+       1150.377,
+       1414.822
       ],
       [
        1163.568,
        1410.182
       ]
      ],
-     "lengthMm": 277.2446979493532
+     "lengthMm": 279.6017495650914
     },
     {
      "index": 3,
@@ -9098,21 +9098,21 @@
       ],
       [
        1067.82,
-       972.028
+       956.37
       ]
      ],
-     "lengthMm": 448.4939618144786
+     "lengthMm": 463.80266904545874
     },
     {
      "index": 4,
      "points": [
       [
        1067.82,
-       972.028
+       956.37
       ],
       [
        768.3,
-       972.027
+       956.37
       ]
      ],
      "lengthMm": 299.51999135432476
@@ -9121,31 +9121,31 @@
    "internal": [],
    "notches": [
     [
-     789.968,
-     1458.337
+     790.204,
+     1461.597
     ],
     [
-     907.362,
-     1504.864
+     907.825,
+     1511.276
     ],
     [
-     1029.45,
-     1476.623
+     1029.774,
+     1481.121
     ],
     [
-     1039.496,
-     1470.964
+     1039.793,
+     1475.08
     ]
    ],
    "snaps": [],
    "grainLine": [
     [
      917.717,
-     1148.735
+     1144.131
     ],
     [
      917.717,
-     1328.735
+     1324.131
     ]
    ],
    "grainAngleDeg": 0.0
@@ -9154,343 +9154,343 @@
    "outline": [
     [
      -659.071,
-     968.228
+     952.571
     ],
     [
      -562.637,
      1406.382
     ],
     [
-     -569.205,
-     1407.442
+     -569.211,
+     1407.514
     ],
     [
-     -575.752,
-     1408.61
+     -575.763,
+     1408.761
     ],
     [
-     -582.223,
-     1409.963
+     -582.241,
+     1410.206
     ],
     [
-     -588.651,
-     1411.5
+     -588.676,
+     1411.846
     ],
     [
-     -595.034,
-     1413.195
+     -595.067,
+     1413.656
     ],
     [
-     -601.369,
-     1415.048
+     -601.411,
+     1415.635
     ],
     [
-     -607.631,
-     1417.062
+     -607.684,
+     1417.785
     ],
     [
-     -613.827,
-     1419.256
+     -613.89,
+     1420.128
     ],
     [
-     -619.924,
-     1421.631
+     -619.999,
+     1422.663
     ],
     [
-     -625.948,
-     1424.173
+     -626.035,
+     1425.378
     ],
     [
-     -631.893,
-     1426.849
+     -631.993,
+     1428.235
     ],
     [
-     -637.78,
-     1429.64
+     -637.893,
+     1431.215
     ],
     [
-     -643.599,
-     1432.521
+     -643.726,
+     1434.291
     ],
     [
-     -649.365,
-     1435.497
+     -649.507,
+     1437.469
     ],
     [
-     -655.053,
-     1438.57
+     -655.211,
+     1440.75
     ],
     [
-     -660.66,
-     1441.778
+     -660.833,
+     1444.175
     ],
     [
-     -666.145,
-     1445.122
+     -666.334,
+     1447.746
     ],
     [
-     -671.561,
-     1448.569
+     -671.767,
+     1451.425
     ],
     [
-     -680.74,
-     1454.537
+     -680.975,
+     1457.798
     ],
     [
-     -693.061,
-     1462.56
+     -693.335,
+     1466.364
     ],
     [
-     -698.479,
-     1466.005
+     -698.77,
+     1470.042
     ],
     [
-     -703.959,
-     1469.357
+     -704.266,
+     1473.621
     ],
     [
-     -709.548,
-     1472.592
+     -709.871,
+     1477.075
     ],
     [
-     -715.217,
-     1475.698
+     -715.556,
+     1480.391
     ],
     [
-     -720.969,
-     1478.693
+     -721.322,
+     1483.59
     ],
     [
-     -726.786,
-     1481.57
+     -727.154,
+     1486.662
     ],
     [
-     -732.694,
-     1484.333
+     -733.075,
+     1489.612
     ],
     [
-     -738.675,
-     1486.95
+     -739.068,
+     1492.406
     ],
     [
-     -742.714,
-     1488.603
+     -743.116,
+     1494.17
     ],
     [
-     -746.791,
-     1490.164
+     -747.2,
+     1495.837
     ],
     [
-     -750.912,
-     1491.618
+     -751.328,
+     1497.39
     ],
     [
-     -755.095,
-     1492.96
+     -755.518,
+     1498.823
     ],
     [
-     -759.316,
-     1494.189
+     -759.745,
+     1500.134
     ],
     [
-     -763.569,
-     1495.314
+     -764.004,
+     1501.336
     ],
     [
-     -770.017,
-     1496.832
+     -770.459,
+     1502.957
     ],
     [
-     -776.511,
-     1498.155
+     -776.96,
+     1504.369
     ],
     [
-     -781.401,
-     1499.022
+     -781.854,
+     1505.295
     ],
     [
-     -786.312,
-     1499.762
+     -786.768,
+     1506.086
     ],
     [
-     -792.215,
-     1500.469
+     -792.675,
+     1506.84
     ],
     [
-     -798.133,
-     1501.065
+     -798.596,
+     1507.476
     ],
     [
-     -805.197,
-     1501.43
+     -805.661,
+     1507.867
     ],
     [
-     -812.264,
-     1501.642
+     -812.73,
+     1508.093
     ],
     [
-     -816.949,
-     1501.633
+     -817.415,
+     1508.082
     ],
     [
-     -821.633,
-     1501.501
+     -822.097,
+     1507.942
     ],
     [
-     -826.313,
-     1501.26
+     -826.777,
+     1507.685
     ],
     [
-     -831.0,
-     1500.919
+     -831.462,
+     1507.321
     ],
     [
-     -835.676,
-     1500.478
+     -836.136,
+     1506.85
     ],
     [
-     -840.341,
-     1499.933
+     -840.798,
+     1506.268
     ],
     [
-     -844.985,
-     1499.282
+     -845.439,
+     1505.573
     ],
     [
-     -849.608,
-     1498.519
+     -850.058,
+     1504.758
     ],
     [
-     -854.21,
-     1497.64
+     -854.656,
+     1503.819
     ],
     [
-     -858.773,
-     1496.644
+     -859.214,
+     1502.756
     ],
     [
-     -863.306,
-     1495.536
+     -863.742,
+     1501.573
     ],
     [
-     -867.813,
-     1494.325
+     -868.242,
+     1500.28
     ],
     [
-     -872.284,
-     1493.022
+     -872.707,
+     1498.889
     ],
     [
-     -876.725,
-     1491.631
+     -877.141,
+     1497.404
     ],
     [
-     -881.138,
-     1490.157
+     -881.547,
+     1495.829
     ],
     [
-     -887.682,
-     1487.807
+     -888.079,
+     1493.32
     ],
     [
-     -894.156,
-     1485.285
+     -894.541,
+     1490.628
     ],
     [
-     -898.419,
-     1483.513
+     -898.796,
+     1488.736
     ],
     [
-     -902.644,
-     1481.662
+     -903.011,
+     1486.759
     ],
     [
-     -906.827,
-     1479.725
+     -907.186,
+     1484.691
     ],
     [
-     -912.99,
-     1476.673
+     -913.334,
+     1481.432
     ],
     [
-     -919.062,
-     1473.456
+     -919.389,
+     1477.998
     ],
     [
-     -920.22,
-     1472.823
+     -920.545,
+     1477.322
     ],
     [
-     -920.78,
-     1472.518
+     -921.103,
+     1476.996
     ],
     [
-     -930.266,
-     1467.165
+     -930.563,
+     1471.281
     ],
     [
-     -938.714,
-     1462.255
+     -938.987,
+     1466.038
     ],
     [
-     -946.599,
-     1457.492
+     -946.849,
+     1460.953
     ],
     [
-     -954.483,
-     1452.721
+     -954.709,
+     1455.859
     ],
     [
-     -960.374,
-     1449.237
+     -960.583,
+     1452.139
     ],
     [
-     -966.298,
-     1445.81
+     -966.49,
+     1448.48
     ],
     [
-     -972.252,
-     1442.431
+     -972.428,
+     1444.872
     ],
     [
-     -978.234,
-     1439.092
+     -978.393,
+     1441.307
     ],
     [
-     -990.301,
-     1432.541
+     -990.429,
+     1434.312
     ],
     [
-     -996.409,
-     1429.377
+     -996.521,
+     1430.934
     ],
     [
-     -1002.586,
-     1426.338
+     -1002.683,
+     1427.69
     ],
     [
-     -1008.863,
-     1423.449
+     -1008.947,
+     1424.604
     ],
     [
-     -1015.209,
-     1420.699
+     -1015.279,
+     1421.668
     ],
     [
-     -1021.622,
-     1418.055
+     -1021.679,
+     1418.845
     ],
     [
-     -1028.078,
-     1415.511
+     -1028.122,
+     1416.129
     ],
     [
-     -1034.58,
-     1413.062
+     -1034.612,
+     1413.514
     ],
     [
-     -1041.127,
-     1410.728
+     -1041.149,
+     1411.022
     ],
     [
      -1054.339,
@@ -9498,7 +9498,7 @@
     ],
     [
      -958.591,
-     968.228
+     952.571
     ]
    ],
    "edges": [
@@ -9507,14 +9507,14 @@
      "points": [
       [
        -659.071,
-       968.228
+       952.571
       ],
       [
        -562.637,
        1406.382
       ]
      ],
-     "lengthMm": 448.64091338838597
+     "lengthMm": 463.94455802366605
     },
     {
      "index": 1,
@@ -9524,353 +9524,353 @@
        1406.382
       ],
       [
-       -569.205,
-       1407.442
+       -569.211,
+       1407.514
       ],
       [
-       -575.752,
-       1408.61
+       -575.763,
+       1408.761
       ],
       [
-       -582.223,
-       1409.963
+       -582.241,
+       1410.206
       ],
       [
-       -588.651,
-       1411.5
+       -588.676,
+       1411.846
       ],
       [
-       -595.034,
-       1413.195
+       -595.067,
+       1413.656
       ],
       [
-       -601.369,
-       1415.048
+       -601.411,
+       1415.635
       ],
       [
-       -607.631,
-       1417.062
+       -607.684,
+       1417.785
       ],
       [
-       -613.827,
-       1419.256
+       -613.89,
+       1420.128
       ],
       [
-       -619.924,
-       1421.631
+       -619.999,
+       1422.663
       ],
       [
-       -625.948,
-       1424.173
+       -626.035,
+       1425.378
       ],
       [
-       -631.893,
-       1426.849
+       -631.993,
+       1428.235
       ],
       [
-       -637.78,
-       1429.64
+       -637.893,
+       1431.215
       ],
       [
-       -643.599,
-       1432.521
+       -643.726,
+       1434.291
       ],
       [
-       -649.365,
-       1435.497
+       -649.507,
+       1437.469
       ],
       [
-       -655.053,
-       1438.57
+       -655.211,
+       1440.75
       ],
       [
-       -660.66,
-       1441.778
+       -660.833,
+       1444.175
       ],
       [
-       -666.145,
-       1445.122
+       -666.334,
+       1447.746
       ],
       [
-       -671.561,
-       1448.569
+       -671.767,
+       1451.425
       ],
       [
-       -680.74,
-       1454.537
+       -680.975,
+       1457.798
       ],
       [
-       -693.061,
-       1462.56
+       -693.335,
+       1466.364
       ],
       [
-       -698.479,
-       1466.005
+       -698.77,
+       1470.042
       ],
       [
-       -703.959,
-       1469.357
+       -704.266,
+       1473.621
       ],
       [
-       -709.548,
-       1472.592
+       -709.871,
+       1477.075
       ],
       [
-       -715.217,
-       1475.698
+       -715.556,
+       1480.391
       ],
       [
-       -720.969,
-       1478.693
+       -721.322,
+       1483.59
       ],
       [
-       -726.786,
-       1481.57
+       -727.154,
+       1486.662
       ],
       [
-       -732.694,
-       1484.333
+       -733.075,
+       1489.612
       ],
       [
-       -738.675,
-       1486.95
+       -739.068,
+       1492.406
       ],
       [
-       -742.714,
-       1488.603
+       -743.116,
+       1494.17
       ],
       [
-       -746.791,
-       1490.164
+       -747.2,
+       1495.837
       ],
       [
-       -750.912,
-       1491.618
+       -751.328,
+       1497.39
       ],
       [
-       -755.095,
-       1492.96
+       -755.518,
+       1498.823
       ],
       [
-       -759.316,
-       1494.189
+       -759.745,
+       1500.134
       ],
       [
-       -763.569,
-       1495.314
+       -764.004,
+       1501.336
       ],
       [
-       -770.017,
-       1496.832
+       -770.459,
+       1502.957
       ],
       [
-       -776.511,
-       1498.155
+       -776.96,
+       1504.369
       ],
       [
-       -781.401,
-       1499.022
+       -781.854,
+       1505.295
       ],
       [
-       -786.312,
-       1499.762
+       -786.768,
+       1506.086
       ],
       [
-       -792.215,
-       1500.469
+       -792.675,
+       1506.84
       ],
       [
-       -798.133,
-       1501.065
+       -798.596,
+       1507.476
       ]
      ],
-     "lengthMm": 256.55480845469475
+     "lengthMm": 259.7237474665521
     },
     {
      "index": 2,
      "points": [
       [
-       -798.133,
-       1501.065
+       -798.596,
+       1507.476
       ],
       [
-       -805.197,
-       1501.43
+       -805.661,
+       1507.867
       ],
       [
-       -812.264,
-       1501.642
+       -812.73,
+       1508.093
       ],
       [
-       -816.949,
-       1501.633
+       -817.415,
+       1508.082
       ],
       [
-       -821.633,
-       1501.501
+       -822.097,
+       1507.942
       ],
       [
-       -826.313,
-       1501.26
+       -826.777,
+       1507.685
       ],
       [
-       -831.0,
-       1500.919
+       -831.462,
+       1507.321
       ],
       [
-       -835.676,
-       1500.478
+       -836.136,
+       1506.85
       ],
       [
-       -840.341,
-       1499.933
+       -840.798,
+       1506.268
       ],
       [
-       -844.985,
-       1499.282
+       -845.439,
+       1505.573
       ],
       [
-       -849.608,
-       1498.519
+       -850.058,
+       1504.758
       ],
       [
-       -854.21,
-       1497.64
+       -854.656,
+       1503.819
       ],
       [
-       -858.773,
-       1496.644
+       -859.214,
+       1502.756
       ],
       [
-       -863.306,
-       1495.536
+       -863.742,
+       1501.573
       ],
       [
-       -867.813,
-       1494.325
+       -868.242,
+       1500.28
       ],
       [
-       -872.284,
-       1493.022
+       -872.707,
+       1498.889
       ],
       [
-       -876.725,
-       1491.631
+       -877.141,
+       1497.404
       ],
       [
-       -881.138,
-       1490.157
+       -881.547,
+       1495.829
       ],
       [
-       -887.682,
-       1487.807
+       -888.079,
+       1493.32
       ],
       [
-       -894.156,
-       1485.285
+       -894.541,
+       1490.628
       ],
       [
-       -898.419,
-       1483.513
+       -898.796,
+       1488.736
       ],
       [
-       -902.644,
-       1481.662
+       -903.011,
+       1486.759
       ],
       [
-       -906.827,
-       1479.725
+       -907.186,
+       1484.691
       ],
       [
-       -912.99,
-       1476.673
+       -913.334,
+       1481.432
       ],
       [
-       -919.062,
-       1473.456
+       -919.389,
+       1477.998
       ],
       [
-       -920.22,
-       1472.823
+       -920.545,
+       1477.322
       ],
       [
-       -920.78,
-       1472.518
+       -921.103,
+       1476.996
       ],
       [
-       -930.266,
-       1467.165
+       -930.563,
+       1471.281
       ],
       [
-       -938.714,
-       1462.255
+       -938.987,
+       1466.038
       ],
       [
-       -946.599,
-       1457.492
+       -946.849,
+       1460.953
       ],
       [
-       -954.483,
-       1452.721
+       -954.709,
+       1455.859
       ],
       [
-       -960.374,
-       1449.237
+       -960.583,
+       1452.139
       ],
       [
-       -966.298,
-       1445.81
+       -966.49,
+       1448.48
       ],
       [
-       -972.252,
-       1442.431
+       -972.428,
+       1444.872
       ],
       [
-       -978.234,
-       1439.092
+       -978.393,
+       1441.307
       ],
       [
-       -990.301,
-       1432.541
+       -990.429,
+       1434.312
       ],
       [
-       -996.409,
-       1429.377
+       -996.521,
+       1430.934
       ],
       [
-       -1002.586,
-       1426.338
+       -1002.683,
+       1427.69
       ],
       [
-       -1008.863,
-       1423.449
+       -1008.947,
+       1424.604
       ],
       [
-       -1015.209,
-       1420.699
+       -1015.279,
+       1421.668
       ],
       [
-       -1021.622,
-       1418.055
+       -1021.679,
+       1418.845
       ],
       [
-       -1028.078,
-       1415.511
+       -1028.122,
+       1416.129
       ],
       [
-       -1034.58,
-       1413.062
+       -1034.612,
+       1413.514
       ],
       [
-       -1041.127,
-       1410.728
+       -1041.149,
+       1411.022
       ],
       [
        -1054.339,
        1406.382
       ]
      ],
-     "lengthMm": 277.2446970894181
+     "lengthMm": 279.60191168534743
     },
     {
      "index": 3,
@@ -9881,21 +9881,21 @@
       ],
       [
        -958.591,
-       968.228
+       952.571
       ]
      ],
-     "lengthMm": 448.49396181447844
+     "lengthMm": 463.80245117662616
     },
     {
      "index": 4,
      "points": [
       [
        -958.591,
-       968.228
+       952.571
       ],
       [
        -659.071,
-       968.228
+       952.571
       ]
      ],
      "lengthMm": 299.519991354325
@@ -9904,31 +9904,31 @@
    "internal": [],
    "notches": [
     [
-     -680.74,
-     1454.537
+     -680.975,
+     1457.798
     ],
     [
-     -798.133,
-     1501.065
+     -798.596,
+     1507.476
     ],
     [
-     -920.221,
-     1472.823
+     -920.545,
+     1477.322
     ],
     [
-     -930.267,
-     1467.165
+     -930.564,
+     1471.281
     ]
    ],
    "snaps": [],
    "grainLine": [
     [
      -808.488,
-     1144.935
+     1140.332
     ],
     [
      -808.488,
-     1324.935
+     1320.332
     ]
    ],
    "grainAngleDeg": 0.0
@@ -9937,11 +9937,11 @@
    "outline": [
     [
      -165.101,
-     873.237
+     878.238
     ],
     [
      -217.67,
-     873.238
+     878.238
     ],
     [
      -217.671,
@@ -9958,28 +9958,28 @@
      "points": [
       [
        -165.101,
-       873.237
+       878.238
       ],
       [
        -217.67,
-       873.238
+       878.238
       ]
      ],
-     "lengthMm": 52.568898976808654
+     "lengthMm": 52.56889897569793
     },
     {
      "index": 1,
      "points": [
       [
        -217.67,
-       873.238
+       878.238
       ],
       [
        -217.671,
        933.238
       ]
      ],
-     "lengthMm": 60.0000610058073
+     "lengthMm": 54.99921626830048
     },
     {
      "index": 2,
@@ -9993,7 +9993,7 @@
        933.237
       ]
      ],
-     "lengthMm": 52.56893156952604
+     "lengthMm": 52.56893156841531
     },
     {
      "index": 3,
@@ -10004,10 +10004,10 @@
       ],
       [
        -165.101,
-       873.237
+       878.238
       ]
      ],
-     "lengthMm": 60.00006100536268
+     "lengthMm": 54.999216267815434
     }
    ],
    "internal": [
@@ -10021,7 +10021,7 @@
       ],
       [
        -196.644,
-       873.237
+       878.238
       ]
      ]
     },
@@ -10031,15 +10031,15 @@
      "points": [
       [
        -214.794,
-       919.825
+       920.943
       ],
       [
        -206.9,
-       919.825
+       920.943
       ],
       [
        -199.006,
-       919.825
+       920.943
       ]
      ]
     },
@@ -10049,15 +10049,15 @@
      "points": [
       [
        -214.794,
-       888.811
+       892.514
       ],
       [
        -206.9,
-       888.811
+       892.514
       ],
       [
        -199.006,
-       888.811
+       892.514
       ]
      ]
     }
@@ -10066,21 +10066,21 @@
    "snaps": [
     [
      -204.656,
-     919.825
+     920.943
     ],
     [
      -204.656,
-     888.812
+     892.514
     ]
    ],
    "grainLine": [
     [
      -191.386,
-     885.237
+     889.238
     ],
     [
      -191.386,
-     921.237
+     922.238
     ]
    ],
    "grainAngleDeg": 360.0
@@ -10089,11 +10089,11 @@
    "outline": [
     [
      -301.947,
-     873.232
+     878.233
     ],
     [
      -249.378,
-     873.233
+     878.234
     ],
     [
      -249.377,
@@ -10110,28 +10110,28 @@
      "points": [
       [
        -301.947,
-       873.232
+       878.233
       ],
       [
        -249.378,
-       873.233
+       878.234
       ]
      ],
-     "lengthMm": 52.56882980715932
+     "lengthMm": 52.568829806051184
     },
     {
      "index": 1,
      "points": [
       [
        -249.378,
-       873.233
+       878.234
       ],
       [
        -249.377,
        933.233
       ]
      ],
-     "lengthMm": 60.00006100580728
+     "lengthMm": 54.99921718494004
     },
     {
      "index": 2,
@@ -10145,7 +10145,7 @@
        933.232
       ]
      ],
-     "lengthMm": 52.56889394115091
+     "lengthMm": 52.56889394004278
     },
     {
      "index": 3,
@@ -10156,10 +10156,10 @@
       ],
       [
        -301.947,
-       873.232
+       878.233
       ]
      ],
-     "lengthMm": 60.00006100494925
+     "lengthMm": 54.99921718400399
     }
    ],
    "internal": [
@@ -10173,7 +10173,7 @@
       ],
       [
        -270.403,
-       873.233
+       878.233
       ]
      ]
     },
@@ -10183,15 +10183,15 @@
      "points": [
       [
        -252.254,
-       919.82
+       920.938
       ],
       [
        -260.148,
-       919.82
+       920.938
       ],
       [
        -268.041,
-       919.82
+       920.938
       ]
      ]
     },
@@ -10201,15 +10201,15 @@
      "points": [
       [
        -252.254,
-       888.807
+       892.509
       ],
       [
        -260.148,
-       888.807
+       892.51
       ],
       [
        -268.041,
-       888.807
+       892.51
       ]
      ]
     }
@@ -10219,11 +10219,11 @@
    "grainLine": [
     [
      -275.662,
-     885.232
+     889.233
     ],
     [
      -275.662,
-     921.233
+     922.233
     ]
    ],
    "grainAngleDeg": 0.0
@@ -10235,11 +10235,11 @@
      921.113
     ],
     [
-     658.908,
+     668.106,
      921.098
     ],
     [
-     658.909,
+     668.106,
      933.097
     ],
     [
@@ -10247,11 +10247,11 @@
      933.106
     ],
     [
-     167.471,
+     158.274,
      933.113
     ],
     [
-     167.471,
+     158.274,
      921.113
     ]
    ],
@@ -10264,31 +10264,31 @@
        921.113
       ],
       [
-       658.908,
+       668.106,
        921.098
       ]
      ],
-     "lengthMm": 245.73112064179264
+     "lengthMm": 254.92932583848395
     },
     {
      "index": 1,
      "points": [
       [
-       658.908,
+       668.106,
        921.098
       ],
       [
-       658.909,
+       668.106,
        933.097
       ]
      ],
-     "lengthMm": 11.99963400661241
+     "lengthMm": 11.999634007116706
     },
     {
      "index": 2,
      "points": [
       [
-       658.909,
+       668.106,
        933.097
       ],
       [
@@ -10296,7 +10296,7 @@
        933.106
       ]
      ],
-     "lengthMm": 245.7183651162
+     "lengthMm": 254.91609287072964
     },
     {
      "index": 3,
@@ -10306,21 +10306,21 @@
        933.106
       ],
       [
-       167.471,
+       158.274,
        933.113
       ]
      ],
-     "lengthMm": 245.71884723455253
+     "lengthMm": 254.916593039602
     },
     {
      "index": 4,
      "points": [
       [
-       167.471,
+       158.274,
        933.113
       ],
       [
-       167.471,
+       158.274,
        921.113
       ]
      ],
@@ -10330,7 +10330,7 @@
      "index": 5,
      "points": [
       [
-       167.471,
+       158.274,
        921.113
       ],
       [
@@ -10338,7 +10338,7 @@
        921.113
       ]
      ],
-     "lengthMm": 245.70569356169355
+     "lengthMm": 254.90294700531436
     }
    ],
    "internal": [],
@@ -10347,11 +10347,11 @@
    "grainLine": [
     [
      413.186,
-     923.357
+     923.352
     ],
     [
      413.194,
-     930.853
+     930.859
     ]
    ],
    "grainAngleDeg": 0.0
@@ -10359,15 +10359,15 @@
   "JKT_WB_RIB_BACK_S2_M": {
    "outline": [
     [
-     412.948,
+     412.939,
      904.487
     ],
     [
-     658.895,
+     668.093,
      904.472
     ],
     [
-     658.896,
+     668.094,
      916.472
     ],
     [
@@ -10375,11 +10375,11 @@
      916.487
     ],
     [
-     167.459,
+     158.262,
      916.487
     ],
     [
-     167.459,
+     158.262,
      904.487
     ]
    ],
@@ -10388,35 +10388,35 @@
      "index": 0,
      "points": [
       [
-       412.948,
+       412.939,
        904.487
       ],
       [
-       658.895,
+       668.093,
        904.472
       ]
      ],
-     "lengthMm": 245.9473901099945
+     "lengthMm": 255.15369070389102
     },
     {
      "index": 1,
      "points": [
       [
-       658.895,
+       668.093,
        904.472
       ],
       [
-       658.896,
+       668.094,
        916.472
       ]
      ],
-     "lengthMm": 11.999939035999837
+     "lengthMm": 11.999939038745374
     },
     {
      "index": 2,
      "points": [
       [
-       658.896,
+       668.094,
        916.472
       ],
       [
@@ -10424,7 +10424,7 @@
        916.487
       ]
      ],
-     "lengthMm": 245.73121968820402
+     "lengthMm": 254.92942859239986
     },
     {
      "index": 3,
@@ -10434,39 +10434,39 @@
        916.487
       ],
       [
-       167.459,
+       158.262,
        916.487
       ]
      ],
-     "lengthMm": 245.70570988802513
+     "lengthMm": 254.90296394277306
     },
     {
      "index": 4,
      "points": [
       [
-       167.459,
+       158.262,
        916.487
       ],
       [
-       167.459,
+       158.262,
        904.487
       ]
      ],
-     "lengthMm": 11.999939000011146
+     "lengthMm": 11.999939000011993
     },
     {
      "index": 5,
      "points": [
       [
-       167.459,
+       158.262,
        904.487
       ],
       [
-       412.948,
+       412.939,
        904.487
       ]
      ],
-     "lengthMm": 245.4885936233348
+     "lengthMm": 254.6777205838994
     }
    ],
    "internal": [],
@@ -10491,23 +10491,23 @@
      888.639
     ],
     [
-     658.895,
+     668.092,
      889.442
     ],
     [
-     658.895,
+     668.093,
      901.442
     ],
     [
-     412.948,
+     412.939,
      901.457
     ],
     [
-     167.459,
+     158.262,
      901.457
     ],
     [
-     167.459,
+     158.262,
      889.457
     ]
    ],
@@ -10520,63 +10520,63 @@
        888.639
       ],
       [
-       658.895,
+       668.092,
        889.442
       ]
      ],
-     "lengthMm": 245.73167006562548
+     "lengthMm": 254.92979926903723
     },
     {
      "index": 1,
      "points": [
       [
-       658.895,
+       668.092,
        889.442
       ],
       [
-       658.895,
+       668.093,
        901.442
       ]
      ],
-     "lengthMm": 11.999939031119002
+     "lengthMm": 11.999939033492302
     },
     {
      "index": 2,
      "points": [
       [
-       658.895,
+       668.093,
        901.442
       ],
       [
-       412.948,
+       412.939,
        901.457
       ]
      ],
-     "lengthMm": 245.94745650368247
+     "lengthMm": 255.15375958283138
     },
     {
      "index": 3,
      "points": [
       [
-       412.948,
+       412.939,
        901.457
       ],
       [
-       167.459,
+       158.262,
        901.457
       ]
      ],
-     "lengthMm": 245.4885609706716
+     "lengthMm": 254.67768670898204
     },
     {
      "index": 4,
      "points": [
       [
-       167.459,
+       158.262,
        901.457
       ],
       [
-       167.459,
+       158.262,
        889.457
       ]
      ],
@@ -10586,7 +10586,7 @@
      "index": 5,
      "points": [
       [
-       167.459,
+       158.262,
        889.457
       ],
       [
@@ -10594,7 +10594,7 @@
        888.639
       ]
      ],
-     "lengthMm": 245.7061597388318
+     "lengthMm": 254.90333043118972
     }
    ],
    "internal": [],
@@ -10619,23 +10619,23 @@
      874.051
     ],
     [
-     659.372,
+     668.57,
      874.036
     ],
     [
-     659.373,
+     668.571,
      886.036
     ],
     [
-     413.643,
+     413.642,
      885.232
     ],
     [
-     167.938,
+     158.74,
      886.05
     ],
     [
-     167.938,
+     158.74,
      874.05
     ]
    ],
@@ -10648,63 +10648,63 @@
        874.051
       ],
       [
-       659.372,
+       668.57,
        874.036
       ]
      ],
-     "lengthMm": 245.72989072475556
+     "lengthMm": 254.928049883207
     },
     {
      "index": 1,
      "points": [
       [
-       659.372,
+       668.57,
        874.036
       ],
       [
-       659.373,
+       668.571,
        886.036
       ]
      ],
-     "lengthMm": 11.999938031119006
+     "lengthMm": 11.999938033492308
     },
     {
      "index": 2,
      "points": [
       [
-       659.373,
+       668.571,
        886.036
       ],
       [
-       413.643,
+       413.642,
        885.232
       ]
      ],
-     "lengthMm": 245.73167006235528
+     "lengthMm": 254.92979926588504
     },
     {
      "index": 3,
      "points": [
       [
-       413.643,
+       413.642,
        885.232
       ],
       [
-       167.938,
+       158.74,
        886.05
       ]
      ],
-     "lengthMm": 245.70614341259076
+     "lengthMm": 254.90331349381827
     },
     {
      "index": 4,
      "points": [
       [
-       167.938,
+       158.74,
        886.05
       ],
       [
-       167.938,
+       158.74,
        874.05
       ]
      ],
@@ -10714,7 +10714,7 @@
      "index": 5,
      "points": [
       [
-       167.938,
+       158.74,
        874.05
       ],
       [
@@ -10722,7 +10722,7 @@
        874.051
       ]
      ],
-     "lengthMm": 245.70438201305686
+     "lengthMm": 254.90158636280023
     }
    ],
    "internal": [],
@@ -10743,11 +10743,11 @@
   "JKT_WB_RIB_BACK_S5_M": {
    "outline": [
     [
-     167.471,
+     158.274,
      870.898
     ],
     [
-     167.471,
+     158.274,
      858.898
     ],
     [
@@ -10755,15 +10755,15 @@
      858.891
     ],
     [
-     658.904,
+     668.102,
      858.882
     ],
     [
-     658.906,
+     668.103,
      870.883
     ],
     [
-     413.176,
+     413.175,
      870.898
     ]
    ],
@@ -10772,11 +10772,11 @@
      "index": 0,
      "points": [
       [
-       167.471,
+       158.274,
        870.898
       ],
       [
-       167.471,
+       158.274,
        858.898
       ]
      ],
@@ -10786,7 +10786,7 @@
      "index": 1,
      "points": [
       [
-       167.471,
+       158.274,
        858.898
       ],
       [
@@ -10794,7 +10794,7 @@
        858.891
       ]
      ],
-     "lengthMm": 245.7167204680332
+     "lengthMm": 254.91438666322105
     },
     {
      "index": 2,
@@ -10804,53 +10804,53 @@
        858.891
       ],
       [
-       658.904,
+       668.102,
        858.882
       ]
      ],
-     "lengthMm": 245.71620677101498
+     "lengthMm": 254.91385373469114
     },
     {
      "index": 3,
      "points": [
       [
-       658.904,
+       668.102,
        858.882
       ],
       [
-       658.906,
+       668.103,
        870.883
       ]
      ],
-     "lengthMm": 12.000427081122956
+     "lengthMm": 12.000427087309813
     },
     {
      "index": 4,
      "points": [
       [
-       658.906,
+       668.103,
        870.883
       ],
       [
-       413.176,
+       413.175,
        870.898
       ]
      ],
-     "lengthMm": 245.72992555802801
+     "lengthMm": 254.92808602008148
     },
     {
      "index": 5,
      "points": [
       [
-       413.176,
+       413.175,
        870.898
       ],
       [
-       167.471,
+       158.274,
        870.898
       ]
      ],
-     "lengthMm": 245.70439725096637
+     "lengthMm": 254.90160217109502
     }
    ],
    "internal": [],
@@ -10859,11 +10859,11 @@
    "grainLine": [
     [
      413.192,
-     861.141
+     861.136
     ],
     [
      413.185,
-     868.638
+     868.644
     ]
    ],
    "grainAngleDeg": 0.0
@@ -11799,7 +11799,7 @@
   {
    "check": "1:1 DXF = the geometry measured in this pack",
    "result": "PASS",
-   "detail": "DXF written from the measured pattern (ORIG-R2); worst deviation 0.0014 mm",
+   "detail": "DXF written from the measured pattern (ORIG-R2); worst deviation 0.0015 mm",
    "type": "DIGITAL"
   },
   {
@@ -11815,33 +11815,75 @@
    "type": "DIGITAL"
   },
   {
-   "check": "CHG-04: chest / waistband-seam / shoulder widths follow the website ratios",
+   "check": "CHG-04: chest / waistband-seam / shoulder widths follow the website ratios (B03, B09 superseded by CHG-05 — chest checked)",
    "result": "PASS",
-   "detail": "B01 51.0 → 57.94 cm (×1.1361; website chest girth ×1.1362) · B03 49.16 → 53.38 cm (×1.0858; website ×1.0860) · B09 50.64 → 52.46 cm (×1.0359; website shoulder ×1.0306)",
+   "detail": "B01 51.0 → 57.96 cm (×1.1365; website chest girth ×1.1362) · B03 49.16 → 54.39 cm (×1.1064; website ×1.0860) · B09 50.64 → 51.0 cm (×1.0071; website shoulder ×1.0306)",
    "type": "DIGITAL"
   },
   {
-   "check": "CHG-04: lengths, heights, closure, pocket size and sleeve length unchanged",
+   "check": "CHG-04: lengths, heights, closure, pocket size and sleeve length unchanged (CHG-05 POMs excluded, checked below)",
    "result": "PASS",
-   "detail": "26 POMs vs ORIG-BASE-01, max |Δ| 0.12 cm: B17 +0.12, S03 +0.08",
+   "detail": "16 POMs vs ORIG-BASE-01, max |Δ| 0.06 cm: B17 +0.06",
+   "type": "DIGITAL"
+  },
+  {
+   "check": "CHG-05 #1: across shoulder SP–SP (back) = 51.00 cm",
+   "result": "PASS",
+   "detail": "B09 51.000 cm (owner 51.00); each SP slid 7.85 mm along its shoulder line; back − front shoulder ease 3.51 mm kept",
+   "type": "DIGITAL"
+  },
+  {
+   "check": "CHG-05 #2: sleeve cap peak → cuff seam = 55.50 cm (L and R)",
+   "result": "PASS",
+   "detail": "S02 L 55.500 / R 55.500 cm (owner 55.5); cap y × 1.0677, cuff seam lowered 15.66 mm; cuff width 29.95 cm unchanged",
+   "type": "DIGITAL"
+  },
+  {
+   "check": "CHG-05 #5: back hem width (waistband seam) = 55.50 cm",
+   "result": "PASS",
+   "detail": "back hem corner to corner 55.500 cm (owner 55.5); side seam blended to 0 at the underarm",
+   "type": "DIGITAL"
+  },
+  {
+   "check": "CHG-05 #3/#4: chest patch centre 20.00 cm below the front HPS (ART-03 YO, ART-04 flag)",
+   "result": "PASS",
+   "detail": "ART-03-LEFT_CHEST 20.00 cm below HPS, 10.48 cm from CF; ART-04-RIGHT_CHEST 20.00 cm below HPS, 10.21 cm from CF",
+   "type": "DIGITAL"
+  },
+  {
+   "check": "CHG-05: cap − armhole kept on every armhole seam (R2 values)",
+   "result": "PASS",
+   "detail": "FRONT_R↔SLEEVE_R -2.99 mm; BACK↔SLEEVE_R -0.36 mm; FRONT_L↔SLEEVE_L -2.99 mm; BACK↔SLEEVE_L -0.36 mm",
+   "type": "DIGITAL"
+  },
+  {
+   "check": "CHG-05: production waistband rib — gentle gathering",
+   "result": "PASS",
+   "detail": "87.0 cm rib on 102.25 cm body edge: ratio 0.8508, contraction 14.9 %; owner's 66 cm → 35.5 % (not adopted)",
+   "type": "DIGITAL"
+  },
+  {
+   "check": "CHG-05: front tabs = rib visible height",
+   "result": "PASS",
+   "detail": "tabs 5.26 × 5.50 cm",
    "type": "DIGITAL"
   },
   {
    "check": "DXF unit / scale",
    "result": "PASS",
-   "detail": "AAMA header 'UNITS: METRIC', $INSUNITS 4 (mm); back width in the DXF 582.94 mm ⇒ 1 drawing unit = 1 mm",
+   "detail": "AAMA header 'UNITS: METRIC', $INSUNITS 4 (mm); back width in the DXF 586.92 mm ⇒ 1 drawing unit = 1 mm",
    "type": "DIGITAL"
   },
   {
    "check": "POMs = the earlier independent analysis of the purchased pattern",
    "result": "PASS",
-   "detail": "16 POMs compared with pattern-vs-jacketek-measurements (source rounding 0.1 cm); differences: none",
+   "detail": "9 POMs compared with pattern-vs-jacketek-measurements (source rounding 0.1 cm); differences: none",
    "type": "DIGITAL"
   },
   {
    "check": "JACKETEK development size chart",
    "result": "NOT APPLIED (REFERENCE ONLY)",
-   "detail": "owner decision 2026-10-28: the original pattern is the ORIGINAL BASE SIZE; chart M (B01 62 / B03 62 / B06 68 / B09 59.5 / S02-E 60.4 cm) shown only as a reference — original B01 57.94, B03 53.38, B06 66.60, B09 52.46, S02-E 59.29 cm. Grading = separate decision",
+   "detail": "owner decision 2026-10-28: the original pattern is the ORIGINAL BASE SIZE; chart M (B01 62 / B03 62 / B06 68 / B09 59.5 / S02-E 60.4 cm) shown only as a reference — original B01 57.96, B03 54.39, B06 66.01, B09 51.00, S02-E 61.00 cm. Grading = separate decision",
    "type": "DIGITAL"
   },
   {
@@ -11859,7 +11901,7 @@
   {
    "check": "Independent edge-length check (shoulder, side, underarm)",
    "result": "PASS",
-   "detail": "shoulder seam: JKT_FRONT_L_M↔JKT_BACK_M Δ -3.51 mm; side seam: JKT_FRONT_L_M↔JKT_BACK_M Δ -0.08 mm; side seam: JKT_BACK_M↔JKT_FRONT_R_M Δ 0.08 mm; shoulder seam: JKT_BACK_M↔JKT_FRONT_R_M Δ 3.51 mm; sleeve underarm seam: JKT_SLEEVE_R_M↔JKT_SLEEVE_R_M Δ 0.15 mm; sleeve underarm seam: JKT_SLEEVE_L_M↔JKT_SLEEVE_L_M Δ 0.15 mm; CHG-04 rule: change vs purchased ≤ 1.0 mm (purchased -3.16, -0.01, +0.01, +3.16, +0.13, +0.13 mm)",
+   "detail": "shoulder seam: JKT_FRONT_L_M↔JKT_BACK_M Δ -3.51 mm; side seam: JKT_FRONT_L_M↔JKT_BACK_M Δ 0.48 mm; side seam: JKT_BACK_M↔JKT_FRONT_R_M Δ -0.48 mm; shoulder seam: JKT_BACK_M↔JKT_FRONT_R_M Δ 3.51 mm; sleeve underarm seam: JKT_SLEEVE_R_M↔JKT_SLEEVE_R_M Δ 0.14 mm; sleeve underarm seam: JKT_SLEEVE_L_M↔JKT_SLEEVE_L_M Δ 0.14 mm; CHG-04 rule: change vs purchased ≤ 1.0 mm (purchased -3.16, -0.01, +0.01, +3.16, +0.13, +0.13 mm)",
    "type": "DIGITAL"
   },
   {
@@ -11883,7 +11925,7 @@
   {
    "check": "Mirrored L/R pieces are true mirrors",
    "result": "PASS",
-   "detail": "19 L/R pairs, worst edge difference 0.0 mm; back half-mirror deviation 0.03 mm",
+   "detail": "19 L/R pairs, worst edge difference 0.0 mm; back half-mirror deviation 0.032 mm",
    "type": "DIGITAL"
   },
   {
@@ -11901,7 +11943,7 @@
   {
    "check": "Armhole ↔ sleeve-cap notches line up (body notches trued to the purchased cap, CHG-04)",
    "result": "PASS",
-   "detail": "JKT_FRONT_L_M↔JKT_SLEEVE_L_M: body [130.2] / cap [128.7] mm from the underarm; JKT_BACK_M↔JKT_SLEEVE_L_M: body [138.8, 150.3] / cap [138.6, 150.1] mm from the underarm",
+   "detail": "JKT_FRONT_L_M↔JKT_SLEEVE_L_M: body [131.8] / cap [130.3] mm from the underarm; JKT_BACK_M↔JKT_SLEEVE_L_M: body [140.4, 152.1] / cap [140.2, 151.9] mm from the underarm",
    "type": "DIGITAL"
   },
   {
@@ -11941,11 +11983,11 @@
    "kind": "shoulder seam",
    "a": "JKT_FRONT_L_M",
    "b": "JKT_BACK_M",
-   "aCloMm": 168.28,
-   "bCloMm": 219.33,
-   "diffCloMm": -51.05,
-   "diffV01Mm": -3.52,
-   "changeMm": -47.53
+   "aCloMm": 168.29,
+   "bCloMm": 222.29,
+   "diffCloMm": -54.0,
+   "diffV01Mm": -3.51,
+   "changeMm": -50.49
   },
   {
    "group": "Sewing_84058",
@@ -11953,10 +11995,10 @@
    "a": "JKT_FRONT_L_M",
    "b": "JKT_BACK_M",
    "aCloMm": 329.4,
-   "bCloMm": 329.4,
-   "diffCloMm": -0.0,
-   "diffV01Mm": -0.07,
-   "changeMm": 0.07
+   "bCloMm": 336.89,
+   "diffCloMm": -7.49,
+   "diffV01Mm": 0.49,
+   "changeMm": -7.98
   },
   {
    "group": "Sewing_84085",
@@ -11966,18 +12008,18 @@
    "aCloMm": 329.4,
    "bCloMm": 333.44,
    "diffCloMm": -4.04,
-   "diffV01Mm": 0.07,
-   "changeMm": -4.11
+   "diffV01Mm": -0.49,
+   "changeMm": -3.55
   },
   {
    "group": "Sewing_84094",
    "kind": "shoulder seam",
    "a": "JKT_BACK_M",
    "b": "JKT_FRONT_R_M",
-   "aCloMm": 171.45,
-   "bCloMm": 180.71,
-   "diffCloMm": -9.26,
-   "diffV01Mm": 3.52,
+   "aCloMm": 171.44,
+   "bCloMm": 180.72,
+   "diffCloMm": -9.27,
+   "diffV01Mm": 3.51,
    "changeMm": -12.78
   },
   {
@@ -11987,8 +12029,8 @@
    "b": "JKT_SLEEVE_R_M",
    "aCloMm": 447.77,
    "bCloMm": 447.64,
-   "diffCloMm": 0.14,
-   "diffV01Mm": 0.15,
+   "diffCloMm": 0.13,
+   "diffV01Mm": 0.14,
    "changeMm": -0.01
   },
   {
@@ -11997,21 +12039,21 @@
    "a": "JKT_FRONT_R_M",
    "b": "JKT_SLEEVE_R_M",
    "aCloMm": 232.54,
-   "bCloMm": 235.94,
-   "diffCloMm": -3.41,
+   "bCloMm": 241.64,
+   "diffCloMm": -9.1,
    "diffV01Mm": 2.97,
-   "changeMm": -6.38
+   "changeMm": -12.07
   },
   {
    "group": "Sewing_85487",
    "kind": "armhole seam",
    "a": "JKT_BACK_M",
    "b": "JKT_SLEEVE_R_M",
-   "aCloMm": 268.81,
-   "bCloMm": 278.52,
-   "diffCloMm": -9.71,
+   "aCloMm": 268.82,
+   "bCloMm": 272.83,
+   "diffCloMm": -4.01,
    "diffV01Mm": 0.38,
-   "changeMm": -10.09
+   "changeMm": -4.39
   },
   {
    "group": "Sewing_420488",
@@ -12042,8 +12084,8 @@
    "b": "JKT_SLEEVE_L_M",
    "aCloMm": 447.77,
    "bCloMm": 447.64,
-   "diffCloMm": 0.14,
-   "diffV01Mm": 0.15,
+   "diffCloMm": 0.13,
+   "diffV01Mm": 0.14,
    "changeMm": -0.01
   },
   {
@@ -12052,21 +12094,21 @@
    "a": "JKT_FRONT_L_M",
    "b": "JKT_SLEEVE_L_M",
    "aCloMm": 249.0,
-   "bCloMm": 254.11,
-   "diffCloMm": -5.1,
+   "bCloMm": 260.88,
+   "diffCloMm": -11.87,
    "diffV01Mm": 2.97,
-   "changeMm": -8.07
+   "changeMm": -14.84
   },
   {
    "group": "Sewing_2966821",
    "kind": "armhole seam",
    "a": "JKT_BACK_M",
    "b": "JKT_SLEEVE_L_M",
-   "aCloMm": 255.69,
-   "bCloMm": 260.36,
-   "diffCloMm": -4.67,
+   "aCloMm": 248.2,
+   "bCloMm": 253.59,
+   "diffCloMm": -5.4,
    "diffV01Mm": 0.38,
-   "changeMm": -5.05
+   "changeMm": -5.78
   },
   {
    "group": "Sewing_3509934",
@@ -12361,9 +12403,9 @@
    "b": "JKT_COLLAR_RIB_FRONT_L_S2_M",
    "aCloMm": 121.27,
    "bCloMm": 121.27,
-   "diffCloMm": 0.0,
+   "diffCloMm": -0.0,
    "diffV01Mm": 0.0,
-   "changeMm": 0.0
+   "changeMm": -0.0
   },
   {
    "group": "Sewing_3517433",
@@ -12504,9 +12546,9 @@
    "b": "JKT_COLLAR_RIB_FRONT_L_S4_M",
    "aCloMm": 127.99,
    "bCloMm": 127.99,
-   "diffCloMm": 0.0,
+   "diffCloMm": -0.0,
    "diffV01Mm": 0.0,
-   "changeMm": 0.0
+   "changeMm": -0.0
   },
   {
    "group": "Sewing_3522146",
@@ -12514,10 +12556,10 @@
    "a": "JKT_COLLAR_RIB_BACK_S1_M",
    "b": "JKT_BACK_M",
    "aCloMm": 168.44,
-   "bCloMm": 171.76,
-   "diffCloMm": -3.32,
+   "bCloMm": 168.8,
+   "diffCloMm": -0.35,
    "diffV01Mm": -39.07,
-   "changeMm": 35.75
+   "changeMm": 38.72
   },
   {
    "group": "Sewing_3522155",
@@ -12692,8 +12734,8 @@
    "aCloMm": 12.0,
    "bCloMm": 12.0,
    "diffCloMm": 0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": 0.0
+   "diffV01Mm": -1.0,
+   "changeMm": 1.0
   },
   {
    "group": "Sewing_3523830",
@@ -12703,8 +12745,8 @@
    "aCloMm": 12.0,
    "bCloMm": 12.0,
    "diffCloMm": 0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": 0.0
+   "diffV01Mm": -1.0,
+   "changeMm": 1.0
   },
   {
    "group": "Sewing_3523839",
@@ -12713,9 +12755,9 @@
    "b": "JKT_WB_RIB_FRONT_R_S3_M",
    "aCloMm": 12.0,
    "bCloMm": 12.0,
-   "diffCloMm": -0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": -0.0
+   "diffCloMm": 0.0,
+   "diffV01Mm": -1.0,
+   "changeMm": 1.0
   },
   {
    "group": "Sewing_3523848",
@@ -12725,8 +12767,8 @@
    "aCloMm": 12.0,
    "bCloMm": 12.0,
    "diffCloMm": 0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": 0.0
+   "diffV01Mm": -1.0,
+   "changeMm": 1.0
   },
   {
    "group": "Sewing_3523857",
@@ -12736,8 +12778,8 @@
    "aCloMm": 12.0,
    "bCloMm": 12.0,
    "diffCloMm": 0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": 0.0
+   "diffV01Mm": -1.0,
+   "changeMm": 1.0
   },
   {
    "group": "Sewing_3523866",
@@ -12791,8 +12833,8 @@
    "aCloMm": 12.0,
    "bCloMm": 12.0,
    "diffCloMm": -0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": -0.0
+   "diffV01Mm": 1.0,
+   "changeMm": -1.0
   },
   {
    "group": "Sewing_3524383",
@@ -12802,8 +12844,8 @@
    "aCloMm": 12.0,
    "bCloMm": 12.0,
    "diffCloMm": -0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": -0.0
+   "diffV01Mm": 1.0,
+   "changeMm": -1.0
   },
   {
    "group": "Sewing_3524393",
@@ -12823,9 +12865,9 @@
    "b": "JKT_WB_FRONT_TAB_L_M",
    "aCloMm": 12.0,
    "bCloMm": 12.0,
-   "diffCloMm": 0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": 0.0
+   "diffCloMm": -0.0,
+   "diffV01Mm": 1.0,
+   "changeMm": -1.0
   },
   {
    "group": "Sewing_3524488",
@@ -12846,8 +12888,8 @@
    "aCloMm": 12.0,
    "bCloMm": 12.0,
    "diffCloMm": -0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": -0.0
+   "diffV01Mm": 1.0,
+   "changeMm": -1.0
   },
   {
    "group": "Sewing_3524583",
@@ -12868,8 +12910,8 @@
    "aCloMm": 12.0,
    "bCloMm": 12.0,
    "diffCloMm": -0.0,
-   "diffV01Mm": 0.0,
-   "changeMm": -0.0
+   "diffV01Mm": 1.0,
+   "changeMm": -1.0
   },
   {
    "group": "Sewing_3524678",
@@ -12901,8 +12943,8 @@
    "aCloMm": 225.76,
    "bCloMm": 245.75,
    "diffCloMm": -19.99,
-   "diffV01Mm": -21.76,
-   "changeMm": 1.77
+   "diffV01Mm": -22.57,
+   "changeMm": 2.58
   },
   {
    "group": "Sewing_3528549",
@@ -12912,8 +12954,8 @@
    "aCloMm": 225.76,
    "bCloMm": 245.75,
    "diffCloMm": -19.99,
-   "diffV01Mm": -21.76,
-   "changeMm": 1.77
+   "diffV01Mm": -22.57,
+   "changeMm": 2.58
   },
   {
    "group": "Sewing_3528558",
@@ -13117,12 +13159,12 @@
  "rebase": {
   "JKT_BACK_M": {
    "offsetMm": [
-    35.7034,
+    37.6944,
     0.0005
    ],
-   "cornerSnapMm": 68.161,
-   "maxEdgeLengthChangeMm": 42.16,
-   "perimeterChangeMm": -80.34,
+   "cornerSnapMm": 70.152,
+   "maxEdgeLengthChangeMm": 52.97,
+   "perimeterChangeMm": -88.25,
    "cloInternalShapes": 0,
    "engineeringInternalShapes": 0
   },
@@ -13408,7 +13450,7 @@
    ],
    "cornerSnapMm": 30.826,
    "maxEdgeLengthChangeMm": 20.53,
-   "perimeterChangeMm": -39.65,
+   "perimeterChangeMm": -34.97,
    "cloInternalShapes": 23,
    "engineeringInternalShapes": 7
   },
@@ -13419,7 +13461,7 @@
    ],
    "cornerSnapMm": 33.793,
    "maxEdgeLengthChangeMm": 1692.65,
-   "perimeterChangeMm": 1673.0,
+   "perimeterChangeMm": 1677.68,
    "cloInternalShapes": 8,
    "engineeringInternalShapes": 7
   },
@@ -13448,99 +13490,99 @@
   "JKT_SLEEVE_L_M": {
    "offsetMm": [
     10.0484,
-    0.0005
+    15.6575
    ],
-   "cornerSnapMm": 20.98,
-   "maxEdgeLengthChangeMm": 16.87,
-   "perimeterChangeMm": -33.82,
+   "cornerSnapMm": 26.179,
+   "maxEdgeLengthChangeMm": 26.0,
+   "perimeterChangeMm": -69.96,
    "cloInternalShapes": 0,
    "engineeringInternalShapes": 0
   },
   "JKT_SLEEVE_R_M": {
    "offsetMm": [
     10.9314,
-    0.0
+    15.657
    ],
-   "cornerSnapMm": 20.98,
-   "maxEdgeLengthChangeMm": 20.62,
-   "perimeterChangeMm": -33.82,
+   "cornerSnapMm": 26.178,
+   "maxEdgeLengthChangeMm": 18.09,
+   "perimeterChangeMm": -69.96,
    "cloInternalShapes": 0,
    "engineeringInternalShapes": 0
   },
   "JKT_WB_FRONT_TAB_L_M": {
    "offsetMm": [
     0.0004,
-    -0.0002
+    -5.0012
    ],
-   "cornerSnapMm": 2.569,
-   "maxEdgeLengthChangeMm": 2.57,
-   "perimeterChangeMm": -5.14,
+   "cornerSnapMm": 5.622,
+   "maxEdgeLengthChangeMm": 5.0,
+   "perimeterChangeMm": 4.86,
    "cloInternalShapes": 9,
    "engineeringInternalShapes": 3
   },
   "JKT_WB_FRONT_TAB_R_M": {
    "offsetMm": [
     2.5691,
-    0.0001
+    -5.0009
    ],
-   "cornerSnapMm": 2.569,
-   "maxEdgeLengthChangeMm": 2.57,
-   "perimeterChangeMm": -5.14,
+   "cornerSnapMm": 5.622,
+   "maxEdgeLengthChangeMm": 5.0,
+   "perimeterChangeMm": 4.86,
    "cloInternalShapes": 3,
    "engineeringInternalShapes": 3
   },
   "JKT_WB_RIB_BACK_S1_M": {
    "offsetMm": [
-    19.9623,
+    29.1593,
     -0.0002
    ],
-   "cornerSnapMm": 39.925,
-   "maxEdgeLengthChangeMm": 19.96,
-   "perimeterChangeMm": -79.85,
+   "cornerSnapMm": 58.319,
+   "maxEdgeLengthChangeMm": 29.16,
+   "perimeterChangeMm": -116.64,
    "cloInternalShapes": 0,
    "engineeringInternalShapes": 0
   },
   "JKT_WB_RIB_BACK_S2_M": {
    "offsetMm": [
-    19.9623,
+    29.1593,
     0.0003
    ],
-   "cornerSnapMm": 39.924,
-   "maxEdgeLengthChangeMm": 19.98,
-   "perimeterChangeMm": -79.85,
+   "cornerSnapMm": 58.319,
+   "maxEdgeLengthChangeMm": 29.19,
+   "perimeterChangeMm": -116.64,
    "cloInternalShapes": 0,
    "engineeringInternalShapes": 0
   },
   "JKT_WB_RIB_BACK_S3_M": {
    "offsetMm": [
-    19.9622,
+    29.1592,
     -0.0003
    ],
-   "cornerSnapMm": 39.924,
-   "maxEdgeLengthChangeMm": 19.98,
-   "perimeterChangeMm": -79.85,
+   "cornerSnapMm": 58.319,
+   "maxEdgeLengthChangeMm": 29.19,
+   "perimeterChangeMm": -116.64,
    "cloInternalShapes": 0,
    "engineeringInternalShapes": 0
   },
   "JKT_WB_RIB_BACK_S4_M": {
    "offsetMm": [
-    19.9617,
+    29.1597,
     -0.0004
    ],
-   "cornerSnapMm": 39.923,
-   "maxEdgeLengthChangeMm": 19.96,
-   "perimeterChangeMm": -79.85,
+   "cornerSnapMm": 58.319,
+   "maxEdgeLengthChangeMm": 29.16,
+   "perimeterChangeMm": -116.64,
    "cloInternalShapes": 0,
    "engineeringInternalShapes": 0
   },
   "JKT_WB_RIB_BACK_S5_M": {
    "offsetMm": [
-    19.9622,
+    29.1592,
     0.0002
    ],
-   "cornerSnapMm": 39.924,
-   "maxEdgeLengthChangeMm": 19.96,
-   "perimeterChangeMm": -79.85,
+   "cornerSnapMm": 58.318,
+   "maxEdgeLengthChangeMm": 29.16,
+   "perimeterChangeMm": -116.64,
    "cloInternalShapes": 0,
    "engineeringInternalShapes": 0
   },
@@ -13664,10 +13706,10 @@
    "materialStatus": "DESIGN_INTENT",
    "qty": 1,
    "mirrorOf": null,
-   "widthCm": 58.29,
+   "widthCm": 58.69,
    "heightCm": 63.21,
-   "perimeterCm": 231.77,
-   "areaCm2": 3187.0,
+   "perimeterCm": 232.56,
+   "areaCm2": 3202.3,
    "grainDeg": 0.0,
    "notches": 4,
    "internalLines": 0,
@@ -13683,7 +13725,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_31",
    "sourceCloId": "LmYUL5",
-   "dxfPerimeterCm": 231.77,
+   "dxfPerimeterCm": 232.56,
    "productionUse": "Cut piece"
   },
   {
@@ -14369,8 +14411,8 @@
    "mirrorOf": "JKT_FRONT_R_M",
    "widthCm": 30.96,
    "heightCm": 62.81,
-   "perimeterCm": 175.23,
-   "areaCm2": 1621.0,
+   "perimeterCm": 174.76,
+   "areaCm2": 1612.1,
    "grainDeg": 360.0,
    "notches": 1,
    "internalLines": 7,
@@ -14387,7 +14429,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_29",
    "sourceCloId": "xZArDs",
-   "dxfPerimeterCm": 175.23,
+   "dxfPerimeterCm": 174.76,
    "productionUse": "Cut piece"
   },
   {
@@ -14400,8 +14442,8 @@
    "mirrorOf": "JKT_FRONT_L_M",
    "widthCm": 30.96,
    "heightCm": 62.81,
-   "perimeterCm": 175.23,
-   "areaCm2": 1621.0,
+   "perimeterCm": 174.76,
+   "areaCm2": 1612.1,
    "grainDeg": 0.0,
    "notches": 1,
    "internalLines": 7,
@@ -14418,7 +14460,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_30",
    "sourceCloId": "UcF2ut",
-   "dxfPerimeterCm": 175.23,
+   "dxfPerimeterCm": 174.76,
    "productionUse": "Cut piece"
   },
   {
@@ -14482,9 +14524,9 @@
    "qty": 1,
    "mirrorOf": "JKT_SLEEVE_R_M",
    "widthCm": 49.17,
-   "heightCm": 53.34,
-   "perimeterCm": 173.05,
-   "areaCm2": 1992.7,
+   "heightCm": 55.55,
+   "perimeterCm": 176.66,
+   "areaCm2": 2072.2,
    "grainDeg": 0.0,
    "notches": 4,
    "internalLines": 0,
@@ -14498,7 +14540,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_11",
    "sourceCloId": "kGO07f",
-   "dxfPerimeterCm": 173.05,
+   "dxfPerimeterCm": 176.66,
    "productionUse": "Cut piece"
   },
   {
@@ -14510,9 +14552,9 @@
    "qty": 1,
    "mirrorOf": "JKT_SLEEVE_L_M",
    "widthCm": 49.17,
-   "heightCm": 53.34,
-   "perimeterCm": 173.05,
-   "areaCm2": 1992.7,
+   "heightCm": 55.55,
+   "perimeterCm": 176.66,
+   "areaCm2": 2072.2,
    "grainDeg": 0.0,
    "notches": 4,
    "internalLines": 0,
@@ -14526,7 +14568,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_16",
    "sourceCloId": "uiMDUC",
-   "dxfPerimeterCm": 173.05,
+   "dxfPerimeterCm": 176.66,
    "productionUse": "Cut piece"
   },
   {
@@ -14538,9 +14580,9 @@
    "qty": 1,
    "mirrorOf": "JKT_WB_FRONT_TAB_R_M",
    "widthCm": 5.26,
-   "heightCm": 6.0,
-   "perimeterCm": 22.51,
-   "areaCm2": 31.5,
+   "heightCm": 5.5,
+   "perimeterCm": 21.51,
+   "areaCm2": 28.9,
    "grainDeg": 360.0,
    "notches": 0,
    "internalLines": 3,
@@ -14552,7 +14594,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_18",
    "sourceCloId": "A9UqGH",
-   "dxfPerimeterCm": 22.51,
+   "dxfPerimeterCm": 21.51,
    "productionUse": "Cut piece"
   },
   {
@@ -14564,9 +14606,9 @@
    "qty": 1,
    "mirrorOf": "JKT_WB_FRONT_TAB_L_M",
    "widthCm": 5.26,
-   "heightCm": 6.0,
-   "perimeterCm": 22.51,
-   "areaCm2": 31.5,
+   "heightCm": 5.5,
+   "perimeterCm": 21.51,
+   "areaCm2": 28.9,
    "grainDeg": 0.0,
    "notches": 0,
    "internalLines": 3,
@@ -14578,7 +14620,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_24",
    "sourceCloId": "U2e0k7",
-   "dxfPerimeterCm": 22.51,
+   "dxfPerimeterCm": 21.51,
    "productionUse": "Cut piece"
   },
   {
@@ -14589,10 +14631,10 @@
    "materialStatus": "DESIGN_INTENT",
    "qty": 1,
    "mirrorOf": null,
-   "widthCm": 49.14,
+   "widthCm": 50.98,
    "heightCm": 1.2,
-   "perimeterCm": 100.69,
-   "areaCm2": 59.0,
+   "perimeterCm": 104.37,
+   "areaCm2": 61.2,
    "grainDeg": 0.0,
    "notches": 0,
    "internalLines": 0,
@@ -14605,7 +14647,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_23",
    "sourceCloId": "TAI0uM",
-   "dxfPerimeterCm": 100.69,
+   "dxfPerimeterCm": 104.37,
    "productionUse": "CLO simulation strip — replaced by one knitted rib per section in production"
   },
   {
@@ -14616,10 +14658,10 @@
    "materialStatus": "DESIGN_INTENT",
    "qty": 1,
    "mirrorOf": null,
-   "widthCm": 49.14,
+   "widthCm": 50.98,
    "heightCm": 1.2,
-   "perimeterCm": 100.69,
-   "areaCm2": 59.0,
+   "perimeterCm": 104.37,
+   "areaCm2": 61.2,
    "grainDeg": 0.0,
    "notches": 0,
    "internalLines": 0,
@@ -14631,7 +14673,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_34",
    "sourceCloId": "1BzMFD",
-   "dxfPerimeterCm": 100.69,
+   "dxfPerimeterCm": 104.37,
    "productionUse": "CLO simulation strip — replaced by one knitted rib per section in production"
   },
   {
@@ -14642,10 +14684,10 @@
    "materialStatus": "DESIGN_INTENT",
    "qty": 1,
    "mirrorOf": null,
-   "widthCm": 49.14,
+   "widthCm": 50.98,
    "heightCm": 1.28,
-   "perimeterCm": 100.69,
-   "areaCm2": 61.0,
+   "perimeterCm": 104.37,
+   "areaCm2": 63.3,
    "grainDeg": 0.0,
    "notches": 0,
    "internalLines": 0,
@@ -14657,7 +14699,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo",
    "sourceCloId": "E9Tie5",
-   "dxfPerimeterCm": 100.69,
+   "dxfPerimeterCm": 104.37,
    "productionUse": "CLO simulation strip — replaced by one knitted rib per section in production"
   },
   {
@@ -14668,10 +14710,10 @@
    "materialStatus": "DESIGN_INTENT",
    "qty": 1,
    "mirrorOf": null,
-   "widthCm": 49.14,
+   "widthCm": 50.98,
    "heightCm": 1.2,
-   "perimeterCm": 100.69,
-   "areaCm2": 57.0,
+   "perimeterCm": 104.37,
+   "areaCm2": 59.1,
    "grainDeg": 0.0,
    "notches": 0,
    "internalLines": 0,
@@ -14683,7 +14725,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_49",
    "sourceCloId": "WKcvSk",
-   "dxfPerimeterCm": 100.69,
+   "dxfPerimeterCm": 104.37,
    "productionUse": "CLO simulation strip — replaced by one knitted rib per section in production"
   },
   {
@@ -14694,10 +14736,10 @@
    "materialStatus": "DESIGN_INTENT",
    "qty": 1,
    "mirrorOf": null,
-   "widthCm": 49.14,
+   "widthCm": 50.98,
    "heightCm": 1.2,
-   "perimeterCm": 100.69,
-   "areaCm2": 59.0,
+   "perimeterCm": 104.37,
+   "areaCm2": 61.2,
    "grainDeg": 0.0,
    "notches": 0,
    "internalLines": 0,
@@ -14709,7 +14751,7 @@
    "seamAllowance": "MISSING — net (sew line)",
    "sourcePiece": "varsitytoshitimo_14",
    "sourceCloId": "T8Yzmq",
-   "dxfPerimeterCm": 100.69,
+   "dxfPerimeterCm": 104.37,
    "productionUse": "CLO simulation strip — replaced by one knitted rib per section in production"
   },
   {
@@ -14990,7 +15032,7 @@
    "piece": "JKT_BACK_M",
    "edge": 0,
    "cloLineId": "YpRnjM",
-   "lengthCm": 26.75,
+   "lengthCm": 27.75,
    "sourceLengthCm": 24.58,
    "joins": "waistband seam",
    "seamClass": "WB",
@@ -15000,7 +15042,7 @@
    "piece": "JKT_BACK_M",
    "edge": 1,
    "cloLineId": "kEZFuh",
-   "lengthCm": 33.06,
+   "lengthCm": 33.0,
    "sourceLengthCm": 32.94,
    "joins": "side seam",
    "seamClass": "SS",
@@ -15010,7 +15052,7 @@
    "piece": "JKT_BACK_M",
    "edge": 2,
    "cloLineId": "uLGWU4",
-   "lengthCm": 27.76,
+   "lengthCm": 28.0,
    "sourceLengthCm": 26.88,
    "joins": "armhole seam",
    "seamClass": "AB",
@@ -15020,7 +15062,7 @@
    "piece": "JKT_BACK_M",
    "edge": 3,
    "cloLineId": "BJbCII",
-   "lengthCm": 17.72,
+   "lengthCm": 16.93,
    "sourceLengthCm": 17.14,
    "joins": "shoulder seam",
    "seamClass": "SH",
@@ -15050,7 +15092,7 @@
    "piece": "JKT_BACK_M",
    "edge": 6,
    "cloLineId": "0n4Dvt",
-   "lengthCm": 17.72,
+   "lengthCm": 16.93,
    "sourceLengthCm": 17.14,
    "joins": "shoulder seam",
    "seamClass": "SH",
@@ -15060,7 +15102,7 @@
    "piece": "JKT_BACK_M",
    "edge": 7,
    "cloLineId": "4CoXky",
-   "lengthCm": 27.76,
+   "lengthCm": 28.0,
    "sourceLengthCm": 26.88,
    "joins": "armhole seam",
    "seamClass": "AB",
@@ -15070,7 +15112,7 @@
    "piece": "JKT_BACK_M",
    "edge": 8,
    "cloLineId": "lTPVOQ",
-   "lengthCm": 33.06,
+   "lengthCm": 33.0,
    "sourceLengthCm": 32.94,
    "joins": "side seam",
    "seamClass": "SS",
@@ -15080,7 +15122,7 @@
    "piece": "JKT_BACK_M",
    "edge": 9,
    "cloLineId": "JBRn6s",
-   "lengthCm": 26.75,
+   "lengthCm": 27.75,
    "sourceLengthCm": 24.58,
    "joins": "waistband seam",
    "seamClass": "WB",
@@ -16100,7 +16142,7 @@
    "piece": "JKT_FRONT_L_M",
    "edge": 1,
    "cloLineId": "poe4iL",
-   "lengthCm": 25.95,
+   "lengthCm": 26.27,
    "sourceLengthCm": 24.9,
    "joins": "armhole seam",
    "seamClass": "AB",
@@ -16110,7 +16152,7 @@
    "piece": "JKT_FRONT_L_M",
    "edge": 2,
    "cloLineId": "F8ARKP",
-   "lengthCm": 17.37,
+   "lengthCm": 16.58,
    "sourceLengthCm": 16.83,
    "joins": "shoulder seam",
    "seamClass": "SH",
@@ -16180,7 +16222,7 @@
    "piece": "JKT_FRONT_R_M",
    "edge": 1,
    "cloLineId": "djj5rY",
-   "lengthCm": 25.95,
+   "lengthCm": 26.27,
    "sourceLengthCm": 24.9,
    "joins": "armhole seam",
    "seamClass": "AB",
@@ -16190,7 +16232,7 @@
    "piece": "JKT_FRONT_R_M",
    "edge": 2,
    "cloLineId": "uyMPd2",
-   "lengthCm": 17.37,
+   "lengthCm": 16.58,
    "sourceLengthCm": 16.83,
    "joins": "shoulder seam",
    "seamClass": "SH",
@@ -16330,7 +16372,7 @@
    "piece": "JKT_SLEEVE_L_M",
    "edge": 0,
    "cloLineId": "kulz8j",
-   "lengthCm": 44.86,
+   "lengthCm": 46.39,
    "sourceLengthCm": 44.78,
    "joins": "sleeve underarm seam",
    "seamClass": "UL",
@@ -16340,7 +16382,7 @@
    "piece": "JKT_SLEEVE_L_M",
    "edge": 1,
    "cloLineId": "ffifg3",
-   "lengthCm": 25.66,
+   "lengthCm": 25.97,
    "sourceLengthCm": 24.73,
    "joins": "armhole seam",
    "seamClass": "AS",
@@ -16350,7 +16392,7 @@
    "piece": "JKT_SLEEVE_L_M",
    "edge": 2,
    "cloLineId": "ImDvAj",
-   "lengthCm": 27.72,
+   "lengthCm": 27.96,
    "sourceLengthCm": 26.71,
    "joins": "armhole seam",
    "seamClass": "AS",
@@ -16360,7 +16402,7 @@
    "piece": "JKT_SLEEVE_L_M",
    "edge": 3,
    "cloLineId": "8w6U7L",
-   "lengthCm": 44.85,
+   "lengthCm": 46.38,
    "sourceLengthCm": 44.76,
    "joins": "sleeve underarm seam",
    "seamClass": "UL",
@@ -16380,7 +16422,7 @@
    "piece": "JKT_SLEEVE_R_M",
    "edge": 0,
    "cloLineId": "RKdTAI",
-   "lengthCm": 44.86,
+   "lengthCm": 46.39,
    "sourceLengthCm": 44.78,
    "joins": "sleeve underarm seam",
    "seamClass": "UL",
@@ -16390,7 +16432,7 @@
    "piece": "JKT_SLEEVE_R_M",
    "edge": 1,
    "cloLineId": "ECHcmK",
-   "lengthCm": 25.66,
+   "lengthCm": 25.97,
    "sourceLengthCm": 24.73,
    "joins": "armhole seam",
    "seamClass": "AS",
@@ -16400,7 +16442,7 @@
    "piece": "JKT_SLEEVE_R_M",
    "edge": 2,
    "cloLineId": "qe0mn5",
-   "lengthCm": 27.72,
+   "lengthCm": 27.96,
    "sourceLengthCm": 26.71,
    "joins": "armhole seam",
    "seamClass": "AS",
@@ -16410,7 +16452,7 @@
    "piece": "JKT_SLEEVE_R_M",
    "edge": 3,
    "cloLineId": "h3OifY",
-   "lengthCm": 44.85,
+   "lengthCm": 46.38,
    "sourceLengthCm": 44.76,
    "joins": "sleeve underarm seam",
    "seamClass": "UL",
@@ -16440,7 +16482,7 @@
    "piece": "JKT_WB_FRONT_TAB_L_M",
    "edge": 1,
    "cloLineId": "HgCAit",
-   "lengthCm": 6.0,
+   "lengthCm": 5.5,
    "sourceLengthCm": 6.0,
    "joins": "free edge",
    "seamClass": "TB",
@@ -16460,7 +16502,7 @@
    "piece": "JKT_WB_FRONT_TAB_L_M",
    "edge": 3,
    "cloLineId": "6x43dl",
-   "lengthCm": 6.0,
+   "lengthCm": 5.5,
    "sourceLengthCm": 6.0,
    "joins": "waistband front tab",
    "seamClass": "TB",
@@ -16480,7 +16522,7 @@
    "piece": "JKT_WB_FRONT_TAB_R_M",
    "edge": 1,
    "cloLineId": "XKeQVV",
-   "lengthCm": 6.0,
+   "lengthCm": 5.5,
    "sourceLengthCm": 6.0,
    "joins": "free edge",
    "seamClass": "TB",
@@ -16500,7 +16542,7 @@
    "piece": "JKT_WB_FRONT_TAB_R_M",
    "edge": 3,
    "cloLineId": "5rCQv4",
-   "lengthCm": 6.0,
+   "lengthCm": 5.5,
    "sourceLengthCm": 6.0,
    "joins": "waistband front tab",
    "seamClass": "TB",
@@ -16510,7 +16552,7 @@
    "piece": "JKT_WB_RIB_BACK_S1_M",
    "edge": 0,
    "cloLineId": "9lNf2B",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16530,7 +16572,7 @@
    "piece": "JKT_WB_RIB_BACK_S1_M",
    "edge": 2,
    "cloLineId": "GvJdXA",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "waistband seam",
    "seamClass": "RB",
@@ -16540,7 +16582,7 @@
    "piece": "JKT_WB_RIB_BACK_S1_M",
    "edge": 3,
    "cloLineId": "bZB2qu",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "waistband seam",
    "seamClass": "RB",
@@ -16560,7 +16602,7 @@
    "piece": "JKT_WB_RIB_BACK_S1_M",
    "edge": 5,
    "cloLineId": "JILuLj",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.57,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16570,7 +16612,7 @@
    "piece": "JKT_WB_RIB_BACK_S2_M",
    "edge": 0,
    "cloLineId": "fbaEcd",
-   "lengthCm": 24.59,
+   "lengthCm": 25.52,
    "sourceLengthCm": 22.6,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16590,7 +16632,7 @@
    "piece": "JKT_WB_RIB_BACK_S2_M",
    "edge": 2,
    "cloLineId": "Y8MtuE",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16600,7 +16642,7 @@
    "piece": "JKT_WB_RIB_BACK_S2_M",
    "edge": 3,
    "cloLineId": "sMYqta",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.57,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16620,7 +16662,7 @@
    "piece": "JKT_WB_RIB_BACK_S2_M",
    "edge": 5,
    "cloLineId": "OFly18",
-   "lengthCm": 24.55,
+   "lengthCm": 25.47,
    "sourceLengthCm": 22.55,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16630,7 +16672,7 @@
    "piece": "JKT_WB_RIB_BACK_S3_M",
    "edge": 0,
    "cloLineId": "4X0Dak",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16650,7 +16692,7 @@
    "piece": "JKT_WB_RIB_BACK_S3_M",
    "edge": 2,
    "cloLineId": "W5zcyb",
-   "lengthCm": 24.59,
+   "lengthCm": 25.52,
    "sourceLengthCm": 22.6,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16660,7 +16702,7 @@
    "piece": "JKT_WB_RIB_BACK_S3_M",
    "edge": 3,
    "cloLineId": "0kfCPt",
-   "lengthCm": 24.55,
+   "lengthCm": 25.47,
    "sourceLengthCm": 22.55,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16680,7 +16722,7 @@
    "piece": "JKT_WB_RIB_BACK_S3_M",
    "edge": 5,
    "cloLineId": "CsKwTb",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.57,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16690,7 +16732,7 @@
    "piece": "JKT_WB_RIB_BACK_S4_M",
    "edge": 0,
    "cloLineId": "fKPEdg",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16710,7 +16752,7 @@
    "piece": "JKT_WB_RIB_BACK_S4_M",
    "edge": 2,
    "cloLineId": "FA457t",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16720,7 +16762,7 @@
    "piece": "JKT_WB_RIB_BACK_S4_M",
    "edge": 3,
    "cloLineId": "pMHG5m",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.57,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16740,7 +16782,7 @@
    "piece": "JKT_WB_RIB_BACK_S4_M",
    "edge": 5,
    "cloLineId": "NT0jaO",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.57,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16760,7 +16802,7 @@
    "piece": "JKT_WB_RIB_BACK_S5_M",
    "edge": 1,
    "cloLineId": "heHMmr",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "free edge",
    "seamClass": "RB",
@@ -16770,7 +16812,7 @@
    "piece": "JKT_WB_RIB_BACK_S5_M",
    "edge": 2,
    "cloLineId": "vOFckE",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "free edge",
    "seamClass": "RB",
@@ -16790,7 +16832,7 @@
    "piece": "JKT_WB_RIB_BACK_S5_M",
    "edge": 4,
    "cloLineId": "hoOJic",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.58,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -16800,7 +16842,7 @@
    "piece": "JKT_WB_RIB_BACK_S5_M",
    "edge": 5,
    "cloLineId": "jU1JZF",
-   "lengthCm": 24.57,
+   "lengthCm": 25.49,
    "sourceLengthCm": 22.57,
    "joins": "rib stripe join / rib section join",
    "seamClass": "RB",
@@ -17216,14 +17258,14 @@
    "aEdges": [
     2
    ],
-   "aCm": 17.37,
+   "aCm": 16.58,
    "b": "JKT_BACK_M",
    "bShape": "outline",
    "bEdges": [
     6
    ],
-   "bCm": 17.72,
-   "diffMm": -3.52,
+   "bCm": 16.93,
+   "diffMm": -3.51,
    "status": "OK"
   },
   {
@@ -17240,8 +17282,8 @@
    "bEdges": [
     8
    ],
-   "bCm": 33.06,
-   "diffMm": -0.07,
+   "bCm": 33.0,
+   "diffMm": 0.49,
    "status": "OK"
   },
   {
@@ -17252,14 +17294,14 @@
    "aEdges": [
     1
    ],
-   "aCm": 33.06,
+   "aCm": 33.0,
    "b": "JKT_FRONT_R_M",
    "bShape": "outline",
    "bEdges": [
     0
    ],
    "bCm": 33.05,
-   "diffMm": 0.07,
+   "diffMm": -0.49,
    "status": "OK"
   },
   {
@@ -17270,14 +17312,14 @@
    "aEdges": [
     3
    ],
-   "aCm": 17.72,
+   "aCm": 16.93,
    "b": "JKT_FRONT_R_M",
    "bShape": "outline",
    "bEdges": [
     2
    ],
-   "bCm": 17.37,
-   "diffMm": 3.52,
+   "bCm": 16.58,
+   "diffMm": 3.51,
    "status": "OK"
   },
   {
@@ -17288,14 +17330,14 @@
    "aEdges": [
     0
    ],
-   "aCm": 44.86,
+   "aCm": 46.39,
    "b": "JKT_SLEEVE_R_M",
    "bShape": "outline",
    "bEdges": [
     3
    ],
-   "bCm": 44.85,
-   "diffMm": 0.15,
+   "bCm": 46.38,
+   "diffMm": 0.14,
    "status": "OK"
   },
   {
@@ -17306,13 +17348,13 @@
    "aEdges": [
     1
    ],
-   "aCm": 25.95,
+   "aCm": 26.27,
    "b": "JKT_SLEEVE_R_M",
    "bShape": "outline",
    "bEdges": [
     1
    ],
-   "bCm": 25.66,
+   "bCm": 25.97,
    "diffMm": 2.97,
    "status": "CHECK"
   },
@@ -17324,13 +17366,13 @@
    "aEdges": [
     2
    ],
-   "aCm": 27.76,
+   "aCm": 28.0,
    "b": "JKT_SLEEVE_R_M",
    "bShape": "outline",
    "bEdges": [
     2
    ],
-   "bCm": 27.72,
+   "bCm": 27.96,
    "diffMm": 0.38,
    "status": "CHECK"
   },
@@ -17378,14 +17420,14 @@
    "aEdges": [
     0
    ],
-   "aCm": 44.86,
+   "aCm": 46.39,
    "b": "JKT_SLEEVE_L_M",
    "bShape": "outline",
    "bEdges": [
     3
    ],
-   "bCm": 44.85,
-   "diffMm": 0.15,
+   "bCm": 46.38,
+   "diffMm": 0.14,
    "status": "OK"
   },
   {
@@ -17396,13 +17438,13 @@
    "aEdges": [
     1
    ],
-   "aCm": 25.95,
+   "aCm": 26.27,
    "b": "JKT_SLEEVE_L_M",
    "bShape": "outline",
    "bEdges": [
     1
    ],
-   "bCm": 25.66,
+   "bCm": 25.97,
    "diffMm": 2.97,
    "status": "CHECK"
   },
@@ -17414,13 +17456,13 @@
    "aEdges": [
     7
    ],
-   "aCm": 27.76,
+   "aCm": 28.0,
    "b": "JKT_SLEEVE_L_M",
    "bShape": "outline",
    "bEdges": [
     2
    ],
-   "bCm": 27.72,
+   "bCm": 27.96,
    "diffMm": 0.38,
    "status": "CHECK"
   },
@@ -18581,14 +18623,14 @@
    "aEdges": [
     3
    ],
-   "aCm": 1.2,
+   "aCm": 1.1,
    "b": "JKT_WB_RIB_FRONT_R_S1_M",
    "bShape": "outline",
    "bEdges": [
     0
    ],
    "bCm": 1.2,
-   "diffMm": 0.0,
+   "diffMm": -1.0,
    "status": "OK"
   },
   {
@@ -18599,14 +18641,14 @@
    "aEdges": [
     3
    ],
-   "aCm": 1.2,
+   "aCm": 1.1,
    "b": "JKT_WB_RIB_FRONT_R_S2_M",
    "bShape": "outline",
    "bEdges": [
     0
    ],
    "bCm": 1.2,
-   "diffMm": 0.0,
+   "diffMm": -1.0,
    "status": "OK"
   },
   {
@@ -18617,14 +18659,14 @@
    "aEdges": [
     3
    ],
-   "aCm": 1.2,
+   "aCm": 1.1,
    "b": "JKT_WB_RIB_FRONT_R_S3_M",
    "bShape": "outline",
    "bEdges": [
     0
    ],
    "bCm": 1.2,
-   "diffMm": 0.0,
+   "diffMm": -1.0,
    "status": "OK"
   },
   {
@@ -18635,14 +18677,14 @@
    "aEdges": [
     3
    ],
-   "aCm": 1.2,
+   "aCm": 1.1,
    "b": "JKT_WB_RIB_FRONT_R_S4_M",
    "bShape": "outline",
    "bEdges": [
     0
    ],
    "bCm": 1.2,
-   "diffMm": 0.0,
+   "diffMm": -1.0,
    "status": "OK"
   },
   {
@@ -18653,14 +18695,14 @@
    "aEdges": [
     3
    ],
-   "aCm": 1.2,
+   "aCm": 1.1,
    "b": "JKT_WB_RIB_FRONT_R_S5_M",
    "bShape": "outline",
    "bEdges": [
     2
    ],
    "bCm": 1.2,
-   "diffMm": 0.0,
+   "diffMm": -1.0,
    "status": "OK"
   },
   {
@@ -18749,8 +18791,8 @@
    "bEdges": [
     3
    ],
-   "bCm": 1.2,
-   "diffMm": 0.0,
+   "bCm": 1.1,
+   "diffMm": 1.0,
    "status": "OK"
   },
   {
@@ -18767,8 +18809,8 @@
    "bEdges": [
     3
    ],
-   "bCm": 1.2,
-   "diffMm": 0.0,
+   "bCm": 1.1,
+   "diffMm": 1.0,
    "status": "OK"
   },
   {
@@ -18803,8 +18845,8 @@
    "bEdges": [
     3
    ],
-   "bCm": 1.2,
-   "diffMm": 0.0,
+   "bCm": 1.1,
+   "diffMm": 1.0,
    "status": "OK"
   },
   {
@@ -18839,8 +18881,8 @@
    "bEdges": [
     3
    ],
-   "bCm": 1.2,
-   "diffMm": 0.0,
+   "bCm": 1.1,
+   "diffMm": 1.0,
    "status": "OK"
   },
   {
@@ -18875,8 +18917,8 @@
    "bEdges": [
     3
    ],
-   "bCm": 1.2,
-   "diffMm": 0.0,
+   "bCm": 1.1,
+   "diffMm": 1.0,
    "status": "OK"
   },
   {
@@ -18923,14 +18965,14 @@
    "aEdges": [
     2
    ],
-   "aCm": 24.57,
+   "aCm": 25.49,
    "b": "JKT_BACK_M",
    "bShape": "outline",
    "bEdges": [
     0
    ],
-   "bCm": 26.75,
-   "diffMm": -21.76,
+   "bCm": 27.75,
+   "diffMm": -22.57,
    "status": "OK (gather ratio kept)"
   },
   {
@@ -18941,14 +18983,14 @@
    "aEdges": [
     3
    ],
-   "aCm": 24.57,
+   "aCm": 25.49,
    "b": "JKT_BACK_M",
    "bShape": "outline",
    "bEdges": [
     9
    ],
-   "bCm": 26.75,
-   "diffMm": -21.76,
+   "bCm": 27.75,
+   "diffMm": -22.57,
    "status": "OK (gather ratio kept)"
   },
   {
@@ -19139,13 +19181,13 @@
    "aEdges": [
     0
    ],
-   "aCm": 24.57,
+   "aCm": 25.49,
    "b": "JKT_WB_RIB_BACK_S5_M",
    "bShape": "outline",
    "bEdges": [
     4
    ],
-   "bCm": 24.57,
+   "bCm": 25.49,
    "diffMm": 0.0,
    "status": "OK"
   },
@@ -19157,13 +19199,13 @@
    "aEdges": [
     2
    ],
-   "aCm": 24.57,
+   "aCm": 25.49,
    "b": "JKT_WB_RIB_BACK_S3_M",
    "bShape": "outline",
    "bEdges": [
     0
    ],
-   "bCm": 24.57,
+   "bCm": 25.49,
    "diffMm": 0.01,
    "status": "OK"
   },
@@ -19175,13 +19217,13 @@
    "aEdges": [
     3
    ],
-   "aCm": 24.57,
+   "aCm": 25.49,
    "b": "JKT_WB_RIB_BACK_S3_M",
    "bShape": "outline",
    "bEdges": [
     5
    ],
-   "bCm": 24.57,
+   "bCm": 25.49,
    "diffMm": -0.01,
    "status": "OK"
   },
@@ -19193,13 +19235,13 @@
    "aEdges": [
     5
    ],
-   "aCm": 24.57,
+   "aCm": 25.49,
    "b": "JKT_WB_RIB_BACK_S5_M",
    "bShape": "outline",
    "bEdges": [
     5
    ],
-   "bCm": 24.57,
+   "bCm": 25.49,
    "diffMm": -0.01,
    "status": "OK"
   },
@@ -19211,13 +19253,13 @@
    "aEdges": [
     2
    ],
-   "aCm": 24.59,
+   "aCm": 25.52,
    "b": "JKT_WB_RIB_BACK_S2_M",
    "bShape": "outline",
    "bEdges": [
     0
    ],
-   "bCm": 24.59,
+   "bCm": 25.52,
    "diffMm": 0.0,
    "status": "OK"
   },
@@ -19229,13 +19271,13 @@
    "aEdges": [
     3
    ],
-   "aCm": 24.55,
+   "aCm": 25.47,
    "b": "JKT_WB_RIB_BACK_S2_M",
    "bShape": "outline",
    "bEdges": [
     5
    ],
-   "bCm": 24.55,
+   "bCm": 25.47,
    "diffMm": 0.0,
    "status": "OK"
   },
@@ -19247,13 +19289,13 @@
    "aEdges": [
     2
    ],
-   "aCm": 24.57,
+   "aCm": 25.49,
    "b": "JKT_WB_RIB_BACK_S1_M",
    "bShape": "outline",
    "bEdges": [
     0
    ],
-   "bCm": 24.57,
+   "bCm": 25.49,
    "diffMm": 0.0,
    "status": "OK"
   },
@@ -19265,13 +19307,13 @@
    "aEdges": [
     3
    ],
-   "aCm": 24.57,
+   "aCm": 25.49,
    "b": "JKT_WB_RIB_BACK_S1_M",
    "bShape": "outline",
    "bEdges": [
     5
    ],
-   "bCm": 24.57,
+   "bCm": 25.49,
    "diffMm": 0.0,
    "status": "OK"
   },
@@ -19384,10 +19426,10 @@
   }
  ],
  "netAreaCm2ByMaterial": {
-  "Shell fabric (K2.1)": 6492.0,
-  "Knitted rib (K2.4–K2.6)": 988.9000000000004,
+  "Shell fabric (K2.1)": 6484.299999999999,
+  "Knitted rib (K2.4–K2.6)": 999.9000000000005,
   "Welt material OPEN (X-04)": 60.0,
-  "Leather (K2.2)": 3985.4
+  "Leather (K2.2)": 4144.4
  },
  "missingPieces": [
   {
@@ -19502,7 +19544,7 @@
  "placement": {
   "designId": "D-59a2a5aab079",
   "sourceRevision": "DEV-01",
-  "revision": "ORIG-R2 (CHG-02 + CHG-04)",
+  "revision": "ORIG-R2 (CHG-02 + CHG-04 + CHG-05)",
   "size": "ORIGINAL BASE SIZE",
   "websiteSizeSelection": "M",
   "pattern": {
@@ -19526,10 +19568,10 @@
   },
   "units": {
    "bodyUnitCm(B07−R01)": 63.21,
-   "halfFlatBodyWidthCm(B03/2)": 26.7,
+   "halfFlatBodyWidthCm(B03/2)": 27.2,
    "sleeveUnitCm(S02)": {
-    "JKT_SLEEVE_L_M": 53.29,
-    "JKT_SLEEVE_R_M": 53.29
+    "JKT_SLEEVE_L_M": 55.5,
+    "JKT_SLEEVE_R_M": 55.5
    },
    "frontHpsToHemCm": {
     "JKT_FRONT_L_M": 62.82,
@@ -19634,7 +19676,7 @@
     "transform": {
      "unit": "B07 − R01 (HPS → waistband seam, back piece)",
      "unitCm": 63.21,
-     "halfFlatBodyWidthCm": 26.7
+     "halfFlatBodyWidthCm": 27.2
     },
     "zoneBoxCm": {
      "width": 30.0,
@@ -19654,8 +19696,8 @@
      },
      "bboxCm": {
       "xMin": -15.17,
-      "xMax": 14.88,
-      "yMin": 47.48,
+      "xMax": 14.87,
+      "yMin": 47.49,
       "yMax": 52.5
      },
      "centreBelowCbNeckCm": 47.3
@@ -19663,43 +19705,43 @@
     "clo2d": {
      "pieceName": "JKT_BACK_M",
      "centreMm": [
-      414.67,
+      414.71,
       1084.18
      ],
      "widthMm": 300.0,
      "heightMm": 47.1,
      "upVector": [
-      -0.01034,
+      -0.01008,
       0.99995
      ],
-     "rotationDegIn2D": 0.593,
+     "rotationDegIn2D": 0.577,
      "cornersMm": [
       [
-       264.44,
-       1106.18
+       264.48,
+       1106.22
       ],
       [
-       564.42,
-       1109.28
+       564.47,
+       1109.24
       ],
       [
-       564.91,
-       1062.19
+       564.94,
+       1062.15
       ],
       [
-       264.93,
-       1059.08
+       264.96,
+       1059.12
       ]
      ]
     },
     "clearance": [
      {
       "feature": "waistband seam",
-      "distanceCm": 10.7
+      "distanceCm": 10.71
      },
      {
       "feature": "side seam",
-      "distanceCm": 12.69
+      "distanceCm": 13.5
      },
      {
       "feature": "armhole seam",
@@ -19707,7 +19749,7 @@
      },
      {
       "feature": "shoulder seam",
-      "distanceCm": 42.35
+      "distanceCm": 42.45
      },
      {
       "feature": "collar seam",
@@ -19731,8 +19773,8 @@
       "yCm": 27.35
      },
      "surfaceFootprintOnR2Cm": {
-      "width": 33.76870843061763,
-      "height": 4.711523078328662
+      "width": 34.58826684779527,
+      "height": 4.711534449305868
      },
      "surfaceFootprintOnPurchasedCm": {
       "width": 29.93887625454382,
@@ -19740,8 +19782,8 @@
      },
      "rotationVsGrainDeg": 0.6,
      "rotationFitResidualMm": {
-      "max": 24.10255226622586,
-      "rms": 5.337684467259911
+      "max": 25.5715120678677,
+      "rms": 5.613395164823399
      },
      "allSamplesOnPiece": true,
      "hit3dCm": [
@@ -19809,7 +19851,7 @@
     },
     "transform": {
      "unit": "S02 (shoulder point → cuff seam along the centre line)",
-     "unitCm": 53.29,
+     "unitCm": 55.5,
      "halfFlatBodyWidthCm": null
     },
     "zoneBoxCm": {
@@ -19822,17 +19864,17 @@
      "aspect": 0.7044,
      "sourceAspect": 0.7044,
      "aspectKept": true,
-     "rotationDeg": 8.5,
+     "rotationDeg": 8.6,
      "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
      "centreCm": {
-      "x": 0.81,
-      "y": 12.47
+      "x": 0.77,
+      "y": 13.11
      },
      "bboxCm": {
-      "xMin": -3.31,
-      "xMax": 4.92,
-      "yMin": 7.15,
-      "yMax": 17.8
+      "xMin": -3.35,
+      "xMax": 4.89,
+      "yMin": 7.78,
+      "yMax": 18.44
      }
     },
     "clo2d": {
@@ -19844,18 +19886,18 @@
      "widthMm": 68.64,
      "heightMm": 97.44,
      "upVector": [
-      -0.1679,
-      0.9858
+      -0.168,
+      0.98579
      ],
-     "rotationDegIn2D": 9.666,
+     "rotationDegIn2D": 9.671,
      "cornersMm": [
       [
-       875.92,
+       875.91,
        1422.57
       ],
       [
-       943.58,
-       1434.09
+       943.57,
+       1434.1
       ],
       [
        959.94,
@@ -19870,15 +19912,15 @@
     "clearance": [
      {
       "feature": "armhole seam",
-      "distanceCm": 6.98
+      "distanceCm": 7.61
      },
      {
       "feature": "sleeve underarm seam",
-      "distanceCm": 18.35
+      "distanceCm": 18.43
      },
      {
       "feature": "cuff seam",
-      "distanceCm": 35.45
+      "distanceCm": 37.01
      }
     ],
     "insidePiece": true,
@@ -19899,16 +19941,16 @@
      },
      "surfaceFootprintOnR2Cm": {
       "width": 7.2529001189591495,
-      "height": 9.087311236257513
+      "height": 9.166510560414082
      },
      "surfaceFootprintOnPurchasedCm": {
       "width": 6.957387489007227,
       "height": 9.079659298276251
      },
-     "rotationVsGrainDeg": 8.5,
+     "rotationVsGrainDeg": 8.6,
      "rotationFitResidualMm": {
-      "max": 6.588048563039899,
-      "rms": 2.9413936302555617
+      "max": 6.2554461480304555,
+      "rms": 2.8894620665055757
      },
      "allSamplesOnPiece": true,
      "hit3dCm": [
@@ -20006,7 +20048,7 @@
     "transform": {
      "unit": "B07 − R01 (HPS → waistband seam, back piece)",
      "unitCm": 63.21,
-     "halfFlatBodyWidthCm": 26.7
+     "halfFlatBodyWidthCm": 27.2
     },
     "zoneBoxCm": {
      "width": 10.0,
@@ -20018,87 +20060,87 @@
      "aspect": 1.2316,
      "sourceAspect": 1.2316,
      "aspectKept": true,
-     "rotationDeg": 3.9,
+     "rotationDeg": 4.3,
      "frame": "x = cm from CF toward the side seam; y = cm below the front HPS",
      "centreCm": {
-      "x": 10.49,
-      "y": 18.32
+      "x": 10.48,
+      "y": 20.0
      },
      "bboxCm": {
-      "xMin": 5.22,
-      "xMax": 15.76,
-      "yMin": 13.93,
-      "yMax": 22.71
+      "xMin": 5.19,
+      "xMax": 15.77,
+      "yMin": 15.58,
+      "yMax": 24.42
      }
     },
     "clo2d": {
      "pieceName": "JKT_FRONT_L_M",
      "centreMm": [
-      -92.78,
-      1397.01
+      -92.85,
+      1380.2
      ],
      "widthMm": 100.0,
      "heightMm": 81.2,
      "upVector": [
-      -0.06856,
-      0.99765
+      -0.07498,
+      0.99718
      ],
-     "rotationDegIn2D": 3.931,
+     "rotationDegIn2D": 4.3,
      "cornersMm": [
       [
-       -145.45,
-       1434.09
+       -145.76,
+       1416.93
       ],
       [
-       -45.68,
-       1440.94
+       -46.04,
+       1424.43
       ],
       [
-       -40.12,
-       1359.94
+       -39.95,
+       1343.46
       ],
       [
-       -139.88,
-       1353.08
+       -139.67,
+       1335.96
       ]
      ]
     },
     "clearance": [
      {
-      "feature": "collar seam",
-      "distanceCm": 4.16
+      "feature": "CF line",
+      "distanceCm": 5.19
      },
      {
-      "feature": "CF line",
-      "distanceCm": 5.22
+      "feature": "collar seam",
+      "distanceCm": 5.83
      },
      {
       "feature": "snap line",
-      "distanceCm": 5.96
+      "distanceCm": 5.92
      },
      {
       "feature": "armhole seam",
-      "distanceCm": 6.45
+      "distanceCm": 6.32
      },
      {
       "feature": "front edge (CF extension)",
-      "distanceCm": 6.59
+      "distanceCm": 7.19
      },
      {
       "feature": "shoulder seam",
-      "distanceCm": 10.35
+      "distanceCm": 11.87
      },
      {
       "feature": "side seam",
-      "distanceCm": 15.12
+      "distanceCm": 14.31
      },
      {
       "feature": "pocket welt placement",
-      "distanceCm": 19.97
+      "distanceCm": 18.33
      },
      {
       "feature": "waistband seam / waistband tab seam",
-      "distanceCm": 40.1
+      "distanceCm": 38.39
      }
     ],
     "insidePiece": true,
@@ -20127,12 +20169,12 @@
        "widthCm": 5.03,
        "heightCm": 5.98,
        "centreCm": {
-        "x": 7.95,
-        "y": 17.42
+        "x": 7.94,
+        "y": 19.12
        },
        "centre2DMm": [
-        -118.17,
-        1405.97
+        -118.3,
+        1388.99
        ]
       },
       {
@@ -20149,11 +20191,11 @@
        "heightCm": 5.98,
        "centreCm": {
         "x": 12.97,
-        "y": 19.23
+        "y": 20.89
        },
        "centre2DMm": [
-        -67.93,
-        1387.91
+        -67.94,
+        1371.26
        ]
       }
      ],
@@ -20176,17 +20218,17 @@
       "yCm": 53.74
      },
      "surfaceFootprintOnR2Cm": {
-      "width": 10.376623062317488,
-      "height": 8.055415963859383
+      "width": 10.193392377612309,
+      "height": 8.053102218384224
      },
      "surfaceFootprintOnPurchasedCm": {
       "width": 9.9811220990229,
       "height": 8.035338207021612
      },
-     "rotationVsGrainDeg": 3.9,
+     "rotationVsGrainDeg": 4.3,
      "rotationFitResidualMm": {
-      "max": 3.994653779853018,
-      "rms": 1.792224357344384
+      "max": 3.818102143155031,
+      "rms": 1.5728740586415344
      },
      "allSamplesOnPiece": true,
      "hit3dCm": [
@@ -20256,7 +20298,7 @@
     "transform": {
      "unit": "B07 − R01 (HPS → waistband seam, back piece)",
      "unitCm": 63.21,
-     "halfFlatBodyWidthCm": 26.7
+     "halfFlatBodyWidthCm": 27.2
     },
     "zoneBoxCm": {
      "width": 10.0,
@@ -20268,83 +20310,83 @@
      "aspect": 1.4918,
      "sourceAspect": 1.4918,
      "aspectKept": true,
-     "rotationDeg": -3.7,
+     "rotationDeg": -4.0,
      "frame": "x = cm from CF toward the side seam; y = cm below the front HPS",
      "centreCm": {
       "x": 10.21,
-      "y": 18.19
+      "y": 20.0
      },
      "bboxCm": {
-      "xMin": 6.41,
-      "xMax": 14.01,
-      "yMin": 15.51,
-      "yMax": 20.87
+      "xMin": 6.39,
+      "xMax": 14.02,
+      "yMin": 17.31,
+      "yMax": 22.69
      }
     },
     "clo2d": {
      "pieceName": "JKT_FRONT_R_M",
      "centreMm": [
-      -371.47,
-      1398.31
+      -371.43,
+      1380.19
      ],
      "widthMm": 73.0,
      "heightMm": 48.93,
      "upVector": [
-      0.06427,
-      0.99793
+      0.06949,
+      0.99758
      ],
-     "rotationDegIn2D": -3.685,
+     "rotationDegIn2D": -3.985,
      "cornersMm": [
       [
-       -406.32,
-       1425.07
+       -406.14,
+       1407.14
       ],
       [
-       -333.47,
-       1420.38
+       -333.32,
+       1402.06
       ],
       [
-       -336.61,
-       1371.54
+       -336.72,
+       1353.25
       ],
       [
-       -409.46,
-       1376.24
+       -409.54,
+       1358.32
       ]
      ]
     },
     "clearance": [
      {
-      "feature": "collar seam",
-      "distanceCm": 5.85
+      "feature": "CF line",
+      "distanceCm": 6.39
      },
      {
-      "feature": "CF line",
-      "distanceCm": 6.41
+      "feature": "collar seam",
+      "distanceCm": 7.56
      },
      {
       "feature": "armhole seam",
-      "distanceCm": 8.11
+      "distanceCm": 7.95
      },
      {
       "feature": "front edge (CF extension)",
-      "distanceCm": 8.38
+      "distanceCm": 8.39
      },
      {
       "feature": "shoulder seam",
-      "distanceCm": 12.41
+      "distanceCm": 14.05
      },
      {
       "feature": "side seam",
-      "distanceCm": 17.46
+      "distanceCm": 16.55
      },
      {
       "feature": "pocket welt placement",
-      "distanceCm": 21.75
+      "distanceCm": 19.98
      },
      {
       "feature": "waistband seam / waistband tab seam",
-      "distanceCm": 41.95
+      "distanceCm": 40.12
      }
     ],
     "insidePiece": true,
@@ -20364,17 +20406,17 @@
       "yCm": 54
      },
      "surfaceFootprintOnR2Cm": {
-      "width": 7.573762752811921,
-      "height": 4.836907979305439
+      "width": 7.462172453223333,
+      "height": 4.8349692001938855
      },
      "surfaceFootprintOnPurchasedCm": {
       "width": 7.285070051440732,
       "height": 4.827427738053945
      },
-     "rotationVsGrainDeg": -3.7,
+     "rotationVsGrainDeg": -4.0,
      "rotationFitResidualMm": {
-      "max": 2.247695469258631,
-      "rms": 1.1614711797104154
+      "max": 1.910354416828723,
+      "rms": 1.0261762206564315
      },
      "allSamplesOnPiece": true,
      "hit3dCm": [
@@ -20460,7 +20502,7 @@
     "transform": {
      "unit": "B07 − R01 (HPS → waistband seam, back piece)",
      "unitCm": 63.21,
-     "halfFlatBodyWidthCm": 26.7
+     "halfFlatBodyWidthCm": 27.2
     },
     "zoneBoxCm": {
      "width": 30.0,
@@ -20495,7 +20537,7 @@
      "widthMm": 275.05,
      "heightMm": 291.88,
      "upVector": [
-      -0.01834,
+      -0.01835,
       0.99983
      ],
      "rotationDegIn2D": 1.051,
@@ -20505,8 +20547,8 @@
        1451.7
       ],
       [
-       549.41,
-       1456.74
+       549.4,
+       1456.75
       ],
       [
        554.76,
@@ -20521,7 +20563,7 @@
     "clearance": [
      {
       "feature": "armhole seam",
-      "distanceCm": 8.62
+      "distanceCm": 8.38
      },
      {
       "feature": "collar seam",
@@ -20533,7 +20575,7 @@
      },
      {
       "feature": "side seam",
-      "distanceCm": 14.77
+      "distanceCm": 14.88
      },
      {
       "feature": "waistband seam",
@@ -20557,8 +20599,8 @@
       "yCm": 44.16
      },
      "surfaceFootprintOnR2Cm": {
-      "width": 29.86766808759557,
-      "height": 28.77578764281908
+      "width": 29.84340555368085,
+      "height": 28.77584579029471
      },
      "surfaceFootprintOnPurchasedCm": {
       "width": 27.063263537745787,
@@ -20566,8 +20608,8 @@
      },
      "rotationVsGrainDeg": 1.1,
      "rotationFitResidualMm": {
-      "max": 15.409266729072826,
-      "rms": 6.449102584892531
+      "max": 14.096720673497487,
+      "rms": 6.366369636907074
      },
      "allSamplesOnPiece": true,
      "hit3dCm": [
@@ -20651,7 +20693,7 @@
     },
     "transform": {
      "unit": "S02 (shoulder point → cuff seam along the centre line)",
-     "unitCm": 53.29,
+     "unitCm": 55.5,
      "halfFlatBodyWidthCm": null
     },
     "zoneBoxCm": {
@@ -20664,17 +20706,17 @@
      "aspect": 1.4296,
      "sourceAspect": 1.4296,
      "aspectKept": true,
-     "rotationDeg": -5.1,
+     "rotationDeg": -5.2,
      "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
      "centreCm": {
-      "x": 0.72,
-      "y": 25.92
+      "x": 0.7,
+      "y": 26.56
      },
      "bboxCm": {
-      "xMin": -3.73,
-      "xMax": 5.16,
-      "yMin": 22.62,
-      "yMax": 29.22
+      "xMin": -3.75,
+      "xMax": 5.15,
+      "yMin": 23.26,
+      "yMax": 29.87
      }
     },
     "clo2d": {
@@ -20712,15 +20754,15 @@
     "clearance": [
      {
       "feature": "sleeve underarm seam",
-      "distanceCm": 15.39
+      "distanceCm": 15.56
      },
      {
       "feature": "armhole seam",
-      "distanceCm": 20.42
+      "distanceCm": 20.61
      },
      {
       "feature": "cuff seam",
-      "distanceCm": 24.0
+      "distanceCm": 25.57
      }
     ],
     "insidePiece": true,
@@ -20747,7 +20789,7 @@
       "width": 8.70975272711936,
       "height": 5.563826558616247
      },
-     "rotationVsGrainDeg": -5.1,
+     "rotationVsGrainDeg": -5.2,
      "rotationFitResidualMm": {
       "max": 6.1845638898920825,
       "rms": 2.146744895326828
@@ -20839,7 +20881,7 @@
     },
     "transform": {
      "unit": "S02 (shoulder point → cuff seam along the centre line)",
-     "unitCm": 53.29,
+     "unitCm": 55.5,
      "halfFlatBodyWidthCm": null
     },
     "zoneBoxCm": {
@@ -20852,17 +20894,17 @@
      "aspect": 1.0051,
      "sourceAspect": 1.0051,
      "aspectKept": true,
-     "rotationDeg": -9.6,
+     "rotationDeg": -9.7,
      "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
      "centreCm": {
-      "x": -0.41,
-      "y": 12.13
+      "x": -0.45,
+      "y": 12.77
      },
      "bboxCm": {
-      "xMin": -5.25,
-      "xMax": 4.43,
-      "yMin": 7.31,
-      "yMax": 16.95
+      "xMin": -5.29,
+      "xMax": 4.4,
+      "yMin": 7.94,
+      "yMax": 17.6
      }
     },
     "clo2d": {
@@ -20874,41 +20916,41 @@
      "widthMm": 84.0,
      "heightMm": 83.57,
      "upVector": [
-      0.18695,
-      0.98237
+      0.18743,
+      0.98228
      ],
-     "rotationDegIn2D": -10.775,
+     "rotationDegIn2D": -10.803,
      "cornersMm": [
       [
-       -829.94,
-       1428.63
+       -829.92,
+       1428.65
       ],
       [
-       -747.42,
-       1412.93
+       -747.4,
+       1412.91
       ],
       [
-       -763.04,
-       1330.83
+       -763.07,
+       1330.81
       ],
       [
-       -845.56,
-       1346.53
+       -845.58,
+       1346.56
       ]
      ]
     },
     "clearance": [
      {
       "feature": "armhole seam",
-      "distanceCm": 7.05
+      "distanceCm": 7.43
      },
      {
       "feature": "sleeve underarm seam",
-      "distanceCm": 17.95
+      "distanceCm": 18.03
      },
      {
       "feature": "cuff seam",
-      "distanceCm": 36.26
+      "distanceCm": 37.82
      }
     ],
     "insidePiece": true,
@@ -20929,16 +20971,16 @@
      },
      "surfaceFootprintOnR2Cm": {
       "width": 8.924943840758825,
-      "height": 7.652501194668169
+      "height": 7.710701756153741
      },
      "surfaceFootprintOnPurchasedCm": {
       "width": 8.558788893836148,
       "height": 7.641580836247907
      },
-     "rotationVsGrainDeg": -9.6,
+     "rotationVsGrainDeg": -9.7,
      "rotationFitResidualMm": {
-      "max": 12.050500982574615,
-      "rms": 3.315126525210327
+      "max": 11.976484623042326,
+      "rms": 3.256634278261539
      },
      "allSamplesOnPiece": false,
      "hit3dCm": [
@@ -20960,52 +21002,52 @@
      "height": 10.0
     },
     "centreCm": {
-     "x": 10.49,
+     "x": 10.48,
      "y": 18.04
     },
     "frame": "x = cm from CF toward the side seam; y = cm below the front HPS",
     "bboxCm": {
-     "xMin": 5.1,
-     "xMax": 15.88,
-     "yMin": 12.65,
-     "yMax": 23.43
+     "xMin": 5.07,
+     "xMax": 15.9,
+     "yMin": 12.62,
+     "yMax": 23.45
     },
     "clo2d": {
      "centreMm": [
-      -92.77,
-      1399.8
+      -92.85,
+      1399.83
      ],
      "cornersMm": [
       [
-       -146.66,
-       1445.59
+       -147.01,
+       1445.29
       ],
       [
-       -46.98,
-       1453.68
+       -47.39,
+       1453.99
       ],
       [
-       -38.89,
-       1354.01
+       -38.69,
+       1354.37
       ],
       [
-       -138.56,
-       1345.91
+       -138.31,
+       1345.67
       ]
      ]
     },
     "clearance": [
      {
       "feature": "collar seam",
-      "distanceCm": 3.02
+      "distanceCm": 3.04
      },
      {
       "feature": "CF line",
-      "distanceCm": 5.1
+      "distanceCm": 5.07
      },
      {
       "feature": "snap line",
-      "distanceCm": 5.83
+      "distanceCm": 5.8
      }
     ]
    },
@@ -21024,47 +21066,47 @@
     },
     "frame": "x = cm from CF toward the side seam; y = cm below the front HPS",
     "bboxCm": {
-     "xMin": 4.83,
-     "xMax": 15.59,
-     "yMin": 12.81,
-     "yMax": 23.57
+     "xMin": 4.8,
+     "xMax": 15.61,
+     "yMin": 12.78,
+     "yMax": 23.59
     },
     "clo2d": {
      "centreMm": [
-      -371.47,
-      1398.31
+      -371.43,
+      1398.32
      ],
      "cornersMm": [
       [
-       -417.33,
-       1452.12
+       -417.0,
+       1452.38
       ],
       [
-       -317.65,
-       1444.17
+       -317.37,
+       1443.9
       ],
       [
-       -325.6,
-       1344.49
+       -325.85,
+       1344.26
       ],
       [
-       -425.28,
-       1352.44
+       -425.49,
+       1352.74
       ]
      ]
     },
     "clearance": [
      {
       "feature": "collar seam",
-      "distanceCm": 3.09
+      "distanceCm": 3.11
      },
      {
       "feature": "CF line",
-      "distanceCm": 4.83
+      "distanceCm": 4.8
      },
      {
       "feature": "front edge (CF extension)",
-      "distanceCm": 5.69
+      "distanceCm": 5.68
      }
     ]
    },
@@ -21096,26 +21138,26 @@
      "cornersMm": [
       [
        261.83,
-       1451.23
+       1451.24
       ],
       [
        561.77,
-       1457.21
+       1457.2
       ],
       [
        567.58,
-       1165.39
+       1165.38
       ],
       [
        267.64,
-       1159.41
+       1159.42
       ]
      ]
     },
     "clearance": [
      {
       "feature": "armhole seam",
-      "distanceCm": 7.37
+      "distanceCm": 7.13
      },
      {
       "feature": "shoulder seam",
@@ -21143,46 +21185,46 @@
     "frame": "x = cm from CB (+ wearer's left, − wearer's right); y = cm below the back HPS line",
     "bboxCm": {
      "xMin": -15.19,
-     "xMax": 14.89,
+     "xMax": 14.88,
      "yMin": 45.18,
      "yMax": 52.51
     },
     "clo2d": {
      "centreMm": [
-      414.69,
+      414.72,
       1095.64
      ],
      "cornersMm": [
       [
-       264.32,
-       1128.98
+       264.35,
+       1129.01
       ],
       [
-       564.3,
-       1132.29
+       564.34,
+       1132.26
       ],
       [
-       565.07,
-       1062.29
+       565.1,
+       1062.26
       ],
       [
-       265.09,
-       1058.99
+       265.11,
+       1059.01
       ]
      ]
     },
     "clearance": [
      {
       "feature": "waistband seam",
-      "distanceCm": 10.69
+      "distanceCm": 10.7
      },
      {
       "feature": "side seam",
-      "distanceCm": 12.68
+      "distanceCm": 13.49
      },
      {
       "feature": "armhole seam",
-      "distanceCm": 18.88
+      "distanceCm": 18.87
      }
     ]
    },
@@ -21196,15 +21238,15 @@
      "height": 11.2
     },
     "centreCm": {
-     "x": -0.06,
-     "y": 12.07
+     "x": -0.1,
+     "y": 12.71
     },
     "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
     "bboxCm": {
-     "xMin": -5.01,
-     "xMax": 4.89,
-     "yMin": 5.94,
-     "yMax": 18.21
+     "xMin": -5.06,
+     "xMax": 4.86,
+     "yMin": 6.57,
+     "yMax": 18.86
     },
     "clo2d": {
      "centreMm": [
@@ -21213,11 +21255,11 @@
      ],
      "cornersMm": [
       [
-       858.69,
+       858.68,
        1432.62
       ],
       [
-       941.59,
+       941.58,
        1446.19
       ],
       [
@@ -21225,7 +21267,7 @@
        1335.66
       ],
       [
-       876.78,
+       876.79,
        1322.09
       ]
      ]
@@ -21233,15 +21275,15 @@
     "clearance": [
      {
       "feature": "armhole seam",
-      "distanceCm": 5.73
+      "distanceCm": 6.15
      },
      {
       "feature": "sleeve underarm seam",
-      "distanceCm": 18.12
+      "distanceCm": 18.21
      },
      {
       "feature": "cuff seam",
-      "distanceCm": 35.01
+      "distanceCm": 36.57
      }
     ]
    },
@@ -21255,15 +21297,15 @@
      "height": 11.2
     },
     "centreCm": {
-     "x": 0.35,
-     "y": 26.82
+     "x": 0.33,
+     "y": 27.46
     },
     "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
     "bboxCm": {
-     "xMin": -4.49,
-     "xMax": 5.19,
-     "yMin": 20.75,
-     "yMax": 32.88
+     "xMin": -4.52,
+     "xMax": 5.18,
+     "yMin": 21.39,
+     "yMax": 33.52
     },
     "clo2d": {
      "centreMm": [
@@ -21292,15 +21334,15 @@
     "clearance": [
      {
       "feature": "sleeve underarm seam",
-      "distanceCm": 14.58
+      "distanceCm": 14.77
      },
      {
       "feature": "armhole seam",
-      "distanceCm": 18.64
+      "distanceCm": 18.83
      },
      {
       "feature": "cuff seam",
-      "distanceCm": 20.35
+      "distanceCm": 21.91
      }
     ]
    },
@@ -21314,15 +21356,15 @@
      "height": 11.2
     },
     "centreCm": {
-     "x": 0.82,
-     "y": 38.67
+     "x": 0.83,
+     "y": 39.31
     },
     "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
     "bboxCm": {
-     "xMin": -3.49,
-     "xMax": 5.14,
-     "yMin": 32.99,
-     "yMax": 44.36
+     "xMin": -3.5,
+     "xMax": 5.15,
+     "yMin": 33.62,
+     "yMax": 45.01
     },
     "clo2d": {
      "centreMm": [
@@ -21351,15 +21393,15 @@
     "clearance": [
      {
       "feature": "cuff seam",
-      "distanceCm": 8.87
+      "distanceCm": 10.43
      },
      {
       "feature": "sleeve underarm seam",
-      "distanceCm": 11.76
+      "distanceCm": 12.03
      },
      {
       "feature": "armhole seam",
-      "distanceCm": 29.24
+      "distanceCm": 29.37
      }
     ]
    },
@@ -21373,15 +21415,15 @@
      "height": 11.2
     },
     "centreCm": {
-     "x": -0.38,
-     "y": 12.26
+     "x": -0.42,
+     "y": 12.9
     },
     "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
     "bboxCm": {
-     "xMin": -5.44,
-     "xMax": 4.67,
-     "yMin": 6.05,
-     "yMax": 18.47
+     "xMin": -5.49,
+     "xMax": 4.64,
+     "yMin": 6.69,
+     "yMax": 19.12
     },
     "clo2d": {
      "centreMm": [
@@ -21410,15 +21452,15 @@
     "clearance": [
      {
       "feature": "armhole seam",
-      "distanceCm": 5.82
+      "distanceCm": 6.21
      },
      {
       "feature": "sleeve underarm seam",
-      "distanceCm": 17.88
+      "distanceCm": 17.98
      },
      {
       "feature": "cuff seam",
-      "distanceCm": 34.74
+      "distanceCm": 36.31
      }
     ]
    },
@@ -21432,15 +21474,15 @@
      "height": 11.2
     },
     "centreCm": {
-     "x": 0.77,
-     "y": 27.23
+     "x": 0.76,
+     "y": 27.87
     },
     "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
     "bboxCm": {
-     "xMin": -3.79,
-     "xMax": 5.34,
-     "yMin": 21.36,
-     "yMax": 33.1
+     "xMin": -3.81,
+     "xMax": 5.33,
+     "yMin": 22.0,
+     "yMax": 33.75
     },
     "clo2d": {
      "centreMm": [
@@ -21469,15 +21511,15 @@
     "clearance": [
      {
       "feature": "sleeve underarm seam",
-      "distanceCm": 14.28
+      "distanceCm": 14.47
      },
      {
       "feature": "armhole seam",
-      "distanceCm": 19.13
+      "distanceCm": 19.33
      },
      {
       "feature": "cuff seam",
-      "distanceCm": 20.13
+      "distanceCm": 21.69
      }
     ]
    },
@@ -21491,15 +21533,15 @@
      "height": 11.2
     },
     "centreCm": {
-     "x": 0.41,
-     "y": 38.81
+     "x": 0.42,
+     "y": 39.44
     },
     "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
     "bboxCm": {
-     "xMin": -3.92,
-     "xMax": 4.75,
-     "yMin": 33.1,
-     "yMax": 44.51
+     "xMin": -3.93,
+     "xMax": 4.76,
+     "yMin": 33.74,
+     "yMax": 45.15
     },
     "clo2d": {
      "centreMm": [
@@ -21528,24 +21570,24 @@
     "clearance": [
      {
       "feature": "cuff seam",
-      "distanceCm": 8.71
+      "distanceCm": 10.28
      },
      {
       "feature": "sleeve underarm seam",
-      "distanceCm": 12.11
+      "distanceCm": 12.38
      },
      {
       "feature": "armhole seam",
-      "distanceCm": 29.19
+      "distanceCm": 29.32
      }
     ]
    }
   ],
   "chestPair": {
-   "separationAcrossClosedFrontCm": 11.63,
+   "separationAcrossClosedFrontCm": 11.58,
    "innerEdgeFromCfCm": {
-    "ART-03-LEFT_CHEST": 5.22,
-    "ART-04-RIGHT_CHEST": 6.41
+    "ART-03-LEFT_CHEST": 5.19,
+    "ART-04-RIGHT_CHEST": 6.39
    }
   }
  },
@@ -22665,10 +22707,10 @@
  },
  "dxfPieces": {
   "JKT_BACK_M": {
-   "perimeterMm": 2317.691216899155,
-   "areaMm2": 318701.2219914994,
+   "perimeterMm": 2325.603349274558,
+   "areaMm2": 320233.64326850016,
    "bboxMm": [
-    582.9390000000001,
+    586.919,
     632.085
    ],
    "quantity": "1",
@@ -22951,8 +22993,8 @@
    "notches": 0
   },
   "JKT_FRONT_L_M": {
-   "perimeterMm": 1752.309816572509,
-   "areaMm2": 162097.58840800004,
+   "perimeterMm": 1747.625110640028,
+   "areaMm2": 161210.25400700007,
    "bboxMm": [
     309.615,
     628.1270000000001
@@ -22962,8 +23004,8 @@
    "notches": 1
   },
   "JKT_FRONT_R_M": {
-   "perimeterMm": 1752.3103034094163,
-   "areaMm2": 162097.8510149998,
+   "perimeterMm": 1747.6256271499587,
+   "areaMm2": 161210.51492049982,
    "bboxMm": [
     309.61499999999995,
     628.127
@@ -22995,54 +23037,54 @@
    "notches": 0
   },
   "JKT_SLEEVE_L_M": {
-   "perimeterMm": 1730.454618984261,
-   "areaMm2": 199266.37094300048,
+   "perimeterMm": 1766.5928829300196,
+   "areaMm2": 207216.23783099966,
    "bboxMm": [
     491.702,
-    533.415
+    555.522
    ],
    "quantity": "1",
    "grain": 1,
    "notches": 4
   },
   "JKT_SLEEVE_R_M": {
-   "perimeterMm": 1730.4538038551464,
-   "areaMm2": 199266.43221500044,
+   "perimeterMm": 1766.591321919111,
+   "areaMm2": 207216.19065750047,
    "bboxMm": [
     491.702,
-    533.4140000000001
+    555.522
    ],
    "quantity": "1",
    "grain": 1,
    "notches": 4
   },
   "JKT_WB_FRONT_TAB_L_M": {
-   "perimeterMm": 225.13800003568926,
-   "areaMm2": 3154.139998999992,
+   "perimeterMm": 215.13700002769318,
+   "areaMm2": 2891.268714999984,
    "bboxMm": [
     52.56999999999999,
-    60.00100000000009
+    55.0
    ],
    "quantity": "1",
    "grain": 1,
    "notches": 0
   },
   "JKT_WB_FRONT_TAB_R_M": {
-   "perimeterMm": 225.13800003568932,
-   "areaMm2": 3154.139999000021,
+   "perimeterMm": 215.13600003720472,
+   "areaMm2": 2891.242430000013,
    "bboxMm": [
     52.56999999999999,
-    60.000999999999976
+    55.0
    ],
    "quantity": "1",
    "grain": 1,
    "notches": 0
   },
   "JKT_WB_RIB_BACK_S1_M": {
-   "perimeterMm": 1006.8740007640176,
-   "areaMm2": 5895.4072129999695,
+   "perimeterMm": 1043.6630006962853,
+   "areaMm2": 6116.072227499928,
    "bboxMm": [
-    491.438,
+    509.832,
     12.0150000000001
    ],
    "quantity": "1",
@@ -23050,10 +23092,10 @@
    "notches": 0
   },
   "JKT_WB_RIB_BACK_S2_M": {
-   "perimeterMm": 1006.8730009568999,
-   "areaMm2": 5897.239634999976,
+   "perimeterMm": 1043.663000923876,
+   "areaMm2": 6117.979702500015,
    "bboxMm": [
-    491.43699999999995,
+    509.83200000000005,
     12.014999999999986
    ],
    "quantity": "1",
@@ -23061,10 +23103,10 @@
    "notches": 0
   },
   "JKT_WB_RIB_BACK_S3_M": {
-   "perimeterMm": 1006.8746741132214,
-   "areaMm2": 6098.227704000034,
+   "perimeterMm": 1043.6635776767814,
+   "areaMm2": 6326.48479000009,
    "bboxMm": [
-    491.436,
+    509.83099999999996,
     12.817999999999984
    ],
    "quantity": "1",
@@ -23072,10 +23114,10 @@
    "notches": 0
   },
   "JKT_WB_RIB_BACK_S4_M": {
-   "perimeterMm": 1006.8716774324979,
-   "areaMm2": 5695.97138199996,
+   "perimeterMm": 1043.6635808260153,
+   "areaMm2": 5909.190212999951,
    "bboxMm": [
-    491.43500000000006,
+    509.831,
     12.01400000000001
    ],
    "quantity": "1",
@@ -23083,10 +23125,10 @@
    "notches": 0
   },
   "JKT_WB_RIB_BACK_S5_M": {
-   "perimeterMm": 1006.869000889005,
-   "areaMm2": 5899.050799500023,
+   "perimeterMm": 1043.6580007379523,
+   "areaMm2": 6119.853765500055,
    "bboxMm": [
-    491.43499999999995,
+    509.82899999999995,
     12.016000000000076
    ],
    "quantity": "1",
@@ -23207,12 +23249,12 @@
  "traceability": {
   "patternJson": {
    "path": "garment-spec\\JACKETEK_FACTORY_MASTER_ORIG_R2\\traceability\\engineering-pattern.json",
-   "sha256": "1d7dc51397415358cc8b6b8d3c0870dc0686b0b7e6da1426008e5c4d1938fcc3",
+   "sha256": "13986fe8399af82c2e9502d538eeb1b27115ef5a314e0018b5cafe1458d8e7c7",
    "exists": true
   },
   "originalBasePattern": {
    "path": "garment-spec\\JACKETEK_FACTORY_MASTER_ORIG_R2\\traceability\\original-base-pattern.json",
-   "sha256": "dc6dc3092ed7c34d67dd6dd3ad487ccd36f9de26992e7ce9e9b42bf3045c556f",
+   "sha256": "ec7f6505bcdf57d995084636e80a5bc7315cb8e83bafc4ea8d483c5936419c3f",
    "exists": true
   },
   "sourceZpac": {
@@ -23237,7 +23279,7 @@
   },
   "placement": {
    "path": "garment-spec\\JACKETEK_FACTORY_MASTER_ORIG_R2\\traceability\\placement-original-base.json",
-   "sha256": "53e964919c6199c650caafb0256f2a63b7044f734f744ff46a5cb95394489f4c",
+   "sha256": "2e04cef55157b35b3a2299b21b63983b173b942c2dd4a28da17ecc4492d2b9f1",
    "exists": true
   },
   "designChangeCHG02": {
@@ -23245,9 +23287,9 @@
    "sha256": "579c8fa3901a73b694f09f9d4fa111d6aef7c03b8519714655497a13db0d61f8",
    "exists": true
   },
-  "devTechPack": {
-   "path": "server-data\\techpacks\\live-designs\\D-59a2a5aab079\\DEV-01\\JACKETEK-Development-Tech-Pack.pdf",
-   "sha256": "1cb47f8abaa4692fef3efef82d036768f7fe89e64e306ab046f69cc886b817fe",
+  "referenceDesign": {
+   "path": "garment-spec\\JACKETEK_R2_BUILD_SOURCES\\reference-design\\D-59a2a5aab079\\DEV-01\\design-config.json",
+   "sha256": "835b4b5d5cc6e79eab634145444cea167809663ea1604eaef11449747236fdd9",
    "exists": true
   },
   "masterSpecV02": {
@@ -23293,19 +23335,19 @@
  },
  "originalVsChart": {
   "B01": {
-   "originalMm": 579.4239628742531
+   "originalMm": 579.614306223781
   },
   "B06": {
    "originalMm": 665.9837560137946
   },
   "B09": {
-   "originalMm": 524.5700936103548
+   "originalMm": 510.0000000000001
   },
   "S02-E": {
-   "originalMm": 592.9445943382948
+   "originalMm": 615.0003659999999
   },
   "B03": {
-   "originalMm": 533.9479088112125
+   "originalMm": 543.9611212376803
   }
  }
 }

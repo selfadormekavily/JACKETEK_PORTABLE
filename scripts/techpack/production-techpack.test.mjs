@@ -22,6 +22,9 @@ const SKIP_GENERATION = MISSING_LIBRARY_ASSETS.length
   ? `full embroidery library not installed (${MISSING_LIBRARY_ASSETS.length} asset(s) of the reference design missing, e.g. ${MISSING_LIBRARY_ASSETS[0]})`
   : false;
 const CHG04 = JSON.parse(readFileSync(join(ROOT, "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/design-change-CHG-04.json"), "utf8"));
+// R2 reference artwork: CHG-04 sizes at the current positions (CHG-05, 2026-12-08: chest patches 20.00 cm below the HPS, longer sleeves)
+const PLACED = new Map(JSON.parse(readFileSync(join(ROOT, "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/factory-master-data.json"), "utf8")).placement.artwork.map((a) => [a.artworkId, a.physical]));
+const R2ART = CHG04.artwork.map((a) => ({ ...a, centreCm: PLACED.get(a.id).centreCm, rotationDeg: PLACED.get(a.id).rotationDeg }));
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const clone = (x) => structuredClone(x);
 
@@ -44,6 +47,8 @@ before(async () => {
 });
 after(() => {
   try { orders.db.close(); } catch {}
+  // PTP_KEEP_SAMPLES=<dir>: keep the generated sample customer Tech Packs (reference design + two variants) for review
+  if (process.env.PTP_KEEP_SAMPLES) cpSync(join(process.env.DATA_DIR, "production-techpacks"), process.env.PTP_KEEP_SAMPLES, { recursive: true });
   try { rmSync(TMP, { recursive: true, force: true }); } catch {}
 });
 import { createRequire } from "node:module";
@@ -138,7 +143,7 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     const spec = readSpec(refRun);
     assert.equal(spec.artwork.length, 7);
     for (const a of spec.artwork) {
-      const r = CHG04.artwork.find((x) => x.id.endsWith(a.artworkId.slice(7)));
+      const r = R2ART.find((x) => x.id.endsWith(a.artworkId.slice(7)));
       assert.ok(r, a.artworkId);
       assert.equal(a.placement.status, "R2_REFERENCE_EXACT", a.artworkId);
       assert.ok(Math.abs(a.sizeCm[0] - r.sizeCm[0]) < 0.011 && Math.abs(a.sizeCm[1] - r.sizeCm[1]) < 0.011, `${a.artworkId} size`);
@@ -225,7 +230,7 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     assert.ok(name.file, "text drawn to an artwork file");
     // Moved / scaled flag: size from the live zone rule, centre derived from R2 (front right: x toward the side seam = −zone x)
     const flag = A.artwork.find((a) => a.zoneId === "rightChest");
-    const ref = CHG04.artwork.find((x) => x.id === "ART-04-RIGHT_CHEST");
+    const ref = R2ART.find((x) => x.id === "ART-04-RIGHT_CHEST");
     assert.equal(flag.placement.status, "DERIVED_FROM_R2_REFERENCE");
     assert.ok(flag.sizeCm[0] < ref.sizeCm[0]);
     assert.ok(Math.abs(flag.sizeCm[0] / flag.sizeCm[1] - ref.sizeCm[0] / ref.sizeCm[1]) < 0.01, "flag proportions kept");

@@ -9,6 +9,7 @@ traceability/*
 !traceability/supplier-package-verification.json
 !traceability/factory-master-data.json
 !traceability/design-change-CHG-04.json
+!traceability/design-change-CHG-05.json
 !traceability/supplier-build/
 traceability/supplier-build/*
 !traceability/supplier-build/artwork-manifest.json
