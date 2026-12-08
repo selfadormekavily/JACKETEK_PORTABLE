@@ -6,14 +6,114 @@
     "name": "JACKETEK Varsity Jacket",
     "productId": "fidelio-varsity"
   },
-  "revision": "R2",
-  "engineeringRevision": "ORIG-R2 (CHG-02 + CHG-04 + CHG-05)",
+  "revision": "R2-CHG06",
+  "engineeringRevision": "ORIG-R2 (CHG-02 + CHG-04 + CHG-05 + CHG-06)",
   "revisionDate": "2026-12-08",
   "revisionChanges": [
     "CHG-02",
     "CHG-04",
-    "CHG-05"
+    "CHG-05",
+    "CHG-06"
   ],
+  "designBaseline": {
+    "id": "CHG-06",
+    "title": "Balanced Oversized M (Option B)",
+    "approvedBy": "JACKETEK owner",
+    "approvalScope": "design direction / engineering target only — NOT approval for bulk manufacturing",
+    "register": [
+      {
+        "dimension": "Chest circumference",
+        "pom": "B01-C",
+        "beforeCm": 115.92,
+        "targetCm": 128,
+        "resultCm": 128,
+        "deviationCm": 0,
+        "toleranceCm": 0.1,
+        "status": "MET"
+      },
+      {
+        "dimension": "Across shoulder (SP–SP, back)",
+        "pom": "B09",
+        "beforeCm": 51,
+        "targetCm": 57,
+        "resultCm": 57,
+        "deviationCm": 0,
+        "toleranceCm": 0.05,
+        "status": "MET"
+      },
+      {
+        "dimension": "Back length from HPS",
+        "pom": "B07",
+        "beforeCm": 68.71,
+        "targetCm": 69.7,
+        "resultCm": 69.71,
+        "deviationCm": 0.01,
+        "toleranceCm": 0.05,
+        "status": "MET"
+      },
+      {
+        "dimension": "Centre-back length",
+        "pom": "B06",
+        "beforeCm": 66.01,
+        "targetCm": 67,
+        "resultCm": 67.01,
+        "deviationCm": 0.01,
+        "toleranceCm": 0.05,
+        "status": "MET"
+      },
+      {
+        "dimension": "Sleeve SP → cuff edge",
+        "pom": "S02-E",
+        "beforeCm": 61,
+        "targetCm": 58,
+        "resultCm": 58,
+        "deviationCm": 0,
+        "toleranceCm": 0.05,
+        "status": "MET"
+      },
+      {
+        "dimension": "CB → cuff reach",
+        "pom": "S01",
+        "beforeCm": 86.5,
+        "targetCm": 86.5,
+        "resultCm": 86.5,
+        "deviationCm": 0,
+        "toleranceCm": 0.1,
+        "status": "MET"
+      },
+      {
+        "dimension": "Armhole depth",
+        "pom": "B14",
+        "beforeCm": 30.28,
+        "targetCm": 33.3,
+        "resultCm": 33.28,
+        "deviationCm": -0.02,
+        "toleranceCm": 0.05,
+        "status": "MET"
+      },
+      {
+        "dimension": "Sleeve cap height",
+        "pom": "S10",
+        "beforeCm": 10.11,
+        "targetCm": 7.1,
+        "resultCm": 7.11,
+        "deviationCm": 0.01,
+        "toleranceCm": 0.05,
+        "status": "MET"
+      },
+      {
+        "dimension": "Full bicep width at the underarm (cap-base) line, flat",
+        "pom": "cap base",
+        "beforeCm": 49.17,
+        "targetCm": 55.2,
+        "resultCm": 54.95,
+        "deviationCm": -0.25,
+        "toleranceCm": 0.5,
+        "status": "MET (study estimate ±1 cm)",
+        "note": "result of the cap re-solve (cap − armhole kept exactly); the study value was a first-order estimate"
+      }
+    ]
+  },
   "baseSize": "ORIGINAL BASE SIZE",
   "grading": {
     "status": "MISSING",
@@ -23,7 +123,7 @@
     "status": "PENDING_OWNER_APPROVAL",
     "approvedBy": null,
     "approvedAt": null,
-    "note": "Latest engineering revision (owner-requested CHG-04 + owner pattern correction CHG-05, 2026-12-08). Package status: FOR SAMPLE DEVELOPMENT — NOT APPROVED FOR BULK PRODUCTION. Sew line only; not cut-ready until FC-01."
+    "note": "Latest engineering revision (owner-requested CHG-04 + owner pattern correction CHG-05 + Balanced Oversized M CHG-06, 2026-12-08; CHG-06 approved as a design direction only). Package status: FOR SAMPLE DEVELOPMENT — NOT APPROVED FOR BULK PRODUCTION. Sew line only; not cut-ready until FC-01."
   },
   "lineage": [
     {
@@ -42,8 +142,13 @@
       "path": "external backup C:/JACKETEK_BACKUPS/techpack-cleanup-2026-11-25 (comparison data: garment-spec/JACKETEK_R2_BUILD_SOURCES/R1-comparison)"
     },
     {
-      "revision": "ORIG-R2 (CHG-02 + CHG-04 + CHG-05)",
-      "status": "CURRENT ENGINEERING REVISION — PENDING OWNER APPROVAL",
+      "revision": "ORIG-R2 state CHG-05 (registry revision R2)",
+      "status": "SUPERSEDED by CHG-06 on 2026-12-08 — customer packs generated against it keep their own snapshot folder (R2-…)",
+      "path": "external backup C:/JACKETEK_BACKUPS/chg06-oversized-m-2026-12-08 (record: traceability/design-change-CHG-05.json)"
+    },
+    {
+      "revision": "ORIG-R2 (CHG-02 + CHG-04 + CHG-05 + CHG-06) — registry revision R2-CHG06",
+      "status": "CURRENT ENGINEERING REVISION — PENDING OWNER APPROVAL (design direction approved; no bulk approval)",
       "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2 + garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2"
     }
   ],
@@ -56,138 +161,163 @@
     "zip": {
       "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2.zip",
       "role": "supplier package ZIP",
-      "bytes": 33270430,
-      "sha256": "884ee9d1c52d6663cbe345c99c7b7eafe1e8dae90f7cf5cb4396b4d6871fc83d"
+      "bytes": 33210496,
+      "sha256": "751ac80110553355fe43755a8c3bcd8fa03cc06edfcba8138f40db9d111a43a6",
+      "external": true
     },
     "files": [
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/01_TECH_PACK/JACKETEK_Supplier_Tech_Pack.pdf",
         "role": "supplier package",
-        "bytes": 6656555,
-        "sha256": "77a9c7bdce8a663e3d33b642d2500a958ee6aa0b24d98aaead7d1374d17b5f66"
+        "bytes": 6651259,
+        "sha256": "0774cf9dbcfb41378280881985adffa8d33b5b2e9a5b601042b886a11645c095",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/02_PATTERNS/JACKETEK_JKT-VJ-01_R2_Cutting_and_Piece_Inventory.xlsx",
         "role": "supplier package",
-        "bytes": 10830,
-        "sha256": "e93ea10d4445f9f3a11827c3c86990f383dfba9df315ce9d11f99a28d28ccf77"
+        "bytes": 10833,
+        "sha256": "6ba6412f2c46a8d1699bfcaa7f4fda8c70a1b304791ae248550e6270433cec6e",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/02_PATTERNS/JACKETEK_JKT-VJ-01_R2_Production_Pattern.dxf",
         "role": "supplier package",
-        "bytes": 75491,
-        "sha256": "83136a3d11f6419f7a217fd811a56994df1b95a079530aa73ecb9c5c51b8eb1a"
+        "bytes": 75514,
+        "sha256": "0f9415c1366a5da4f2da85d730cb659ed1bc94adbaf2236ce9e7c939adb873a7",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/02_PATTERNS/JACKETEK_Pattern_Sheets_1to1.pdf",
         "role": "supplier package",
-        "bytes": 123916,
-        "sha256": "595b3ea7388fdd62dcdc0998c1e8ef03c22e14fce522c9037b453e963dd242c9"
+        "bytes": 124189,
+        "sha256": "6909c65d1d934e815a06a5c7e5102f49039d48281c68906d95ad2c2a3c56fe22",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/Artwork_Masters/ART-01_Back_Name_Text_COLOUR-IVORY.png",
         "role": "supplier package",
         "bytes": 44645,
-        "sha256": "ea736e131506cf97db26129daefa113969b69d5f240b9ff36c55b0caedc61859"
+        "sha256": "ea736e131506cf97db26129daefa113969b69d5f240b9ff36c55b0caedc61859",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/Artwork_Masters/ART-01_Back_Name_Text_MASTER.png",
         "role": "supplier package",
         "bytes": 70666,
-        "sha256": "c09d87fb066b8fce6a6df578b44d0cbda5628e3d960fca5d9c602b4a36d44ad0"
+        "sha256": "c09d87fb066b8fce6a6df578b44d0cbda5628e3d960fca5d9c602b4a36d44ad0",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/Artwork_Masters/ART-02_Left_Sleeve_Emblem_MASTER.png",
         "role": "supplier package",
         "bytes": 3700109,
-        "sha256": "e3e60c39774a7e7801bdfae5ec3a1a7ab0e9b0de0a1a7cec1c29ab29d254ee86"
+        "sha256": "e3e60c39774a7e7801bdfae5ec3a1a7ab0e9b0de0a1a7cec1c29ab29d254ee86",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/Artwork_Masters/ART-03_YO_Chest_Patch_MASTER.png",
         "role": "supplier package",
         "bytes": 1016058,
-        "sha256": "203043eee4312c37d0ebed9973ce8fa7afc9d9791c9ce3f7cb1bcee2d49557ac"
+        "sha256": "203043eee4312c37d0ebed9973ce8fa7afc9d9791c9ce3f7cb1bcee2d49557ac",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/Artwork_Masters/ART-04_Iraq_Flag_Chest_Patch_MASTER.png",
         "role": "supplier package",
         "bytes": 4043493,
-        "sha256": "d45bd6293c2300a5fb24f002e88e926790388720bcff7ae1f7e786f5f785c36b"
+        "sha256": "d45bd6293c2300a5fb24f002e88e926790388720bcff7ae1f7e786f5f785c36b",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/Artwork_Masters/ART-05_Back_SENIOR_2027_MASTER.png",
         "role": "supplier package",
         "bytes": 843914,
-        "sha256": "39f7d05eca52fe395698e96ab006d05904d63928e6f1b4d46ad920fe4a54efa7"
+        "sha256": "39f7d05eca52fe395698e96ab006d05904d63928e6f1b4d46ad920fe4a54efa7",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/Artwork_Masters/ART-06_Right_Sleeve_Number_09_MASTER.png",
         "role": "supplier package",
         "bytes": 3447619,
-        "sha256": "32de2606f789dbb18ca7287eb6e733ece8ed36f14b19639f65f3f71f193c5645"
+        "sha256": "32de2606f789dbb18ca7287eb6e733ece8ed36f14b19639f65f3f71f193c5645",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/Artwork_Masters/ART-07_Right_Sleeve_Arabic_Text_COLOUR-IVORY.png",
         "role": "supplier package",
         "bytes": 39482,
-        "sha256": "37120dbf8172fc7d344843f4f197ea41f4e29feb9fefb1bcde802e8f9fca200c"
+        "sha256": "37120dbf8172fc7d344843f4f197ea41f4e29feb9fefb1bcde802e8f9fca200c",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/Artwork_Masters/ART-07_Right_Sleeve_Arabic_Text_MASTER.png",
         "role": "supplier package",
         "bytes": 65213,
-        "sha256": "55e515d24fef0997c2d787957df452d9833bdf388d6adf7c474b22c9061a03a2"
+        "sha256": "55e515d24fef0997c2d787957df452d9833bdf388d6adf7c474b22c9061a03a2",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/JACKETEK_Artwork_Placement_Diagrams.pdf",
         "role": "supplier package",
-        "bytes": 130454,
-        "sha256": "d652e79e8ff540bfef54f104a35b30638afdebbc168b683522fd27837269f723"
+        "bytes": 120200,
+        "sha256": "d0c17e9722955885e22f27eee5350ab6b5a6b940118ac66f35f7d3f35507820c",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/03_ARTWORK/JACKETEK_Artwork_Specification_Sheets_FULL-SIZE.pdf",
         "role": "supplier package",
-        "bytes": 13800429,
-        "sha256": "cdcddd1c5c8953b0e1f9c2a97646948953e6f6fb1aef5d075cd006edeb206e19"
+        "bytes": 13763691,
+        "sha256": "fb0e397aa43cc62554604e48212e50551bd16b1c29c082925b2d86bd9c757fd2",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/04_MATERIALS/JACKETEK_Supplier_BOM.xlsx",
         "role": "supplier package",
-        "bytes": 6864,
-        "sha256": "8860031856445afcebc57b8face713cebb179ada7b634e6d713ccdf8cebeb297"
+        "bytes": 6863,
+        "sha256": "12d127e313e6dbdbff0ffbcde3e048e8011caaacfdbb149520c82710f524d7f8",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/05_FACTORY_CONFIRMATION/JACKETEK_Factory_Confirmation_Sheet.pdf",
         "role": "supplier package",
-        "bytes": 65664,
-        "sha256": "b59e4c21b4794f68ebca8d66f528a2b23c3bb8cea34e6fa69cb0187e7532ae8b"
+        "bytes": 65665,
+        "sha256": "e17527ae0da5d7e86652ef7bafa4171e5cc1a31a0c5f3913e86e2a781b8a510c",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/05_FACTORY_CONFIRMATION/JACKETEK_Factory_Confirmation_Sheet.xlsx",
         "role": "supplier package",
-        "bytes": 6606,
-        "sha256": "34f7a1c2f899eecf06e38042f4547b9b1acb821c266db80d0036a969f7399c12"
+        "bytes": 6605,
+        "sha256": "07a79f62d1922ca3cfbb64eef597033c7fb5111e3664a43c1afe67c6345df160",
+        "external": true
       },
       {
         "path": "garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/README.txt",
         "role": "supplier package",
         "bytes": 840,
-        "sha256": "8e39e34ae30d891d8d9922b7e957937fea7bf292061ef5adbcba2c14b95d43f7"
+        "sha256": "8e39e34ae30d891d8d9922b7e957937fea7bf292061ef5adbcba2c14b95d43f7",
+        "external": true
       }
     ],
     "verification": {
       "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-package-verification.json",
-      "role": "R2 package verification (22 checks)",
-      "bytes": 6886,
-      "sha256": "3cfc95e1f363930181d4d37677d4b67811a7e0fdc21063522fbc91c0f0ffc8f0"
+      "role": "R2 package verification (24 checks)",
+      "bytes": 7196,
+      "sha256": "865c2028f5eedf590bf66b0513e18778074bb69d590aceba0de4185d1b019932"
     }
+  },
+  "externalAssets": {
+    "policy": "Supplier package files and ZIP are pinned but not tracked in Git: they carry the reference design's artwork masters (restricted / unlicensed character artwork) and licensed-pattern derivatives. Everything else the generator reads is tracked.",
+    "provision": "node scripts/techpack-master/provision-external-assets.mjs --from <JACKETEK_SUPPLIER_PACKAGE_R2.zip from the owner / external backup>",
+    "check": "node scripts/techpack-master/provision-external-assets.mjs --check"
   },
   "engineeringData": [
     {
       "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/factory-master-data.json",
       "role": "base-size POMs and pattern data",
-      "bytes": 482759,
-      "sha256": "d7baa31bb776fca06c0b3b711dd57b6ff1e9d7b45f1399d9c97ba30d0d3b2646"
+      "bytes": 483298,
+      "sha256": "c672dc21f04e4e11018dacc5982d02f9955fc0986df8c73e0ad1181d12e10f2c"
     },
     {
       "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/design-change-CHG-04.json",
@@ -197,45 +327,51 @@
     },
     {
       "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/design-change-CHG-05.json",
-      "role": "CHG-05 owner pattern correction 2026-12-08 (shoulder, sleeve, back hem, chest patch drop, 5.5 cm ribs)",
+      "role": "CHG-05 owner pattern correction 2026-12-08 (historical: superseded in part by CHG-06)",
       "bytes": 12495,
       "sha256": "cfee367f06318dd8d581cd8999a284475b40fe945001741f7ba9c281484b1968"
     },
     {
-      "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-build/artwork-manifest.json",
-      "role": "R2 artwork manifest",
-      "bytes": 6695,
-      "sha256": "8e8554cc63341da4b183a774f06ace74b6d97280c463b3e3433fb7ca3190fded"
+      "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/design-change-CHG-06.json",
+      "role": "CHG-06 Balanced Oversized M 2026-12-08 (Option B: chest 128, shoulder 57, dropped shoulder, 90 cm waistband rib)",
+      "bytes": 22208,
+      "sha256": "141500dcfe463c4663800a4fe2473dd21e74a4b64565271ecabbf76eb77d4b3f"
     },
     {
-      "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-build/callouts.json",
-      "role": "flat-view callout positions",
-      "bytes": 2358,
-      "sha256": "7462a1c7b4d4735d6bf75be41b85b463124f306c25b273e338ccda8f391deaae"
+      "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-build/artwork-manifest.json",
+      "role": "R2 artwork manifest",
+      "bytes": 6694,
+      "sha256": "27707caa719480877d97ff2fae3f34921a06b1e21b989486348941cd6fd10619"
+    },
+    {
+      "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-build/flat-vector-anchors.json",
+      "role": "flat-view anchor positions (all zones, current geometry)",
+      "bytes": 1646,
+      "sha256": "a31cf3ae38c4f83387efdca500dd5c1949f64bb4557aac33c12534058d748ebd"
     },
     {
       "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-build/confirm-items.json",
       "role": "factory confirmation items FC-01…FC-10",
       "bytes": 2527,
-      "sha256": "429d39dd9ae217862039c887bd68b068c40e77deaad1d9cbe0f254547076c46f"
+      "sha256": "19eb3a283c7fb47a3165140b6e4c2e53e08453ea8ddb9800d4f324b083a23419"
     },
     {
-      "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-build/flat-front.png",
+      "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-build/flat-vector-front.png",
       "role": "technical flat — front",
-      "bytes": 875451,
-      "sha256": "d21baca8ccea928a0ff27642a12e3377e6bd6fbbcd2104bca8ee545801e602e0"
+      "bytes": 208180,
+      "sha256": "5446f023ad8b4572fb7059bd6c1b5be1d3719888f39bd219a3902941f1c2c321"
     },
     {
-      "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-build/flat-back.png",
+      "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/supplier-build/flat-vector-back.png",
       "role": "technical flat — back",
-      "bytes": 840330,
-      "sha256": "1cf53d5f51d9fe146bfb1d4ffa8d25b9234ac00ec85dbaceb98b631b93ff5848"
+      "bytes": 149808,
+      "sha256": "ee62af6c71c8da1bac8961aaaad61a0f61d4eecdb1e80645934ef15bc45d271a"
     },
     {
       "path": "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/JACKETEK_ORIGINAL_Patterns_1to1.dxf",
       "role": "internal engineering DXF (R2)",
-      "bytes": 143120,
-      "sha256": "8708e9ab68fd44933f5b1231240a1ed77f89ea88cb631c843f292efb70780b19"
+      "bytes": 143142,
+      "sha256": "9506289e287bcf876a35bbcba02cce1e45c9fff2978980227342f1add02fdf21"
     },
     {
       "path": "garment-spec/JACKETEK_R2_BUILD_SOURCES/reference-design/D-59a2a5aab079/DEV-01/design-config.json",
@@ -326,21 +462,21 @@
       "customerField": "artwork"
     }
   ],
-  "flatViewsNote": "Flat illustrations were drawn before the 2026-12-08 pattern update (shoulder 51.0 cm, back hem 55.5 cm, sleeve 55.5 cm, chest patches 20.0 cm below the HPS, 5.5 cm ribs); the measurements and the R2 patterns govern.",
+  "flatViewsNote": "Flats are drawn from the current R2 pattern sew lines (CHG-06), NOT TO SCALE; the reference design's artwork is not shown. Measurements and the R2 patterns govern.",
   "keyPoms": [
     {
-      "id": "B01",
+      "id": "B01-C",
       "group": "Body",
-      "name": "Half chest — flat width, 2.54 cm below the armhole (underarm) point",
-      "baseSizeCm": 57.96,
-      "class": "PATTERN",
+      "name": "Chest circumference (derived: 2 × B01)",
+      "baseSizeCm": 128,
+      "class": "CALCULATED",
       "status": "PROPOSED"
     },
     {
       "id": "B03",
       "group": "Body",
       "name": "Body width at waistband seam — flat (shell edge, before rib)",
-      "baseSizeCm": 54.39,
+      "baseSizeCm": 58.39,
       "class": "PATTERN",
       "status": "PROPOSED"
     },
@@ -348,15 +484,15 @@
       "id": "B06",
       "group": "Body",
       "name": "Centre-back length — collar seam → finished waistband edge",
-      "baseSizeCm": 66.01,
+      "baseSizeCm": 67.01,
       "class": "PATTERN + RIB",
       "status": "PROPOSED"
     },
     {
-      "id": "B08",
+      "id": "B07",
       "group": "Body",
-      "name": "Front length from HPS (vertical)",
-      "baseSizeCm": 68.31,
+      "name": "Back length from HPS (vertical)",
+      "baseSizeCm": 69.71,
       "class": "PATTERN + RIB",
       "status": "PROPOSED"
     },
@@ -364,7 +500,7 @@
       "id": "B09",
       "group": "Body",
       "name": "Across shoulder — shoulder point to shoulder point, straight (back)",
-      "baseSizeCm": 51,
+      "baseSizeCm": 57,
       "class": "PATTERN",
       "status": "PROPOSED"
     },
@@ -372,7 +508,15 @@
       "id": "B14",
       "group": "Armhole",
       "name": "Armhole depth — HPS level to underarm level (vertical)",
-      "baseSizeCm": 30.28,
+      "baseSizeCm": 33.28,
+      "class": "PATTERN",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "S10",
+      "group": "Armhole",
+      "name": "Sleeve cap height (pattern)",
+      "baseSizeCm": 7.11,
       "class": "PATTERN",
       "status": "PROPOSED"
     },
@@ -380,15 +524,23 @@
       "id": "S02-E",
       "group": "Sleeve",
       "name": "Sleeve — shoulder point → finished cuff edge (secondary)",
-      "baseSizeCm": 61,
+      "baseSizeCm": 58,
       "class": "PATTERN + RIB",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "S01",
+      "group": "Sleeve",
+      "name": "Sleeve from CB → finished cuff edge (reference only)",
+      "baseSizeCm": 86.5,
+      "class": "CALCULATED",
       "status": "PROPOSED"
     },
     {
       "id": "S04",
       "group": "Sleeve",
       "name": "Bicep — flat width 2.54 cm below the underarm level",
-      "baseSizeCm": 24.05,
+      "baseSizeCm": 26.77,
       "class": "PATTERN",
       "status": "PROPOSED"
     },
@@ -411,9 +563,9 @@
     {
       "id": "R01",
       "group": "Rib",
-      "name": "Waistband rib visible height (production rib, CHG-05)",
+      "name": "Waistband rib visible height (production rib, CHG-06)",
       "baseSizeCm": 5.5,
-      "class": "PRODUCTION RIB (CHG-05)",
+      "class": "PRODUCTION RIB (CHG-06)",
       "status": "PROPOSED"
     }
   ],
@@ -469,7 +621,7 @@
     {
       "id": "FC-10",
       "title": "Rib stretch test",
-      "detail": "Knit a rib swatch and test stretch / recovery: waistband 87.0 cm rib stretched to 102.25 cm (17.5 %), cuff ring 21.0 cm stretched to 29.95 cm (42.6 %) and over the hand (≥ 26 cm) — must recover to the flat length with a gentle gather. Adjust the knitted length if not, and report before the sample.",
+      "detail": "Knit a rib swatch and test stretch / recovery: waistband 90.0 cm rib stretched to 110.25 cm (22.5 %), cuff ring 21.0 cm stretched to 29.95 cm (42.6 %) and over the hand (≥ 26 cm) — must recover to the flat length with a gentle gather. Adjust the knitted length if not, and report before the sample.",
       "area": "Materials"
     },
     {
@@ -493,16 +645,16 @@
         "x": -0.15,
         "y": 49.99
       },
-      "referenceRotationDeg": 0.6,
+      "referenceRotationDeg": 0.7,
       "referenceInZoneOffsetCm": [
         0,
         -1.15
       ],
       "flatCallout": {
         "view": "back",
-        "px": [
-          698.3,
-          837.5
+        "pct": [
+          50.109,
+          65.434
         ]
       }
     },
@@ -516,19 +668,19 @@
         9.74
       ],
       "referenceCentreCm": {
-        "x": 0.77,
-        "y": 13.11
+        "x": 0.92,
+        "y": 10.12
       },
-      "referenceRotationDeg": 8.6,
+      "referenceRotationDeg": 8.5,
       "referenceInZoneOffsetCm": [
         0.77,
         -0.68
       ],
       "flatCallout": {
-        "view": "back",
-        "px": [
-          374.7,
-          564.8
+        "view": "front",
+        "pct": [
+          70.195,
+          29.591
         ]
       }
     },
@@ -542,7 +694,7 @@
         8.12
       ],
       "referenceCentreCm": {
-        "x": 10.48,
+        "x": 11.92,
         "y": 20
       },
       "referenceRotationDeg": 4.3,
@@ -552,9 +704,9 @@
       ],
       "flatCallout": {
         "view": "front",
-        "px": [
-          829.3,
-          478.2
+        "pct": [
+          58.515,
+          31.795
         ]
       }
     },
@@ -568,7 +720,7 @@
         4.89
       ],
       "referenceCentreCm": {
-        "x": 10.21,
+        "x": 11.61,
         "y": 20
       },
       "referenceRotationDeg": -4,
@@ -578,9 +730,9 @@
       ],
       "flatCallout": {
         "view": "front",
-        "px": [
-          572.8,
-          476.8
+        "pct": [
+          41.71,
+          31.797
         ]
       }
     },
@@ -604,9 +756,9 @@
       ],
       "flatCallout": {
         "view": "back",
-        "px": [
-          698.3,
-          585.2
+        "pct": [
+          50.099,
+          39.965
         ]
       }
     },
@@ -620,19 +772,19 @@
         5.88
       ],
       "referenceCentreCm": {
-        "x": 0.7,
-        "y": 26.56
+        "x": 0.8,
+        "y": 23.57
       },
-      "referenceRotationDeg": -5.2,
+      "referenceRotationDeg": -4.9,
       "referenceInZoneOffsetCm": [
         0,
         1.44
       ],
       "flatCallout": {
-        "view": "back",
-        "px": [
-          1028.2,
-          556.6
+        "view": "front",
+        "pct": [
+          26.639,
+          46.066
         ]
       }
     },
@@ -646,29 +798,280 @@
         8.36
       ],
       "referenceCentreCm": {
-        "x": -0.45,
-        "y": 12.77
+        "x": -0.43,
+        "y": 9.77
       },
-      "referenceRotationDeg": -9.7,
+      "referenceRotationDeg": -9.2,
       "referenceInZoneOffsetCm": [
         0,
         0.15
       ],
       "flatCallout": {
-        "view": "back",
-        "px": [
-          1028.2,
-          556.6
+        "view": "front",
+        "pct": [
+          29.765,
+          29.798
         ]
       }
     }
   ],
+  "zoneAnchors": [
+    {
+      "zoneId": "leftChest",
+      "zoneName": "Left Chest",
+      "piece": "JKT_FRONT_L",
+      "frame": "x = cm from CF toward the side seam; y = cm below the front HPS",
+      "zoneCentreCm": {
+        "x": 10.48,
+        "y": 18.04
+      },
+      "zoneBoxCm": {
+        "width": 10,
+        "height": 10
+      },
+      "hasReferenceArtwork": true,
+      "flatCallout": {
+        "view": "front",
+        "pct": [
+          57.487,
+          29.565
+        ]
+      }
+    },
+    {
+      "zoneId": "rightChest",
+      "zoneName": "Right Chest",
+      "piece": "JKT_FRONT_R",
+      "frame": "x = cm from CF toward the side seam; y = cm below the front HPS",
+      "zoneCentreCm": {
+        "x": 10.21,
+        "y": 18.19
+      },
+      "zoneBoxCm": {
+        "width": 10,
+        "height": 10
+      },
+      "hasReferenceArtwork": true,
+      "flatCallout": {
+        "view": "front",
+        "pct": [
+          42.711,
+          29.736
+        ]
+      }
+    },
+    {
+      "zoneId": "mainBack",
+      "zoneName": "Main Back",
+      "piece": "JKT_BACK",
+      "frame": "x = cm from CB (+ wearer's left, − wearer's right); y = cm below the back HPS line",
+      "zoneCentreCm": {
+        "x": -0.15,
+        "y": 27.58
+      },
+      "zoneBoxCm": {
+        "width": 30,
+        "height": 29.19
+      },
+      "hasReferenceArtwork": true,
+      "flatCallout": {
+        "view": "back",
+        "pct": [
+          50.109,
+          39.965
+        ]
+      }
+    },
+    {
+      "zoneId": "backQuote",
+      "zoneName": "Lower Back Text",
+      "piece": "JKT_BACK",
+      "frame": "x = cm from CB (+ wearer's left, − wearer's right); y = cm below the back HPS line",
+      "zoneCentreCm": {
+        "x": -0.15,
+        "y": 48.85
+      },
+      "zoneBoxCm": {
+        "width": 30,
+        "height": 7
+      },
+      "hasReferenceArtwork": true,
+      "flatCallout": {
+        "view": "back",
+        "pct": [
+          50.109,
+          64.132
+        ]
+      }
+    },
+    {
+      "zoneId": "leftSleeveUpper",
+      "zoneName": "Left Sleeve — Upper",
+      "piece": "JKT_SLEEVE_L",
+      "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
+      "zoneCentreCm": {
+        "x": -0.05,
+        "y": 9.71
+      },
+      "zoneBoxCm": {
+        "width": 8.4,
+        "height": 11.2
+      },
+      "hasReferenceArtwork": true,
+      "flatCallout": {
+        "view": "front",
+        "pct": [
+          70.195,
+          29.591
+        ]
+      }
+    },
+    {
+      "zoneId": "leftSleeveMiddle",
+      "zoneName": "Left Sleeve — Middle",
+      "piece": "JKT_SLEEVE_L",
+      "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
+      "zoneCentreCm": {
+        "x": 0.4,
+        "y": 24.46
+      },
+      "zoneBoxCm": {
+        "width": 8.4,
+        "height": 11.2
+      },
+      "hasReferenceArtwork": false,
+      "flatCallout": {
+        "view": "front",
+        "pct": [
+          73.275,
+          45.62
+        ]
+      }
+    },
+    {
+      "zoneId": "leftSleeveLower",
+      "zoneName": "Left Sleeve — Lower",
+      "piece": "JKT_SLEEVE_L",
+      "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
+      "zoneCentreCm": {
+        "x": 0.9,
+        "y": 36.32
+      },
+      "zoneBoxCm": {
+        "width": 8.4,
+        "height": 11.2
+      },
+      "hasReferenceArtwork": false,
+      "flatCallout": {
+        "view": "front",
+        "pct": [
+          75.752,
+          58.508
+        ]
+      }
+    },
+    {
+      "zoneId": "rightSleeveUpper",
+      "zoneName": "Right Sleeve — Upper",
+      "piece": "JKT_SLEEVE_R",
+      "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
+      "zoneCentreCm": {
+        "x": -0.41,
+        "y": 9.9
+      },
+      "zoneBoxCm": {
+        "width": 8.4,
+        "height": 11.2
+      },
+      "hasReferenceArtwork": true,
+      "flatCallout": {
+        "view": "front",
+        "pct": [
+          29.765,
+          29.798
+        ]
+      }
+    },
+    {
+      "zoneId": "rightSleeveMiddle",
+      "zoneName": "Right Sleeve — Middle",
+      "piece": "JKT_SLEEVE_R",
+      "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
+      "zoneCentreCm": {
+        "x": 0.86,
+        "y": 24.87
+      },
+      "zoneBoxCm": {
+        "width": 8.4,
+        "height": 11.2
+      },
+      "hasReferenceArtwork": true,
+      "flatCallout": {
+        "view": "front",
+        "pct": [
+          26.639,
+          46.066
+        ]
+      }
+    },
+    {
+      "zoneId": "rightSleeveLower",
+      "zoneName": "Right Sleeve — Lower",
+      "piece": "JKT_SLEEVE_R",
+      "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line",
+      "zoneCentreCm": {
+        "x": 0.46,
+        "y": 36.45
+      },
+      "zoneBoxCm": {
+        "width": 8.4,
+        "height": 11.2
+      },
+      "hasReferenceArtwork": false,
+      "flatCallout": {
+        "view": "front",
+        "pct": [
+          24.221,
+          58.65
+        ]
+      }
+    }
+  ],
+  "ribConstruction": {
+    "waistband": {
+      "type": "FLAT-KNITTED TO SIZE (fully fashioned rib piece), single layer, knitted finished outer edge; not folded; not circular (the jacket opens at the front — the rib runs tab to tab); no join seam",
+      "finishedVisibleHeightMm": 55,
+      "knitHeightMm": "55 + attach seam allowance (FC-01)",
+      "knitLengthMm": "900 relaxed + 2 × end seam allowance to the tabs (FC-01)",
+      "cutFromRollAlternative": "NOT ALLOWED unless the factory confirms an equivalent: a cut rib has no finished edge and must be folded double (cut height = 2 × 55 + SA) — changes stripe layout and stiffness; needs owner approval"
+    },
+    "cuff": {
+      "type": "FLAT-KNITTED TO SIZE, single layer, knitted finished outer edge; short ends joined into a ring with one join seam (join on the sleeve underarm seam). Factory alternative: circular-knitted seamless ring of the same relaxed circumference (no join SA) — FC-10 confirms",
+      "finishedVisibleHeightMm": 55,
+      "knitHeightMm": "55 + attach seam allowance (FC-01)",
+      "knitLengthMm": "210 relaxed + 2 × join seam allowance (FC-01)",
+      "relaxedCircumferenceAfterJoinMm": 210
+    },
+    "collar": {
+      "type": "FLAT-KNITTED TO SIZE with fashioned ends, single layer, knitted finished outer edge; not folded",
+      "finishedVisibleHeightMm": 40,
+      "knitHeightMm": "40 + attach seam allowance (FC-01)"
+    },
+    "rule": "Visible height = knitted height − attach seam allowance. A 55 mm knitted strip sewn with a 10 mm seam shows only 45 mm. The DXF rib rectangles are drawn at the VISIBLE (sew-line) height: the attach edge is the sew line, the opposite long edge is the knitted finished edge (no allowance there).",
+    "elasticity": {
+      "waistband": "must extend ≥ 36 % without strain and recover ≥ 95 % after 1 min (FC-10); attach stretch 22.5 %",
+      "cuff": "must extend ≥ 60 % (attach stretch 42.6 %, hand passage 26 cm = 23.8 %) and recover ≥ 95 % (FC-10)",
+      "status": "CONDITIONAL — not verified until the FC-10 stretch / recovery test passes"
+    }
+  },
   "openItems": [
+    "First physical sample of the Balanced Oversized M (fit on a size-M body: shoulder drop, armhole mobility, sleeve length)",
+    "Website 3D model not updated to CHG-06 — no dimensional parity claimed",
     "Owner production approval of R2",
     "Grading for sizes other than the base size",
     "FC-01…FC-10 factory confirmation (FC-10 rib stretch test)",
     "Strike-off of every artwork (curvature / tilt on curved panels)",
     "CLO drape of R2 not run"
   ],
-  "sha256OfContent": "ba532ef36bc2bcf532291717dddd525a711ec7669f12cee0ed15560ba87395df"
+  "sha256OfContent": "f3feafc35918fc302f47ddcb8bbdec1e5304a467ff4d9d0ba14c5e89286561ca"
 }

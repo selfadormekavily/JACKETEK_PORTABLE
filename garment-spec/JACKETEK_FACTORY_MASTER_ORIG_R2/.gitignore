@@ -10,10 +10,11 @@ traceability/*
 !traceability/factory-master-data.json
 !traceability/design-change-CHG-04.json
 !traceability/design-change-CHG-05.json
+!traceability/design-change-CHG-06.json
 !traceability/supplier-build/
 traceability/supplier-build/*
 !traceability/supplier-build/artwork-manifest.json
-!traceability/supplier-build/callouts.json
 !traceability/supplier-build/confirm-items.json
-!traceability/supplier-build/flat-front.png
-!traceability/supplier-build/flat-back.png
+!traceability/supplier-build/flat-vector-anchors.json
+!traceability/supplier-build/flat-vector-front.png
+!traceability/supplier-build/flat-vector-back.png

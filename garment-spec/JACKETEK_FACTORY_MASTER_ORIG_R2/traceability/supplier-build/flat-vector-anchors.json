@@ -1,0 +1,113 @@
+{
+ "source": "sup_ribflat.flat_page \u2014 drawn from the current R2 pattern geometry (NOT TO SCALE); reference-design artwork hidden",
+ "views": {
+  "front": {
+   "file": "flat-vector-front.png",
+   "aspect": 1.59091
+  },
+  "back": {
+   "file": "flat-vector-back.png",
+   "aspect": 1.59091
+  }
+ },
+ "anchors": {
+  "rightChest": {
+   "view": "front",
+   "pct": [
+    42.711,
+    29.736
+   ]
+  },
+  "rightSleeveUpper": {
+   "view": "front",
+   "pct": [
+    29.765,
+    29.798
+   ]
+  },
+  "rightSleeveMiddle": {
+   "view": "front",
+   "pct": [
+    26.639,
+    46.066
+   ]
+  },
+  "rightSleeveLower": {
+   "view": "front",
+   "pct": [
+    24.221,
+    58.65
+   ]
+  },
+  "leftChest": {
+   "view": "front",
+   "pct": [
+    57.487,
+    29.565
+   ]
+  },
+  "leftSleeveUpper": {
+   "view": "front",
+   "pct": [
+    70.195,
+    29.591
+   ]
+  },
+  "leftSleeveMiddle": {
+   "view": "front",
+   "pct": [
+    73.275,
+    45.62
+   ]
+  },
+  "leftSleeveLower": {
+   "view": "front",
+   "pct": [
+    75.752,
+    58.508
+   ]
+  },
+  "mainBack": {
+   "view": "back",
+   "pct": [
+    50.109,
+    39.965
+   ]
+  },
+  "backQuote": {
+   "view": "back",
+   "pct": [
+    50.109,
+    64.132
+   ]
+  },
+  "@ART-01-BACK_QUOTE": {
+   "view": "back",
+   "pct": [
+    50.109,
+    65.434
+   ]
+  },
+  "@ART-03-LEFT_CHEST": {
+   "view": "front",
+   "pct": [
+    58.515,
+    31.795
+   ]
+  },
+  "@ART-04-RIGHT_CHEST": {
+   "view": "front",
+   "pct": [
+    41.71,
+    31.797
+   ]
+  },
+  "@ART-05-MAIN_BACK": {
+   "view": "back",
+   "pct": [
+    50.099,
+    39.965
+   ]
+  }
+ }
+}

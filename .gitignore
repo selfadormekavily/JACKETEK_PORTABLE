@@ -111,3 +111,11 @@ Thumbs.db
 /scripts/jacketek-a0/
 /scripts/jacketek-iran/
 /garment-spec/JACKETEK_R2_A0_PRINT_READY/
+
+# Supplier packages (R2 English + Persian) and their ZIPs: restricted reference-design artwork and licensed-pattern
+# derivatives — local / owner-distributed only. The registry pins them as external assets; install with
+# scripts/techpack-master/provision-external-assets.mjs --from <ZIP>. The A0 print set is ignored the same way.
+/garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/
+/garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2.zip
+/garment-spec/JACKETEK_R2_IRAN_SUPPLIER_PACKAGE/
+/garment-spec/JACKETEK_R2_IRAN_SUPPLIER_PACKAGE.zip

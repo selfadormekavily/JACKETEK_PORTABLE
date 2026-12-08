@@ -1,0 +1,830 @@
+{
+ "id": "CHG-06",
+ "date": "2026-12-08",
+ "title": "Balanced Oversized M (Option B)",
+ "approvedBy": "JACKETEK owner",
+ "approvalScope": "design direction / engineering target only — NOT approval for bulk manufacturing",
+ "revision": "ORIG-R2 (updated in place) — master registry revision R2-CHG06",
+ "source": {
+  "id": "CHG-06",
+  "title": "Balanced Oversized M (Option B)",
+  "date": "2026-12-08",
+  "approvedBy": "JACKETEK owner",
+  "approvalScope": "design direction / engineering target only — NOT approval for bulk manufacturing",
+  "study": "dev-output/R2_OVERSIZED_M_FEASIBILITY_STUDY/REPORT_AR.md (+ oversized_calc.py, oversized_calc_results.json)",
+  "optionB": {
+   "chestCm": 128.0,
+   "shoulderCm": 57.0,
+   "backLengthHpsCm": 69.7,
+   "cbLengthCm": 67.0,
+   "sleeveSpToCuffEdgeCm": 58.0,
+   "cbToCuffReachCm": 86.5,
+   "armholeDepthCm": 33.3,
+   "capHeightCm": 7.1,
+   "bicepFullWidthAtUnderarmLineCm": 55.2,
+   "cuffRibCm": [
+    21.0,
+    5.5
+   ],
+   "waistbandRibCm": [
+    90.0,
+    5.5
+   ]
+  }
+ },
+ "register": [
+  {
+   "dimension": "Chest circumference",
+   "pom": "B01-C",
+   "beforeCm": 115.92,
+   "targetCm": 128.0,
+   "resultCm": 128.0,
+   "deviationCm": 0.0,
+   "toleranceCm": 0.1,
+   "status": "MET"
+  },
+  {
+   "dimension": "Across shoulder (SP–SP, back)",
+   "pom": "B09",
+   "beforeCm": 51.0,
+   "targetCm": 57.0,
+   "resultCm": 57.0,
+   "deviationCm": 0.0,
+   "toleranceCm": 0.05,
+   "status": "MET"
+  },
+  {
+   "dimension": "Back length from HPS",
+   "pom": "B07",
+   "beforeCm": 68.71,
+   "targetCm": 69.7,
+   "resultCm": 69.71,
+   "deviationCm": 0.01,
+   "toleranceCm": 0.05,
+   "status": "MET"
+  },
+  {
+   "dimension": "Centre-back length",
+   "pom": "B06",
+   "beforeCm": 66.01,
+   "targetCm": 67.0,
+   "resultCm": 67.01,
+   "deviationCm": 0.01,
+   "toleranceCm": 0.05,
+   "status": "MET"
+  },
+  {
+   "dimension": "Sleeve SP → cuff edge",
+   "pom": "S02-E",
+   "beforeCm": 61.0,
+   "targetCm": 58.0,
+   "resultCm": 58.0,
+   "deviationCm": 0.0,
+   "toleranceCm": 0.05,
+   "status": "MET"
+  },
+  {
+   "dimension": "CB → cuff reach",
+   "pom": "S01",
+   "beforeCm": 86.5,
+   "targetCm": 86.5,
+   "resultCm": 86.5,
+   "deviationCm": 0.0,
+   "toleranceCm": 0.1,
+   "status": "MET"
+  },
+  {
+   "dimension": "Armhole depth",
+   "pom": "B14",
+   "beforeCm": 30.28,
+   "targetCm": 33.3,
+   "resultCm": 33.28,
+   "deviationCm": -0.02,
+   "toleranceCm": 0.05,
+   "status": "MET"
+  },
+  {
+   "dimension": "Sleeve cap height",
+   "pom": "S10",
+   "beforeCm": 10.11,
+   "targetCm": 7.1,
+   "resultCm": 7.11,
+   "deviationCm": 0.01,
+   "toleranceCm": 0.05,
+   "status": "MET"
+  },
+  {
+   "dimension": "Full bicep width at the underarm (cap-base) line, flat",
+   "pom": "cap base",
+   "beforeCm": 49.17,
+   "targetCm": 55.2,
+   "resultCm": 54.95,
+   "deviationCm": -0.25,
+   "toleranceCm": 0.5,
+   "status": "MET (study estimate ±1 cm)",
+   "note": "result of the cap re-solve (cap − armhole kept exactly); the study value was a first-order estimate"
+  }
+ ],
+ "rib": {
+  "waistband": {
+   "flatLengthMm": 900.0,
+   "visibleHeightMm": 55.0,
+   "bodyAttachLengthMm": 1102.55,
+   "bodySegmentsMm": {
+    "backHem": 595.0,
+    "frontLRibSection": 253.78,
+    "frontRRibSection": 253.78
+   },
+   "ribToBodyRatio": 0.8163,
+   "contractionPct": 18.4,
+   "attachStretchPct": 22.5,
+   "matchMarks": [
+    {
+     "at": "front L rib end (tab seam)",
+     "bodyMm": 0.0,
+     "ribMm": 0.0
+    },
+    {
+     "at": "left side seam",
+     "bodyMm": 253.78,
+     "ribMm": 207.15
+    },
+    {
+     "at": "CB",
+     "bodyMm": 551.28,
+     "ribMm": 450.0
+    },
+    {
+     "at": "right side seam",
+     "bodyMm": 848.78,
+     "ribMm": 692.85
+    },
+    {
+     "at": "front R rib end (tab seam)",
+     "bodyMm": 1102.55,
+     "ribMm": 900.0
+    }
+   ],
+   "optionBTarget": {
+    "flatLengthMm": 900.0,
+    "source": "CHG-06 Option B (owner approval 2026-12-08)",
+    "keep87Check": {
+     "flatLengthMm": 870.0,
+     "ratio": 0.7891,
+     "attachStretchPct": 26.7,
+     "decision": "not kept: below the 0.80 slight-gathering limit on the wider Option B hem"
+    }
+   }
+  },
+  "cuff": {
+   "flatLengthMm": 210.0,
+   "visibleHeightMm": 55.0,
+   "sleeveOpeningMm": 299.52,
+   "ribToBodyRatio": 0.7011,
+   "contractionPct": 29.9,
+   "attachStretchPct": 42.6
+  },
+  "collar": {
+   "attachedLengthMm": 410.0,
+   "outerEdgeLengthMm": 435.1,
+   "visibleHeightMm": 40.0,
+   "bodyAttachLengthMm": 448.95,
+   "ribToBodyRatio": 0.9132
+  },
+  "tabs": {
+   "ids": [
+    "JKT_WB_FRONT_TAB_L_M",
+    "JKT_WB_FRONT_TAB_R_M"
+   ],
+   "widthMm": 52.57,
+   "heightMm": 55.0,
+   "heightBeforeMm": 60.0,
+   "rule": "fabric tab height = rib visible height (the rib's short ends are sewn to the tab edges)"
+  },
+  "knitConstruction": {
+   "waistband": {
+    "type": "FLAT-KNITTED TO SIZE (fully fashioned rib piece), single layer, knitted finished outer edge; not folded; not circular (the jacket opens at the front — the rib runs tab to tab); no join seam",
+    "finishedVisibleHeightMm": 55.0,
+    "knitHeightMm": "55 + attach seam allowance (FC-01)",
+    "knitLengthMm": "900 relaxed + 2 × end seam allowance to the tabs (FC-01)",
+    "cutFromRollAlternative": "NOT ALLOWED unless the factory confirms an equivalent: a cut rib has no finished edge and must be folded double (cut height = 2 × 55 + SA) — changes stripe layout and stiffness; needs owner approval"
+   },
+   "cuff": {
+    "type": "FLAT-KNITTED TO SIZE, single layer, knitted finished outer edge; short ends joined into a ring with one join seam (join on the sleeve underarm seam). Factory alternative: circular-knitted seamless ring of the same relaxed circumference (no join SA) — FC-10 confirms",
+    "finishedVisibleHeightMm": 55.0,
+    "knitHeightMm": "55 + attach seam allowance (FC-01)",
+    "knitLengthMm": "210 relaxed + 2 × join seam allowance (FC-01)",
+    "relaxedCircumferenceAfterJoinMm": 210.0
+   },
+   "collar": {
+    "type": "FLAT-KNITTED TO SIZE with fashioned ends, single layer, knitted finished outer edge; not folded",
+    "finishedVisibleHeightMm": 40.0,
+    "knitHeightMm": "40 + attach seam allowance (FC-01)"
+   },
+   "rule": "Visible height = knitted height − attach seam allowance. A 55 mm knitted strip sewn with a 10 mm seam shows only 45 mm. The DXF rib rectangles are drawn at the VISIBLE (sew-line) height: the attach edge is the sew line, the opposite long edge is the knitted finished edge (no allowance there).",
+   "elasticity": {
+    "waistband": "must extend ≥ 36 % without strain and recover ≥ 95 % after 1 min (FC-10); attach stretch 22.5 %",
+    "cuff": "must extend ≥ 60 % (attach stretch 42.6 %, hand passage 26 cm = 23.8 %) and recover ≥ 95 % (FC-10)",
+    "status": "CONDITIONAL — not verified until the FC-10 stretch / recovery test passes"
+   }
+  }
+ },
+ "geometry": {
+  "source": "scripts/jacketek-r2/r2_chg06.py",
+  "targets": {
+   "chestCircumferenceMm": 1280.0,
+   "acrossShoulderMm": 570.0,
+   "armholeLowerMm": 30.0,
+   "capLowerMm": 30.0,
+   "bodyLengthAddMm": 10.0,
+   "hemLetOutPerEdgeMm": 20.0,
+   "sleeveCapPeakToCuffSeamMm": 525.0,
+   "waistbandRibMm": 900.0,
+   "cuffRibMm": 210.0,
+   "ribVisibleHeightMm": 55.0,
+   "patchCentreBelowHpsMm": 200.0
+  },
+  "eBackMm": 29.999999978970934,
+  "shoulderSeamExtensionMm": 32.34019175594428,
+  "armholeLowerMm": 30.0,
+  "chestLetOutPerEdgeAtUnderarmMm": 30.35218563862557,
+  "hemLetOutPerEdgeMm": 20.0,
+  "bodyLengthAddMm": 10.0,
+  "acrossFront": {
+   "JKT_FRONT_L_M": {
+    "beforeMm": 218.2867261241967,
+    "afterMm": 248.25968240698086,
+    "ratio": 1.1373100271142036
+   },
+   "JKT_FRONT_R_M": {
+    "beforeMm": 218.28709142731554,
+    "afterMm": 248.26004942826984,
+    "ratio": 1.1373098051972284
+   }
+  },
+  "frontShoulderExtensionMm": {
+   "JKT_BACK_M": [
+    29.999999978970934,
+    29.999999978970934
+   ],
+   "JKT_FRONT_L_M": [
+    29.49169496949082
+   ],
+   "JKT_FRONT_R_M": [
+    29.491698864809432
+   ]
+  },
+  "zones": {
+   "back": {
+    "upper": [
+     165.0,
+     205.0
+    ],
+    "lower": [
+     165.0,
+     205.0
+    ]
+   },
+   "front": {
+    "upper": [
+     150.0,
+     205.0
+    ],
+    "lower": [
+     232.0,
+     260.0
+    ]
+   }
+  },
+  "hemBandMm": 40.0,
+  "sleeves": {
+   "JKT_SLEEVE_L_M": {
+    "xp": 907.8249468543013,
+    "yb": 1410.181763,
+    "yc": 956.3699483680152,
+    "xcm": 918.0599640555,
+    "k": 0.7032457259802889,
+    "h": 101.09374194896122,
+    "sF": 1.1194832623811832,
+    "sB": 1.1156068564582888,
+    "fSign": -1,
+    "D": 0.00533327856339838,
+    "cF": 768.2999683783501,
+    "cB": 1067.81995973265,
+    "bF": 671.8661507291399,
+    "bB": 1163.5683420381301,
+    "capHeightBeforeMm": 101.09374194896122,
+    "capHeightAfterMm": 71.09374194896122,
+    "bicepAtBaseBeforeMm": 491.7021913089902,
+    "bicepAtBaseAfterMm": 549.4610080347333,
+    "capMinusArmholeKeptMm": {
+     "1": -2.985,
+     "2": -0.359
+    },
+    "residualMm": [
+     -0.0,
+     -0.0
+    ]
+   },
+   "JKT_SLEEVE_R_M": {
+    "xp": -798.59599147419,
+    "yb": 1406.382324,
+    "yc": 952.5707320333222,
+    "xcm": -808.8310820555,
+    "k": 0.7032463756257351,
+    "h": 101.09396326079604,
+    "sF": 1.119483464250954,
+    "sB": 1.1155977829727446,
+    "fSign": 1,
+    "D": 0.005333355933316852,
+    "cF": -659.07108637835,
+    "cB": -958.5910777326501,
+    "bF": -562.63726872914,
+    "bB": -1054.3394600381298,
+    "capHeightBeforeMm": 101.09396326079604,
+    "capHeightAfterMm": 71.09396326079604,
+    "bicepAtBaseBeforeMm": 491.70219130898977,
+    "bicepAtBaseAfterMm": 549.45873489855,
+    "capMinusArmholeKeptMm": {
+     "1": -2.985,
+     "2": -0.358
+    },
+    "residualMm": [
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  "placementRules": {
+   "ART-03 / ART-04 chest": "centre 20.00 cm below the front HPS (owner CHG-05 value re-checked: HPS, neck and first snap unchanged); distance from CF × across-front ratio — same proportional position between CF and the armhole as the approved R2 placement",
+   "ART-05 main back": "follows the fabric: centre unchanged below the back HPS and on CB (back neck, HPS and CB unchanged); size unchanged — no automatic enlargement",
+   "ART-01 lower back text": "follows the fabric: unchanged below the HPS (the back is 1.0 cm longer below it: more clearance to the waistband seam)",
+   "ART-02 / ART-06 / ART-07 sleeves": "follow the sleeve fabric: the cap is lowered 30 mm and the shoulder point sits ~3 cm further down the arm, so the artwork keeps its position on the arm (distance below the new cap peak −3.0 cm); size, orientation to the sleeve centre line and wearer side unchanged"
+  }
+ },
+ "artwork": {
+  "ART-01-BACK_QUOTE": {
+   "piece": "JKT_BACK_M",
+   "before": {
+    "piece": "JKT_BACK_M",
+    "sizeCm": [
+     30.0,
+     4.71
+    ],
+    "centreCm": {
+     "x": -0.15,
+     "y": 49.99
+    },
+    "rotationDeg": 0.6,
+    "frame": "x = cm from CB (+ wearer's left, − wearer's right); y = cm below the back HPS line"
+   },
+   "after": {
+    "sizeCm": [
+     30.0,
+     4.71
+    ],
+    "centreCm": {
+     "x": -0.15,
+     "y": 49.99
+    },
+    "rotationDeg": 0.7,
+    "frame": "x = cm from CB (+ wearer's left, − wearer's right); y = cm below the back HPS line"
+   },
+   "movedCm": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  "ART-02-LEFT_SLEEVE_UPPER": {
+   "piece": "JKT_SLEEVE_L_M",
+   "before": {
+    "piece": "JKT_SLEEVE_L_M",
+    "sizeCm": [
+     6.86,
+     9.74
+    ],
+    "centreCm": {
+     "x": 0.77,
+     "y": 13.11
+    },
+    "rotationDeg": 8.6,
+    "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line"
+   },
+   "after": {
+    "sizeCm": [
+     6.86,
+     9.74
+    ],
+    "centreCm": {
+     "x": 0.92,
+     "y": 10.12
+    },
+    "rotationDeg": 8.5,
+    "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line"
+   },
+   "movedCm": {
+    "x": 0.15,
+    "y": -2.99
+   }
+  },
+  "ART-03-LEFT_CHEST": {
+   "piece": "JKT_FRONT_L_M",
+   "before": {
+    "piece": "JKT_FRONT_L_M",
+    "sizeCm": [
+     10.0,
+     8.12
+    ],
+    "centreCm": {
+     "x": 10.48,
+     "y": 20.0
+    },
+    "rotationDeg": 4.3,
+    "frame": "x = cm from CF toward the side seam; y = cm below the front HPS"
+   },
+   "after": {
+    "sizeCm": [
+     10.0,
+     8.12
+    ],
+    "centreCm": {
+     "x": 11.92,
+     "y": 20.0
+    },
+    "rotationDeg": 4.3,
+    "frame": "x = cm from CF toward the side seam; y = cm below the front HPS"
+   },
+   "movedCm": {
+    "x": 1.44,
+    "y": 0.0
+   }
+  },
+  "ART-04-RIGHT_CHEST": {
+   "piece": "JKT_FRONT_R_M",
+   "before": {
+    "piece": "JKT_FRONT_R_M",
+    "sizeCm": [
+     7.3,
+     4.89
+    ],
+    "centreCm": {
+     "x": 10.21,
+     "y": 20.0
+    },
+    "rotationDeg": -4.0,
+    "frame": "x = cm from CF toward the side seam; y = cm below the front HPS"
+   },
+   "after": {
+    "sizeCm": [
+     7.3,
+     4.89
+    ],
+    "centreCm": {
+     "x": 11.61,
+     "y": 20.0
+    },
+    "rotationDeg": -4.0,
+    "frame": "x = cm from CF toward the side seam; y = cm below the front HPS"
+   },
+   "movedCm": {
+    "x": 1.4,
+    "y": 0.0
+   }
+  },
+  "ART-05-MAIN_BACK": {
+   "piece": "JKT_BACK_M",
+   "before": {
+    "piece": "JKT_BACK_M",
+    "sizeCm": [
+     27.51,
+     29.19
+    ],
+    "centreCm": {
+     "x": -0.14,
+     "y": 27.58
+    },
+    "rotationDeg": 1.1,
+    "frame": "x = cm from CB (+ wearer's left, − wearer's right); y = cm below the back HPS line"
+   },
+   "after": {
+    "sizeCm": [
+     27.51,
+     29.19
+    ],
+    "centreCm": {
+     "x": -0.14,
+     "y": 27.58
+    },
+    "rotationDeg": 1.1,
+    "frame": "x = cm from CB (+ wearer's left, − wearer's right); y = cm below the back HPS line"
+   },
+   "movedCm": {
+    "x": 0.0,
+    "y": 0.0
+   }
+  },
+  "ART-06-RIGHT_SLEEVE_MIDDLE": {
+   "piece": "JKT_SLEEVE_R_M",
+   "before": {
+    "piece": "JKT_SLEEVE_R_M",
+    "sizeCm": [
+     8.4,
+     5.88
+    ],
+    "centreCm": {
+     "x": 0.7,
+     "y": 26.56
+    },
+    "rotationDeg": -5.2,
+    "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line"
+   },
+   "after": {
+    "sizeCm": [
+     8.4,
+     5.88
+    ],
+    "centreCm": {
+     "x": 0.8,
+     "y": 23.57
+    },
+    "rotationDeg": -4.9,
+    "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line"
+   },
+   "movedCm": {
+    "x": 0.1,
+    "y": -2.99
+   }
+  },
+  "ART-07-RIGHT_SLEEVE_UPPER": {
+   "piece": "JKT_SLEEVE_R_M",
+   "before": {
+    "piece": "JKT_SLEEVE_R_M",
+    "sizeCm": [
+     8.4,
+     8.36
+    ],
+    "centreCm": {
+     "x": -0.45,
+     "y": 12.77
+    },
+    "rotationDeg": -9.7,
+    "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line"
+   },
+   "after": {
+    "sizeCm": [
+     8.4,
+     8.36
+    ],
+    "centreCm": {
+     "x": -0.43,
+     "y": 9.77
+    },
+    "rotationDeg": -9.2,
+    "frame": "x = cm across from the sleeve centre line (+ toward the back half); y = cm below the shoulder point (cap peak) along the centre line"
+   },
+   "movedCm": {
+    "x": 0.02,
+    "y": -3.0
+   }
+  }
+ },
+ "placementRules": {
+  "ART-03 / ART-04 chest": "centre 20.00 cm below the front HPS (owner CHG-05 value re-checked: HPS, neck and first snap unchanged); distance from CF × across-front ratio — same proportional position between CF and the armhole as the approved R2 placement",
+  "ART-05 main back": "follows the fabric: centre unchanged below the back HPS and on CB (back neck, HPS and CB unchanged); size unchanged — no automatic enlargement",
+  "ART-01 lower back text": "follows the fabric: unchanged below the HPS (the back is 1.0 cm longer below it: more clearance to the waistband seam)",
+  "ART-02 / ART-06 / ART-07 sleeves": "follow the sleeve fabric: the cap is lowered 30 mm and the shoulder point sits ~3 cm further down the arm, so the artwork keeps its position on the arm (distance below the new cap peak −3.0 cm); size, orientation to the sleeve centre line and wearer side unchanged"
+ },
+ "seamEffects": {
+  "capMinusArmholeMm": [
+   {
+    "pair": "JKT_FRONT_R_M ↔ JKT_SLEEVE_R_M",
+    "mm": -2.99
+   },
+   {
+    "pair": "JKT_BACK_M ↔ JKT_SLEEVE_R_M",
+    "mm": -0.36
+   },
+   {
+    "pair": "JKT_FRONT_L_M ↔ JKT_SLEEVE_L_M",
+    "mm": -2.99
+   },
+   {
+    "pair": "JKT_BACK_M ↔ JKT_SLEEVE_L_M",
+    "mm": -0.36
+   }
+  ]
+ },
+ "pomsBeforeCm": {
+  "B01": 57.96,
+  "B01-C": 115.92,
+  "B03": 54.39,
+  "B04": 46.76,
+  "B05": null,
+  "B06": 66.01,
+  "B07": 68.71,
+  "B08": 68.31,
+  "B09": 51.0,
+  "SC-1": null,
+  "B10": 16.93,
+  "B11": 6.32,
+  "B12": 43.66,
+  "B13": 44.28,
+  "B14": 30.28,
+  "B15": 24.19,
+  "B16": 54.27,
+  "B17": 33.0,
+  "C01": 4.0,
+  "C02": 4.0,
+  "C03": 41.0,
+  "C04": 43.51,
+  "C05": 19.59,
+  "C06": 10.59,
+  "C07": 2.7,
+  "F01": null,
+  "F02": 2.0,
+  "F03": 7,
+  "F04": 2.47,
+  "F05": 1.43,
+  "F06": 10.8,
+  "F07": 1.27,
+  "F08": 52.22,
+  "P01": 15.0,
+  "P02": 2.0,
+  "P03": 41.98,
+  "P04": 16.68,
+  "P05": 12.9,
+  "P06": null,
+  "P07": null,
+  "S02": 55.5,
+  "S02-E": 61.0,
+  "S01": 86.5,
+  "S03": 46.39,
+  "S04": 24.05,
+  "S05": null,
+  "S06": 14.98,
+  "S07": 10.5,
+  "S08": null,
+  "S09": 5.5,
+  "S10": 10.11,
+  "S11": 53.93,
+  "R01": 5.5,
+  "R02": 87.0,
+  "R03": 21.0,
+  "R04": 41.0,
+  "R05": null,
+  "L01": null,
+  "L02": null,
+  "L03": null,
+  "L04": null
+ },
+ "pomsChanged": {
+  "B01": {
+   "beforeCm": 57.96,
+   "afterCm": 64.0
+  },
+  "B01-C": {
+   "beforeCm": 115.92,
+   "afterCm": 128.0
+  },
+  "B03": {
+   "beforeCm": 54.39,
+   "afterCm": 58.39
+  },
+  "B04": {
+   "beforeCm": 46.76,
+   "afterCm": 48.26
+  },
+  "B06": {
+   "beforeCm": 66.01,
+   "afterCm": 67.01
+  },
+  "B07": {
+   "beforeCm": 68.71,
+   "afterCm": 69.71
+  },
+  "B08": {
+   "beforeCm": 68.31,
+   "afterCm": 69.31
+  },
+  "B09": {
+   "beforeCm": 51.0,
+   "afterCm": 57.0
+  },
+  "B10": {
+   "beforeCm": 16.93,
+   "afterCm": 20.16
+  },
+  "B11": {
+   "beforeCm": 6.32,
+   "afterCm": 7.53
+  },
+  "B12": {
+   "beforeCm": 43.66,
+   "afterCm": 49.65
+  },
+  "B13": {
+   "beforeCm": 44.28,
+   "afterCm": 50.32
+  },
+  "B14": {
+   "beforeCm": 30.28,
+   "afterCm": 33.28
+  },
+  "B15": {
+   "beforeCm": 24.19,
+   "afterCm": 25.97
+  },
+  "B16": {
+   "beforeCm": 54.27,
+   "afterCm": 57.47
+  },
+  "B17": {
+   "beforeCm": 33.0,
+   "afterCm": 31.07
+  },
+  "F08": {
+   "beforeCm": 52.22,
+   "afterCm": 53.22
+  },
+  "S02": {
+   "beforeCm": 55.5,
+   "afterCm": 52.5
+  },
+  "S02-E": {
+   "beforeCm": 61.0,
+   "afterCm": 58.0
+  },
+  "S03": {
+   "beforeCm": 46.39,
+   "afterCm": 47.06
+  },
+  "S04": {
+   "beforeCm": 24.05,
+   "afterCm": 26.77
+  },
+  "S10": {
+   "beforeCm": 10.11,
+   "afterCm": 7.11
+  },
+  "S11": {
+   "beforeCm": 53.93,
+   "afterCm": 57.14
+  },
+  "R02": {
+   "beforeCm": 87.0,
+   "afterCm": 90.0
+  }
+ },
+ "checks": {
+  "CHG-06 #1: chest circumference B01-C = 128.0 cm": {
+   "result": "PASS",
+   "detail": "B01-C 128.00 cm (R2 115.92); side seams let out 30.35 mm per edge at the underarm"
+  },
+  "CHG-06 #2: across shoulder B09 = 57.0 cm (dropped shoulder, extension method)": {
+   "result": "PASS",
+   "detail": "B09 57.00 cm (R2 51.0); SP moved out 30.00 mm along the shoulder line, seam +32.34 mm; drop B11 7.53 cm (R2 6.32)"
+  },
+  "CHG-06 #3: back length B07 = R2 + 1.0 cm; CB B06 = R2 + 1.0 cm": {
+   "result": "PASS",
+   "detail": "B07 68.71 → 69.71 cm, B06 66.01 → 67.01 cm, B08 68.31 → 69.31 cm"
+  },
+  "CHG-06 #4: armhole depth B14 = R2 + 3.0 cm": {
+   "result": "PASS",
+   "detail": "B14 30.28 → 33.28 cm; armhole seam B16 54.27 → 57.47 cm"
+  },
+  "CHG-06 #5: sleeve cap height S10 = R2 − 3.0 cm (lowered by the armhole drop)": {
+   "result": "PASS",
+   "detail": "S10 10.11 → 7.11 cm; cap seam S11 53.93 → 57.14 cm"
+  },
+  "CHG-06 #6: sleeve S02-E = 58.0 cm (L and R); CB → cuff reach = 86.5 cm": {
+   "result": "PASS",
+   "detail": "S02-E L 58.00 / R 58.00 cm; S01 86.50 cm (R2 86.5)"
+  },
+  "CHG-06: cap − armhole kept on every armhole seam (R2 values)": {
+   "result": "PASS",
+   "detail": "FRONT_R↔SLEEVE_R -2.99 mm; BACK↔SLEEVE_R -0.36 mm; FRONT_L↔SLEEVE_L -2.99 mm; BACK↔SLEEVE_L -0.36 mm"
+  },
+  "CHG-06: side seams balanced (back = front within 1.0 mm)": {
+   "result": "PASS",
+   "detail": "back 310.74, 310.74 mm / front 311.66, 311.66 mm"
+  },
+  "CHG-06: shoulder seam balance (back − front ease kept from R2)": {
+   "result": "PASS",
+   "detail": "back 201.65 / front 198.14 mm → ease 3.51 mm (front extension 29.49 mm horizontal)"
+  },
+  "CHG-06: neck, collar, closure, pockets, cuff opening and rib heights unchanged": {
+   "result": "PASS",
+   "detail": "20 POMs vs R2 (CHG-05), max |Δ| 0.00 cm"
+  },
+  "CHG-06: waistband rib 90.0 cm — slight gathering (ratio 0.80–0.85)": {
+   "result": "PASS",
+   "detail": "90.0 cm on 110.25 cm: ratio 0.8163, contraction 18.4 %, attach stretch 22.5 %"
+  },
+  "CHG-06: chest patches 20.00 cm below the front HPS, CF distance × across-front ratio": {
+   "result": "PASS",
+   "detail": "ART-03-LEFT_CHEST x 11.92 / y 20.00 cm; ART-04-RIGHT_CHEST x 11.61 / y 20.00 cm"
+  }
+ },
+ "status": "OWNER-APPROVED DESIGN DIRECTION — ENGINEERING DRAFT, NOT PRODUCTION APPROVED; SEW LINE ONLY — SEAM ALLOWANCE NOT INCLUDED — NOT CUT-READY; FC-01…FC-10 open (FC-10 rib stretch / recovery); first physical sample required",
+ "backup": "C:\\JACKETEK_BACKUPS\\chg06-oversized-m-2026-12-08"
+}

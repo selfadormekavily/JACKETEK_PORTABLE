@@ -7,6 +7,8 @@ const STATUS_LABEL = {
   R2_REFERENCE_EXACT: ["ok", "Same position as the R2 reference"],
   DERIVED_FROM_R2_REFERENCE: ["warn", "Derived from the R2 reference + the customer's offset — confirm at strike-off"],
   SLEEVE_OFFSET_NOT_TRANSFERABLE: ["bad", "Sleeve offset differs from the R2 reference — MANUFACTURER CONFIRMATION REQUIRED"],
+  R2_ZONE_ANCHOR: ["warn", "No reference artwork in this zone — R2 zone centre + the customer's offset; confirm at strike-off"],
+  R2_ZONE_ANCHOR_SLEEVE: ["bad", "Sleeve zone without reference artwork — centre shown = R2 zone centre; MANUFACTURER CONFIRMATION REQUIRED for the offset"],
   NO_R2_REFERENCE: ["bad", "No R2 reference position for this zone — MISSING (pattern maker to place; owner to approve)"],
   LEGACY_ZONE: ["bad", "Older free placement (before fixed zones) — MISSING"],
 };
@@ -46,9 +48,11 @@ function garment(spec, flats) {
     spec.artwork
       .filter((a) => a.flatCallout?.view === view)
       .map((a, i, all) => {
-        const same = all.filter((b) => b.flatCallout.px[0] === a.flatCallout.px[0] && b.flatCallout.px[1] === a.flatCallout.px[1]);
+        // pct = position as % of the flat image (vector flats of the current geometry); px = legacy 1400 px renders
+        const at = (c) => c.pct ?? [(c.px[0] / 1400) * 100, (c.px[1] / 1400) * 100];
+        const same = all.filter((b) => at(b.flatCallout)[0] === at(a.flatCallout)[0] && at(b.flatCallout)[1] === at(a.flatCallout)[1]);
         const k = same.indexOf(a);
-        return `<span class="mk" style="left:${((a.flatCallout.px[0] / 1400) * 100 + k * 3.2).toFixed(2)}%;top:${((a.flatCallout.px[1] / 1400) * 100).toFixed(2)}%">${a.n}</span>`;
+        return `<span class="mk" style="left:${(at(a.flatCallout)[0] + k * 3.2).toFixed(2)}%;top:${at(a.flatCallout)[1].toFixed(2)}%">${a.n}</span>`;
       })
       .join("");
   return `<div class="cols g2"><div>
@@ -58,7 +62,7 @@ function garment(spec, flats) {
       <h3>Technical flats — numbered markers = this jacket's artwork</h3>
       <div class="flats"><div class="flat"><img src="${flats.front}"><div class="mks">${marker("front")}</div><span class="cap">FRONT</span></div>
       <div class="flat"><img src="${flats.back}"><div class="mks">${marker("back")}</div><span class="cap">BACK</span></div></div>
-      <p class="small">Line drawing from the R2 pattern geometry (pale grey = sleeves). Dashed boxes are the R2 reference artwork boundaries; this jacket's artwork is listed in section 3 by number. Artwork in a zone without a marker has no R2 reference position (see its status).${spec.master.flatViewsNote ? ` ${esc(spec.master.flatViewsNote)}` : ""}</p>
+      <p class="small">Line drawing from the R2 pattern sew lines, NOT TO SCALE (burgundy = sleeves). Numbered markers = this jacket's artwork (listed in section 3); the reference design's artwork is not drawn. Artwork in a zone without a marker has no R2 position (see its status).${spec.master.flatViewsNote ? ` ${esc(spec.master.flatViewsNote)}` : ""}</p>
     </div></div>`;
 }
 

@@ -47,13 +47,27 @@ const r2 = (v) => Math.round(v * 100) / 100;
 const TYPE_LABEL = { text: "Text lettering", "front-letters": "Front letters", library: "Library design", upload: "Customer upload" };
 
 /** Customer's in-zone offset → centre on the R2 pattern piece (see the placement statuses in render.mjs). */
-function placeOnPattern(g, ref) {
+function placeOnPattern(g, ref, anchor) {
   if (!g.fixedZone) return { status: "LEGACY_ZONE", centreCm: null, frame: null, rotationDeg: null, deltaCm: null, note: null };
-  if (!ref) return { status: "NO_R2_REFERENCE", centreCm: null, frame: null, rotationDeg: null, deltaCm: null, note: "R2 has artwork positions for the zones the reference design used only." };
+  const sleeve = g.side === "leftSleeve" || g.side === "rightSleeve";
+  if (!ref && anchor) {
+    // zone the reference design did not use: the R2 zone centre (website zone mapped onto the current pattern) + the customer's offset
+    const o = [r2(g.offsetCm[0]), r2(g.offsetCm[1])];
+    const base = { frame: anchor.frame, rotationDeg: null, deltaCm: o };
+    if (sleeve && (Math.abs(o[0]) >= 0.05 || Math.abs(o[1]) >= 0.05))
+      return { ...base, status: "R2_ZONE_ANCHOR_SLEEVE", centreCm: anchor.zoneCentreCm, note: `Centre shown = R2 zone centre. The customer's artwork sits ${o[0]} cm across / ${o[1]} cm up from it on the website sleeve; the pattern maker transfers it on the pattern.` };
+    const sx = g.zoneId === "rightChest" ? -1 : g.side === "back" ? -1 : 1;
+    return {
+      ...base,
+      status: "R2_ZONE_ANCHOR",
+      centreCm: sleeve ? anchor.zoneCentreCm : { x: r2(anchor.zoneCentreCm.x + sx * o[0]), y: r2(anchor.zoneCentreCm.y - o[1]) },
+      note: "No reference artwork in this zone: R2 zone centre + the customer's offset (flat approximation); orientation = piece grain. Confirm at strike-off.",
+    };
+  }
+  if (!ref) return { status: "NO_R2_REFERENCE", centreCm: null, frame: null, rotationDeg: null, deltaCm: null, note: "No R2 reference artwork and no R2 zone anchor for this zone." };
   const d = [r2(g.offsetCm[0] - ref.referenceInZoneOffsetCm[0]), r2(g.offsetCm[1] - ref.referenceInZoneOffsetCm[1])];
   const base = { frame: ref.frame, rotationDeg: ref.referenceRotationDeg, deltaCm: d };
   if (Math.abs(d[0]) < 0.05 && Math.abs(d[1]) < 0.05) return { ...base, status: "R2_REFERENCE_EXACT", centreCm: ref.referenceCentreCm, deltaCm: null, note: null };
-  const sleeve = g.side === "leftSleeve" || g.side === "rightSleeve";
   if (sleeve)
     return { ...base, status: "SLEEVE_OFFSET_NOT_TRANSFERABLE", centreCm: ref.referenceCentreCm, note: `Centre shown = R2 reference. The customer's artwork sits ${d[0]} cm across / ${d[1]} cm up from it on the website sleeve; the sleeve curves, so the pattern maker transfers it on the pattern.` };
   // Body zones: website zone frame → piece frame. Front: x from CF toward the side seam (left chest +x, right chest −x);
@@ -91,6 +105,7 @@ export async function buildProductionSpec({ order, line, approval, master, maste
   const item = order.items[line];
   const c = item.customization ?? {};
   const refs = new Map(master.zoneReferences.map((z) => [z.zoneId, z]));
+  const anchors = new Map((master.zoneAnchors ?? []).map((z) => [z.zoneId, z]));
   const pieceOf = (g) => refs.get(g.zoneId)?.piece ?? { front: g.zoneId === "rightChest" ? "JKT_FRONT_R" : "JKT_FRONT_L", back: "JKT_BACK", leftSleeve: "JKT_SLEEVE_L", rightSleeve: "JKT_SLEEVE_R" }[g.side] ?? null;
 
   const colour = (z) => catalog.colour(c.colours?.[z]);
@@ -130,8 +145,8 @@ export async function buildProductionSpec({ order, line, approval, master, maste
       threads: threadsOf(e, catalog),
       sizeCm: g.sizeCm,
       offsetCm: g.offsetCm,
-      placement: placeOnPattern(g, ref),
-      flatCallout: g.fixedZone && ref ? ref.flatCallout : null,
+      placement: placeOnPattern(g, ref, anchors.get(g.zoneId)),
+      flatCallout: g.fixedZone ? (ref?.flatCallout ?? anchors.get(g.zoneId)?.flatCallout ?? null) : null,
       file: null,
       pixels: null,
     });

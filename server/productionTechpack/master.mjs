@@ -18,7 +18,10 @@ const verified = new Map(); // path → "size:mtime:sha" already checked in this
 
 function check(pin) {
   const file = join(ROOT, pin.path);
-  if (!existsSync(file)) throw new MasterError(`Master file missing: ${pin.path}`);
+  if (!existsSync(file))
+    throw new MasterError(pin.external
+      ? `External master asset not provisioned: ${pin.path}. Install the supplier package: node scripts/techpack-master/provision-external-assets.mjs --from <JACKETEK_SUPPLIER_PACKAGE_R2.zip>.`
+      : `Master file missing: ${pin.path}`);
   const st = statSync(file);
   const key = `${st.size}:${st.mtimeMs}:${pin.sha256}`;
   if (verified.get(pin.path) === key) return;
@@ -34,6 +37,8 @@ export function loadMaster({ file = MASTER_FILE } = {}) {
   const raw = readFileSync(abs);
   const master = JSON.parse(raw.toString("utf8"));
   if (master.schema !== "jacketek.active-techpack-master/1") throw new MasterError(`Unsupported master schema "${master.schema}".`);
-  for (const pin of [...master.supplierPackage.files, master.supplierPackage.zip, master.supplierPackage.verification, ...master.engineeringData]) check(pin);
+  // in-repo pins first (a changed engineering file is reported even where the external package is not provisioned), then external
+  const pins = [...master.supplierPackage.files, master.supplierPackage.zip, master.supplierPackage.verification, ...master.engineeringData];
+  for (const pin of [...pins.filter((p) => !p.external), ...pins.filter((p) => p.external)]) check(pin);
   return { master, sha256: createHash("sha256").update(raw).digest("hex"), file, path: (role) => join(ROOT, master.engineeringData.find((p) => p.role === role).path) };
 }

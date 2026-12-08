@@ -7,10 +7,10 @@
 | | |
 |---|---|
 | Registry (authoritative pointer) | `garment-spec/ACTIVE_TECHPACK_MASTER.json` (built by `scripts/techpack-master/build-active-master.mjs`) |
-| Master | Style JKT-VJ-01 **Rev R2** (ORIG-R2 = purchased CLO pattern + CHG-02 T removal + CHG-04 website widths/artwork) |
-| Supplier package | `garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/` (+ `.zip`), 19 files pinned by SHA-256 |
+| Master | Style JKT-VJ-01 **Rev R2**, registry revision **R2-CHG06** (ORIG-R2 = purchased CLO pattern + CHG-02 T removal + CHG-04 website widths/artwork + CHG-05 owner correction + CHG-06 Balanced Oversized M, 2026-12-08: chest 128, shoulder 57). Customer packs made against the CHG-05 state keep their own `R2-…` snapshot folders. |
+| Supplier package | `garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2/` (+ `.zip`), 19 files pinned by SHA-256 as **external** (not in Git: restricted reference artwork). Install / check: `node scripts/techpack-master/provision-external-assets.mjs --from <ZIP>` / `--check`. |
 | Engineering data | `garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/` (traceability, DXF), pinned by SHA-256 |
-| Status | **PENDING OWNER APPROVAL**: sample development only. One base size, no grading. Patterns are sew line only (FC-01). FC-01…FC-09 are open. |
+| Status | **PENDING OWNER APPROVAL**: CHG-06 is an approved design direction, not a bulk approval; sample development only. One base size, no grading. Patterns are sew line only (FC-01). FC-01…FC-10 are open. |
 
 The registry copies no master data. It pins the files by hash and extracts only what the customer generator needs: key POMs, FC items, R2 reference artwork placements and flat callouts. If a pinned file changes, generation is refused until the registry is rebuilt after review.
 Approval is recorded only by the owner: `node scripts/techpack-master/build-active-master.mjs --approved-by "<name>" --approved-at <ISO date>`.
@@ -43,7 +43,9 @@ sample requests and ORIG-BASE-01 rebuilds → `dev-output/` (git-ignored).
 - **Positions:**
   - the R2 reference centre when the customer's in-zone placement equals the reference design's;
   - otherwise a derived centre (body zones) or MANUFACTURER CONFIRMATION REQUIRED (sleeve offsets);
-  - MISSING for zones R2 has no position for.
+  - for a zone the reference design did not use: the R2 zone anchor (website zone mapped onto the current pattern) + the customer's offset — `R2_ZONE_ANCHOR` (confirm at strike-off) or `R2_ZONE_ANCHOR_SLEEVE` (manufacturer confirmation);
+  - MISSING only for a zone with neither a reference nor an anchor.
+- **Flats:** vector drawings of the current pattern sew lines (`flat-vector-*.png`), without the reference design's artwork; markers at each zone / artwork anchor.
 
 ## Generation
 

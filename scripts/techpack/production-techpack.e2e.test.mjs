@@ -111,7 +111,7 @@ test("approved checkout: Jacket IDs, automatic generation, admin download", asyn
   const { order: o } = await r.json();
   const j = await waitForPacks(o.id, 2);
   assert.deepEqual(j.approvals.map((a) => a.jacketId), [`${o.id}-J1`, `${o.id}-J2`]);
-  assert.ok(j.techpacks.every((p) => p.status === "GENERATED" && p.masterRevision === "R2"), JSON.stringify(j.techpacks));
+  assert.ok(j.techpacks.every((p) => p.status === "GENERATED" && p.masterRevision === "R2-CHG06"), JSON.stringify(j.techpacks));
   const p = j.techpacks[1];
   const folder = p.dir.split("/").at(-1);
   const pdf = await adminGet(`/api/admin/orders/${o.id}/production-techpack/${p.jacketId}/${folder}/pdf`);

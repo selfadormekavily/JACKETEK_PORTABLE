@@ -1,29 +1,29 @@
 {
  "checks": [
   {
-   "check": "Chest girth on the DXF = the approved design (±1 %)",
+   "check": "Chest girth on the DXF = the Balanced Oversized M target 128.0 cm (±0.1 cm)",
    "result": "PASS",
-   "detail": "DXF chest line 102.01 → 115.92 cm (design target 115.22 cm, Δ +0.70); B01 57.96 cm"
+   "detail": "DXF chest line 101.64 (purchased) → 128.00 cm; B01 64.00 cm; earlier website-matched target 115.22 cm (superseded)"
   },
   {
    "check": "Silhouette verification vs the approved design (all levels, independent levels included)",
    "result": "PASS",
-   "detail": "23 lines; worst 1.71 %; waistband +5 cm 110.22 vs 108.07 cm"
+   "detail": "23 lines; worst 1.71 %; waistband +5 cm 118.48 vs 108.07 cm"
   },
   {
-   "check": "Lengths unchanged (every piece height = purchased, except the updated sleeves and tabs)",
+   "check": "Lengths: body pieces + 10.0 mm (back length 69.7), every other piece = purchased except the updated sleeves and tabs",
    "result": "PASS",
-   "detail": "max height change 0.001 mm"
+   "detail": "body +10.00, +10.00, +10.00 mm; others max 0.000 mm"
   },
   {
-   "check": "2026-12-08 update on the delivered DXF: sleeve 55.50, back hem 55.50, across shoulder 51.00, tabs 5.50 cm",
+   "check": "2026-12-08 update on the delivered DXF: sleeve 52.50, back hem 59.50, across shoulder 57.00, tabs 5.50 cm",
    "result": "PASS",
-   "detail": "sleeve cap peak → cuff seam 55.50, 55.50 cm; back hem 55.50 cm; SP–SP 51.00 cm (SP on the DXF outline: True); tabs 5.50, 5.50 cm"
+   "detail": "sleeve cap peak → cuff seam 52.50, 52.50 cm; back hem 59.50 cm; SP–SP 57.00 cm (SP on the DXF outline: True); tabs 5.50, 5.50 cm"
   },
   {
    "check": "Sleeves: width × the solved scale, cap / armhole ease kept",
    "result": "PASS",
-   "detail": "sleeve width ratio 1.0446, 1.0446 (scale 1.04457)"
+   "detail": "sleeve width ratio 1.1673, 1.1673 (scale 1.16727)"
   },
   {
    "check": "Pocket welts unchanged",
@@ -38,12 +38,12 @@
   {
    "check": "Sewing-edge compatibility (armhole / cap ease, rib and tab ratios, all seams)",
    "result": "PASS",
-   "detail": "{'OK': 106, 'CHECK': 6, 'OK (gather ratio kept)': 4, 'EXCLUDED (purchased appliqué)': 9}; CHECK seams re-verified: {'armhole (total cap ease)': 4, 'rib / tab length ratio kept (≤1.2 %)': 2}; armhole body − cap per sleeve (purchased → R2): JKT_SLEEVE_R_M +3.36 → +3.35 mm; JKT_SLEEVE_L_M +3.36 → +3.35 mm"
+   "detail": "{'OK': 106, 'CHECK': 6, 'OK (gather ratio kept)': 4, 'EXCLUDED (purchased appliqué)': 9}; CHECK seams re-verified: {'armhole (total cap ease)': 4, 'rib / tab length ratio kept (≤1.2 %)': 2}; armhole body − cap per sleeve (purchased → R2): JKT_SLEEVE_R_M +3.36 → +3.36 mm; JKT_SLEEVE_L_M +3.36 → +3.35 mm"
   },
   {
    "check": "Engineering checks (widths, lengths, mirrors, notches, shoulder / side edges)",
    "result": "PASS",
-   "detail": "CHG-04: chest / waistband-seam / shoulder widths follow the ; CHG-04: lengths, heights, closure, pocket size and sleeve le; CHG-05 #1: across shoulder SP–SP (back) = 51.00 cm; CHG-05 #2: sleeve cap peak → cuff seam = 55.50 cm (L and R); CHG-05 #5: back hem width (waistband seam) = 55.50 cm; CHG-05 #3/#4: chest patch centre 20.00 cm below the front HP; CHG-05: cap − armhole kept on every armhole seam (R2 values); CHG-05: production waistband rib — gentle gathering; CHG-05: front tabs = rib visible height; Independent edge-length check (shoulder, side, underarm); Mirrored L/R pieces are true mirrors; Armhole ↔ sleeve-cap notches line up (body notches trued to "
+   "detail": "CHG-06 #1: chest circumference B01-C = 128.0 cm; CHG-06 #2: across shoulder B09 = 57.0 cm (dropped shoulder, ; CHG-06 #3: back length B07 = R2 + 1.0 cm; CB B06 = R2 + 1.0 ; CHG-06 #4: armhole depth B14 = R2 + 3.0 cm; CHG-06 #5: sleeve cap height S10 = R2 − 3.0 cm (lowered by t; CHG-06 #6: sleeve S02-E = 58.0 cm (L and R); CB → cuff reach; CHG-06: cap − armhole kept on every armhole seam (R2 values); CHG-06: side seams balanced (back = front within 1.0 mm); CHG-06: shoulder seam balance (back − front ease kept from R; CHG-06: neck, collar, closure, pockets, cuff opening and rib; CHG-06: waistband rib 90.0 cm — slight gathering (ratio 0.80; CHG-06: chest patches 20.00 cm below the front HPS, CF dista; Independent edge-length check (shoulder, side, underarm); Mirrored L/R pieces are true mirrors; Armhole ↔ sleeve-cap notches line up (body notches trued to "
   },
   {
    "check": "Artwork size / centre = the approved design's placement (surface-mapped); chest patches 20.00 cm below HPS (update)",
@@ -88,7 +88,7 @@
   {
    "check": "Chest patch position identical in Tech Pack, artwork sheets and pattern sheets",
    "result": "PASS",
-   "detail": "10.48 cm from CF, 20.00 cm below HPS"
+   "detail": "11.92 cm from CF, 20.00 cm below HPS"
   },
   {
    "check": "Tech Pack never claims bulk approval or cut-ready patterns",
@@ -98,7 +98,7 @@
   {
    "check": "No obsolete chest T geometry and no resized geometry in the DXF",
    "result": "PASS",
-   "detail": "T marks 0; pieces 12; back width 58.69 cm (resized pattern was 62.0)"
+   "detail": "T marks 0; pieces 12; back width 64.38 cm (resized pattern was 62.0)"
   },
   {
    "check": "1:1 pattern sheets carry a true 100 mm verification square (the assembled flat is NOT TO SCALE, marked)",
@@ -118,7 +118,7 @@
   {
    "check": "ZIP = the supplier folder exactly",
    "result": "PASS",
-   "detail": "19 entries, 33.3 MB"
+   "detail": "19 entries, 33.2 MB"
   }
  ],
  "files": [

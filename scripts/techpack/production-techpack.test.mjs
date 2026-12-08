@@ -18,9 +18,15 @@ const REF = JSON.parse(readFileSync(join(ROOT, "garment-spec/JACKETEK_R2_BUILD_S
 const LIB_DIR = resolve(ROOT, process.env.EMBROIDERY_LIBRARY_DIR ?? "runtime-assets/embroidery-library");
 const MISSING_LIBRARY_ASSETS = [...new Set(JSON.stringify(REF).match(/\/embroidery-library\/assets\/[^"]+/g) ?? [])]
   .filter((u) => !existsSync(join(LIB_DIR, u.replace(/^\/embroidery-library\//, ""))));
+// The R2 supplier package is an external (not-in-Git) asset pinned by the registry: without it the generator fails closed.
+const REGISTRY = JSON.parse(readFileSync(join(ROOT, "garment-spec/ACTIVE_TECHPACK_MASTER.json"), "utf8"));
+const EXTERNAL_PINS = [...REGISTRY.supplierPackage.files, REGISTRY.supplierPackage.zip].filter((p) => p.external);
+const EXTERNAL_MISSING = EXTERNAL_PINS.filter((p) => !existsSync(join(ROOT, p.path)));
 const SKIP_GENERATION = MISSING_LIBRARY_ASSETS.length
   ? `full embroidery library not installed (${MISSING_LIBRARY_ASSETS.length} asset(s) of the reference design missing, e.g. ${MISSING_LIBRARY_ASSETS[0]})`
-  : false;
+  : EXTERNAL_MISSING.length
+    ? `R2 supplier package not provisioned (${EXTERNAL_MISSING.length} external file(s); scripts/techpack-master/provision-external-assets.mjs --from <ZIP>)`
+    : false;
 const CHG04 = JSON.parse(readFileSync(join(ROOT, "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/design-change-CHG-04.json"), "utf8"));
 // R2 reference artwork: CHG-04 sizes at the current positions (CHG-05, 2026-12-08: chest patches 20.00 cm below the HPS, longer sleeves)
 const PLACED = new Map(JSON.parse(readFileSync(join(ROOT, "garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/factory-master-data.json"), "utf8")).placement.artwork.map((a) => [a.artworkId, a.physical]));
@@ -95,12 +101,23 @@ function variantB() {
 }
 
 describe("active master", () => {
-  test("registry: R2, pinned files verify, pending owner approval", () => {
-    const { master: m } = master.loadMaster();
-    assert.equal(m.revision, "R2");
+  test("registry: R2-CHG06, pinned files verify, pending owner approval", () => {
+    if (EXTERNAL_MISSING.length) {
+      // fresh clone: the generator must refuse with the provisioning instruction (fail closed, no fallback geometry)
+      assert.throws(() => master.loadMaster(), /External master asset not provisioned.*provision-external-assets/);
+    }
+    const m = EXTERNAL_MISSING.length ? REGISTRY : master.loadMaster().master;
+    assert.equal(m.revision, "R2-CHG06");
+    assert.deepEqual(m.revisionChanges.slice(-1), ["CHG-06"]);
+    assert.equal(m.keyPoms.find((p) => p.id === "B01-C").baseSizeCm, 128);
+    assert.equal(m.keyPoms.find((p) => p.id === "B09").baseSizeCm, 57);
+    assert.equal(m.zoneAnchors.length, 10, "every website zone has an R2 anchor");
+    assert.ok(m.zoneAnchors.every((z) => z.flatCallout && z.zoneCentreCm), "anchors carry a pattern centre and a flat position");
     assert.equal(m.approval.status, "PENDING_OWNER_APPROVAL");
     assert.equal(m.supplierPackage.files.length, 19);
-    for (const p of m.supplierPackage.files) assert.ok(existsSync(join(ROOT, p.path)), p.path);
+    assert.ok(m.supplierPackage.files.every((p) => p.external) && m.supplierPackage.zip.external, "supplier package declared external");
+    // every NON-external reference must resolve in any checkout (fresh clone included)
+    for (const p of [m.supplierPackage.verification, ...m.engineeringData]) assert.ok(!p.external && existsSync(join(ROOT, p.path)), p.path);
     assert.equal(m.zoneReferences.length, 7);
     // YO (left chest) on the wearer's left front, flag on the wearer's right front.
     assert.equal(m.zoneReferences.find((z) => z.zoneId === "leftChest").piece, "JKT_FRONT_L");
@@ -139,7 +156,7 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     assert.equal(ap.jacketId, `${refOrder.id}-J1`);
     refRun = await gen.generateJacketTechPack(refOrder.id, 0);
     assert.equal(refRun.status, "GENERATED");
-    assert.equal(refRun.masterRevision, "R2");
+    assert.equal(refRun.masterRevision, "R2-CHG06");
     const spec = readSpec(refRun);
     assert.equal(spec.artwork.length, 7);
     for (const a of spec.artwork) {
@@ -242,10 +259,13 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     assert.equal(ar.text.direction, "rtl");
     assert.equal(ar.piece, "JKT_FRONT_L");
     assert.ok(ar.file, "Arabic text drawn to an artwork file");
-    // Zone without an R2 position: flagged MISSING, never guessed
+    // Zone without reference artwork: placed from the R2 zone anchor (current geometry), flagged for confirmation — never silently exact
     const low = B.artwork.find((a) => a.zoneId === "leftSleeveLower");
-    assert.equal(low.placement.status, "NO_R2_REFERENCE");
-    assert.equal(low.placement.centreCm, null);
+    const anchor = master.loadMaster().master.zoneAnchors.find((z) => z.zoneId === "leftSleeveLower");
+    assert.ok(["R2_ZONE_ANCHOR", "R2_ZONE_ANCHOR_SLEEVE"].includes(low.placement.status), low.placement.status);
+    assert.deepEqual(low.placement.centreCm, anchor.zoneCentreCm);
+    assert.equal(low.piece, "JKT_SLEEVE_L");
+    assert.ok(low.flatCallout?.pct, "marker on the flat");
     const txt = pdfText(pdfOf(bRun));
     if (txt === null) return t.skip("pymupdf not installed: PDF text not checked");
     assert.match(txt, /علي/);
