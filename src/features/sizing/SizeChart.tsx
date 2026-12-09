@@ -9,7 +9,7 @@ import { SIZE_CODES, SIZE_SYSTEM, type SizeCode } from "./recommend";
  * the production patterns and the Production Tech Packs are built from (no hand-typed table).
  */
 /*
- * Where each measurement is taken is shown on the customer's own 3D jacket ("View measurements" on
+ * Where each measurement is taken is shown on the customer's own 3D jacket (shown by default on
  * the stage), not on a drawing: the rows and the guides are linked both ways (measureContext).
  */
 

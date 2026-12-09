@@ -151,7 +151,7 @@ describe("calculator", () => {
 });
 
 
-// Measurement guides on the 3D jacket (Review → "View measurements").
+// Measurement guides on the 3D jacket (Review: shown by default; Hide / Show measurements).
 const src = (f) => readFileSync(join(ROOT, f), "utf8");
 describe("3D measurement guides", () => {
   test("A–D are the registry's chart POMs (chest = full round B01-C, length = HPS B07, sleeve = shoulder point → cuff S02-E)", () => {
@@ -193,6 +193,18 @@ describe("3D measurement guides", () => {
     for (const view of ["front", "threeQuarter", "front"]) st = Z.configuratorReducer(st, { type: "setView", view });
     assert.equal(st.config, config, "setView leaves the design (and its size) untouched");
     assert.equal(st.config.size, "L");
+  });
+  test("on by default on every visit to Review; the toggle reads Hide / Show measurements", () => {
+    const stage = src("src/features/configurator/components/ConfiguratorStage.tsx");
+    assert.match(stage, /setActive\(review\)/, "entering Review switches the guides on, leaving switches them off");
+    assert.match(stage, /measuring \? t\("configurator\.sizing\.measure\.hide"\) : t\("configurator\.sizing\.measure\.show"\)/);
+    // not saved anywhere: a hidden state lasts for the current visit only
+    assert.doesNotMatch(src("src/features/sizing/measureContext.tsx"), /localStorage|sessionStorage|indexedDB/);
+    assert.match(src("src/features/sizing/measureContext.tsx"), /useCallback\(\(on: boolean\)/, "stable setter: hiding is not undone by a re-render");
+    for (const [f, hide, show] of [["src/locales/en/configurator.ts", "Hide measurements", "Show measurements"], ["src/locales/ar-IQ/configurator.ts", "إخفاء القياسات", "إظهار القياسات"]]) {
+      const l = src(f);
+      assert.ok(l.includes(`hide: "${hide}"`) && l.includes(`show: "${show}"`), f);
+    }
   });
   test("the static 2D measurement illustration is gone from the size chart", () => {
     const chart = src("src/features/sizing/SizeChart.tsx");

@@ -6,7 +6,7 @@ import type { MeasureId, MeasureUnit } from "./measurements";
  * UI only: never saved with the design, never changes the chosen size.
  */
 export type MeasureView = {
-  /** "View measurements" is on: the guides are drawn on the jacket. */
+  /** The guides are drawn on the jacket (on by default on each visit to Review; "Hide measurements" turns them off). */
   active: boolean;
   /** One measurement picked (others fade); null = show all. */
   focus: MeasureId | null;

@@ -268,7 +268,7 @@ const configurator = {
     },
     tolerance: "Garment measurements, tolerance ±1–2 cm. The JACKETEK varsity fit is relaxed: the jacket chest is about 20 cm larger than the body chest.",
     measure: {
-      view: "View measurements",
+      show: "Show measurements",
       hide: "Hide measurements",
       all: "All",
       showAll: "Show all measurements",

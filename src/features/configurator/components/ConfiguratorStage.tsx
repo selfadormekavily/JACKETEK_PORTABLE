@@ -159,7 +159,8 @@ export default function ConfiguratorStage() {
 }
 
 /**
- * Review: the size chart's four measurements drawn on the customer's own jacket ("View measurements").
+ * Review: the size chart's four measurements drawn on the customer's own jacket (on by default;
+ * "Hide measurements" / "Show measurements").
  * Values come from the sizing registry for the SELECTED size (M, marked as such, until one is chosen);
  * the mesh is never rescaled and the overlay never changes the size. The camera turns to the front
  * for A–C and to a slight 3/4 for D (sleeve); "reset" brings that framing back after a drag or zoom.
@@ -175,9 +176,10 @@ function useMeasureGuides(): { guides: MeasureGuides | null; controls: ReactNode
   const [resetRequest, setResetRequest] = useState(0);
   const { setActive, setFocus, setHover, focus, hover, unit } = mv;
 
-  // Leaving Review: the guides go (the Review view starts clean every time).
+  // Every fresh visit to Review opens with the guides ON; "Hide measurements" holds for the rest of
+  // that visit only (not saved): leaving Review and coming back shows them again.
   useEffect(() => {
-    if (!review) setActive(false);
+    setActive(review);
   }, [review, setActive]);
 
   // The view each measurement reads best from; re-requested when the pick changes.
@@ -248,7 +250,7 @@ function useMeasureGuides(): { guides: MeasureGuides | null; controls: ReactNode
           className={`${chip} gap-[10px] px-[14px] ${measuring ? "!text-jk-crimson" : ""}`}
         >
           <RulerMark />
-          {measuring ? t("configurator.sizing.measure.hide") : t("configurator.sizing.measure.view")}
+          {measuring ? t("configurator.sizing.measure.hide") : t("configurator.sizing.measure.show")}
         </button>
         {measuring && (
           <button

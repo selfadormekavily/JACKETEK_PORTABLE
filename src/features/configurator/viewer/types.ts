@@ -51,7 +51,7 @@ export type JacketViewerProps = {
    */
   frame?: { margin: number; insetTop: number };
   /**
-   * Measurement guides (Review, "View measurements"): drawn over the jacket while set. Values and
+   * Measurement guides (Review; shown by default, "Hide measurements" hides them): drawn over the jacket while set. Values and
    * names come ready to show (from the sizing registry); the viewer only places them.
    */
   measure?: MeasureGuides | null;
