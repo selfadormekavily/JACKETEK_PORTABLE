@@ -8,6 +8,7 @@ import { pad2 } from "@/i18n/format";
 import Ltr from "@/i18n/Ltr";
 import { renderRich } from "@/i18n/richText";
 import { useI18n } from "@/i18n/useI18n";
+import { SIZES } from "@/features/configurator/model/catalog";
 import { ROUTES } from "@/lib/routes";
 import { seg, segEased } from "@/lib/scrollTimeline";
 import { at, CRAFT_PANEL, FRAME_W } from "@/sections/frame";
@@ -388,9 +389,9 @@ function WideStory({ active, arrived, goTo }: StoryProps) {
           style={{ left: 56, top: 836, width: 1328, borderTop: "1px dashed rgb(var(--t-rule))", ...rise(4) }}
         >
           <span>{t("story.finale.footer")}</span>
-          {/* Size codes (Latin): in Arabic the row runs from the right, XS first. */}
+          {/* Size codes (Latin): in Arabic the row runs from the right, S first. */}
           <span aria-hidden="true" className="flex gap-[22px]">
-            {["XS", "S", "M", "L", "XL", "XXL"].map((s) => (
+            {SIZES.map((s) => (
               <span key={s} className={s === "M" ? "text-jk-accent" : "text-jk-muted"}>
                 <Ltr>{s === "M" ? "[ M ]" : s}</Ltr>
               </span>

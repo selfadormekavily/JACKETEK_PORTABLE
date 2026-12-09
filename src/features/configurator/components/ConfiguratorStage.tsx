@@ -1,12 +1,16 @@
 import Atmosphere from "@/components/Atmosphere";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useCatalogNames } from "@/i18n/useCatalogNames";
 import { useI18n } from "@/i18n/useI18n";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useMeasureView } from "@/features/sizing/measureView";
+import { formatMeasure, MEASUREMENTS, measurementCm, type MeasureId } from "@/features/sizing/measurements";
+import { SIZE_CODES, type SizeCode } from "@/features/sizing/recommend";
 import { CAMERA_VIEWS } from "../model/catalog";
 import type { PlacementId } from "../model/types";
 import { useConfigurator } from "../state/context";
 import JacketViewer from "../viewer/JacketViewer";
+import type { MeasureGuides } from "../viewer/types";
 import { resolveAppearance } from "../viewer/appearance";
 import { StepMap } from "./StepFlow";
 
@@ -74,6 +78,8 @@ export default function ConfiguratorStage() {
     return () => observer.disconnect();
   }, [stacked]);
 
+  const measure = useMeasureGuides();
+
   return (
     <section
       ref={stage}
@@ -101,8 +107,11 @@ export default function ConfiguratorStage() {
             onZoomedChange={setZoomed}
             jacketOpen={ui.jacketOpen && config.zipper}
             frame={frame}
+            measure={measure.guides}
           />
         </div>
+
+        {measure.controls}
 
         <MaterialChip hidden={zoomed} />
 
@@ -146,6 +155,133 @@ export default function ConfiguratorStage() {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * Review: the size chart's four measurements drawn on the customer's own jacket ("View measurements").
+ * Values come from the sizing registry for the SELECTED size (M, marked as such, until one is chosen);
+ * the mesh is never rescaled and the overlay never changes the size. The camera turns to the front
+ * for A–C and to a slight 3/4 for D (sleeve); "reset" brings that framing back after a drag or zoom.
+ */
+function useMeasureGuides(): { guides: MeasureGuides | null; controls: ReactNode } {
+  const { state, dispatch } = useConfigurator();
+  const { t } = useI18n();
+  const mv = useMeasureView();
+  const review = state.ui.step === "review";
+  const measuring = review && mv.active;
+  const chosen = SIZE_CODES.find((s) => s === state.config.size) ?? null;
+  const size: SizeCode = chosen ?? "M";
+  const [resetRequest, setResetRequest] = useState(0);
+  const { setActive, setFocus, setHover, focus, hover, unit } = mv;
+
+  // Leaving Review: the guides go (the Review view starts clean every time).
+  useEffect(() => {
+    if (!review) setActive(false);
+  }, [review, setActive]);
+
+  // The view each measurement reads best from; re-requested when the pick changes.
+  const view = focus === "D" ? "threeQuarter" : "front";
+  useEffect(() => {
+    if (measuring) dispatch({ type: "setView", view });
+  }, [measuring, view, dispatch]);
+
+  const guides = useMemo<MeasureGuides | null>(
+    () =>
+      measuring
+        ? {
+            labels: MEASUREMENTS.map((m) => ({
+              id: m.id,
+              letter: m.id,
+              name: t(`configurator.sizing.rows.${m.label}`),
+              value: `${formatMeasure(measurementCm(size, m), unit)} ${unit}`,
+              note: chosen ? undefined : t("configurator.sizing.measure.baseNote"),
+            })),
+            emphasis: hover ?? focus,
+            onPick: (id: MeasureId) => setFocus(focus === id ? null : id),
+            onHover: setHover,
+            ariaLabel: t("configurator.sizing.measure.overlayAria", { size }),
+            awayHint: t("configurator.sizing.measure.turnFront"),
+            resetRequest,
+          }
+        : null,
+    [measuring, size, chosen, unit, hover, focus, setFocus, setHover, t, resetRequest]
+  );
+
+  const chip = "jk-label-xs flex min-h-[32px] md:min-h-[36px] items-center bg-jk-paper/90 text-jk-ink transition-colors duration-200 hover:text-jk-accent focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[rgb(var(--t-link))] cfg:bg-jk-paper";
+  const controls = review ? (
+    // Phones / tablets: bottom corner, after the touch "?" (clear of Back / Next and the support button,
+    // which sit outside the stage); desktop: the stage's top corner.
+    <div
+      data-testid="measure-controls"
+      className="pointer-events-none absolute bottom-3 start-[52px] z-[7] flex max-w-[calc(100%-64px)] flex-col items-start gap-[6px] md:start-14 md:gap-2 cfg:bottom-auto cfg:top-4"
+    >
+      {measuring && (
+        <div role="radiogroup" aria-label={t("configurator.sizing.measure.pick")} className="pointer-events-auto flex shadow-[0_2px_10px_rgb(var(--brand-navy-deep)/.10)]">
+          {[...MEASUREMENTS.map((m) => m.id), null].map((id) => {
+            const on = focus === id;
+            return (
+              <button
+                key={id ?? "all"}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                data-testid={`measure-pick-${id ?? "all"}`}
+                aria-label={id ? `${id} — ${t(`configurator.sizing.rows.${MEASUREMENTS.find((m) => m.id === id)!.label}`)}` : t("configurator.sizing.measure.showAll")}
+                onClick={() => setFocus(id)}
+                onPointerEnter={() => id && setHover(id)}
+                onPointerLeave={() => setHover(null)}
+                className={`${chip} justify-center px-[8px] md:px-[10px] ${id ? "min-w-[32px] md:min-w-[36px]" : ""} border-s border-[rgb(var(--t-head)/.10)] first:border-s-0 ${on ? "!text-jk-crimson shadow-[inset_0_-2px_0_rgb(var(--t-link))]" : ""}`}
+              >
+                {id ? <bdi dir="ltr">{id}</bdi> : t("configurator.sizing.measure.all")}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <div className="pointer-events-auto flex gap-2">
+        <button
+          type="button"
+          data-testid="measure-toggle"
+          aria-pressed={measuring}
+          onClick={() => setActive(!measuring)}
+          className={`${chip} gap-[10px] px-[14px] ${measuring ? "!text-jk-crimson" : ""}`}
+        >
+          <RulerMark />
+          {measuring ? t("configurator.sizing.measure.hide") : t("configurator.sizing.measure.view")}
+        </button>
+        {measuring && (
+          <button
+            type="button"
+            data-testid="measure-reset"
+            title={t("configurator.sizing.measure.reset")}
+            aria-label={t("configurator.sizing.measure.reset")}
+            onClick={() => {
+              dispatch({ type: "setView", view });
+              setResetRequest((n) => n + 1);
+            }}
+            className={`${chip} w-[32px] justify-center md:w-[36px]`}
+          >
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+              <path d="M3 8a5 5 0 1 0 1.6-3.7" />
+              <path d="M3 2.5v2.8h2.8" />
+            </svg>
+          </button>
+        )}
+      </div>
+    </div>
+  ) : null;
+
+  return { guides, controls };
+}
+
+/** A small tape-measure mark for the toggle. */
+function RulerMark() {
+  return (
+    <svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" strokeWidth="1.2">
+      <rect x="0.6" y="0.6" width="14.8" height="8.8" rx="1" />
+      <path d="M4 0.6v3M7 0.6v4.5M10 0.6v3M13 0.6v3" />
+    </svg>
   );
 }
 

@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { registerSnapshot } from "@/features/configurator/viewer/snapshot";
 import { ContactShadows } from "@react-three/drei";
@@ -8,7 +8,9 @@ import { useInView } from "@/hooks/useInView";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useI18n } from "@/i18n/useI18n";
 import { MODEL_ASSETS } from "./assets";
+import { FIT_EASE } from "./jacket/GltfJacket";
 import JacketModel from "./jacket/JacketModel";
+import { MeasureOverlay, MeasureProjector, type MeasureSink } from "./measure/MeasurementGuides";
 import LoadingIndicator from "./stage/LoadingIndicator";
 import ProductControls, { type ProductBounds } from "./stage/ProductControls";
 import StudioLighting from "./stage/StudioLighting";
@@ -33,6 +35,7 @@ export default function ThreeJacketViewer({
   onZoomedChange,
   jacketOpen = false,
   frame,
+  measure = null,
 }: JacketViewerProps) {
   const { t } = useI18n();
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0, once: false });
@@ -58,6 +61,17 @@ export default function ThreeJacketViewer({
   const [atFocus, setAtFocus] = useState(false);
   const [focusRequest, setFocusRequest] = useState(0);
   const offerFocus = editing && !atFocus;
+  // Measurement guides: projected in the scene, drawn in the DOM overlay (MeasurementGuides.tsx).
+  const measureSink: MeasureSink = useRef(null);
+  const [measureAway, setMeasureAway] = useState(false);
+  const measureReset = measure?.resetRequest ?? 0;
+  useEffect(() => {
+    if (measureReset) setZoomReset((n) => n + 1);
+  }, [measureReset]);
+  useEffect(() => {
+    if (!measure) setMeasureAway(false);
+  }, [measure]);
+
   const embroidery = useMemo(
     () => ({ selectedZone: editing ? selectedZone : null, onSelectZone, onMoveInZone: editing ? onMoveInZone : undefined }),
     [editing, selectedZone, onSelectZone, onMoveInZone]
@@ -104,6 +118,7 @@ export default function ThreeJacketViewer({
               embroidery={embroidery}
               open={jacketOpen}
             />
+            {measure && <MeasureProjector sink={measureSink} ease={FIT_EASE[appearance.fit]} />}
           </ProductControls>
         </Suspense>
         {bounds && (
@@ -118,6 +133,29 @@ export default function ThreeJacketViewer({
           />
         )}
       </Canvas>
+
+      {measure && (
+        <>
+          <MeasureOverlay
+            sink={measureSink}
+            labels={measure.labels}
+            emphasis={measure.emphasis}
+            onPick={measure.onPick}
+            onHover={measure.onHover}
+            onAway={setMeasureAway}
+            ariaLabel={measure.ariaLabel}
+            safeTop={frame?.insetTop}
+          />
+          <p
+            role="status"
+            className={`jk-label-xs pointer-events-none absolute left-1/2 top-[38%] z-[2] -translate-x-1/2 rounded-full bg-jk-paper/90 px-[14px] py-[7px] text-jk-ink transition-opacity duration-300 ${
+              measureAway ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {measureAway ? measure.awayHint : ""}
+          </p>
+        </>
+      )}
 
       <LoadingIndicator />
 

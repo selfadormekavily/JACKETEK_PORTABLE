@@ -193,7 +193,7 @@ function phoneE164(raw) {
  * stored as sent, with retired colours / finishes brought to today's options.
  */
 async function acceptOrder(body) {
-  const { PRICING, PRODUCT, MAX_QUANTITY, normalizeChoices, priceJacket, paletteFor, FIXED_MATERIALS, BUTTON_FINISHES, orderAmounts } = await loadShared();
+  const { PRICING, PRODUCT, MAX_QUANTITY, normalizeChoices, priceJacket, paletteFor, FIXED_MATERIALS, BUTTON_FINISHES, SIZES, orderAmounts } = await loadShared();
   const errors = [];
   const fullName = text(body?.customer?.fullName, 120);
   const phone = phoneE164(body?.customer?.phone);
@@ -217,6 +217,8 @@ async function acceptOrder(body) {
     const c = item?.customization;
     if (!c || typeof c !== "object" || !c.colours || !c.materials) errors.push(`Jacket ${i + 1}: its design is missing.`);
     else if (!c.size) errors.push(`Jacket ${i + 1}: no size selected.`);
+    // graded size set S / M / L / XL only — every size has its own production pattern (legacy XS / XXL have none)
+    else if (!SIZES.includes(c.size)) errors.push(`Jacket ${i + 1}: size ${String(c.size).slice(0, 8)} is not available — choose S, M, L or XL.`);
     else {
       // Today's options only (a retired colour / finish is first brought to its replacement).
       const n = normalizeChoices(c);

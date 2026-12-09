@@ -233,7 +233,15 @@ export const EMBROIDERY_TEXT = {
   placeholder: "Jacketek",
 };
 
-export const SIZES: readonly SizeId[] = ["XS", "S", "M", "L", "XL", "XXL"];
+/**
+ * Sizes a customer can order: the graded size set of master R2-CHG07 (S / M / L / XL, base M —
+ * garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/sizing/size-system.json). Every size has its
+ * own production pattern. XS and XXL were offered before the grading existed: they have no pattern, are
+ * no longer selectable, and a saved design that still carries one asks the customer to choose again.
+ * Orders already placed keep the size they were placed with.
+ */
+export const SIZES: readonly SizeId[] = ["S", "M", "L", "XL"];
+export const LEGACY_SIZES: readonly SizeId[] = ["XS", "XXL"];
 
 export type FitOption = { id: FitId; name: string; description: string };
 

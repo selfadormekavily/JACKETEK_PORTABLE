@@ -12,6 +12,7 @@ import type {
   TextEmbroideryStyle,
   ZoneTransform,
 } from "../model/types";
+import type { MeasureId } from "@/features/sizing/measurements";
 
 /**
  * THE contract between the configurator UI and whatever renders the
@@ -49,6 +50,24 @@ export type JacketViewerProps = {
    * (the phone step map) — the jacket is framed below it.
    */
   frame?: { margin: number; insetTop: number };
+  /**
+   * Measurement guides (Review, "View measurements"): drawn over the jacket while set. Values and
+   * names come ready to show (from the sizing registry); the viewer only places them.
+   */
+  measure?: MeasureGuides | null;
+};
+
+export type MeasureGuides = {
+  labels: { id: MeasureId; letter: string; name: string; value: string; note?: string }[];
+  /** The picked or hovered measurement (the others fade); null = all equal. */
+  emphasis: MeasureId | null;
+  onPick: (id: MeasureId) => void;
+  onHover: (id: MeasureId | null) => void;
+  ariaLabel: string;
+  /** Shown while the jacket is turned away from the front (the guides fade out). */
+  awayHint: string;
+  /** Increments to bring the camera back to the full framing (zoom reset). */
+  resetRequest: number;
 };
 
 export type SurfaceAppearance = {

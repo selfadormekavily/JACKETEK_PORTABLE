@@ -1,0 +1,158 @@
+{
+ "_generated": "DO NOT EDIT — written by scripts/jacketek-grading/build_size_system.py from garment-spec/JACKETEK_FACTORY_MASTER_ORIG_R2/traceability/sizing/size-system.json",
+ "registrySha256OfContent": "9227ba23eaf4110f1c30d3173b6ba060c0857bcd994e8f01ef7ce7240cbf3356",
+ "masterRevision": "R2-CHG07",
+ "sizes": [
+  "S",
+  "M",
+  "L",
+  "XL"
+ ],
+ "chart": {
+  "S": {
+   "chestCircumference": 113.02,
+   "chestFlat": 56.51,
+   "acrossShoulder": 49.5,
+   "hpsLength": 66.21,
+   "sleeveLength": 60.0,
+   "cbToCuff": 84.75
+  },
+  "M": {
+   "chestCircumference": 119.0,
+   "chestFlat": 59.5,
+   "acrossShoulder": 51.0,
+   "hpsLength": 68.71,
+   "sleeveLength": 61.0,
+   "cbToCuff": 86.5
+  },
+  "L": {
+   "chestCircumference": 124.98,
+   "chestFlat": 62.49,
+   "acrossShoulder": 52.5,
+   "hpsLength": 71.21,
+   "sleeveLength": 62.0,
+   "cbToCuff": 88.25
+  },
+  "XL": {
+   "chestCircumference": 130.97,
+   "chestFlat": 65.48,
+   "acrossShoulder": 54.0,
+   "hpsLength": 73.71,
+   "sleeveLength": 63.0,
+   "cbToCuff": 90.0
+  }
+ },
+ "toleranceCm": {
+  "chestCircumference": 2.0,
+  "chestFlat": 1.0,
+  "hemOpeningRelaxed": 2.0,
+  "hemShellFlat": 1.0,
+  "acrossShoulder": 1.0,
+  "hpsLength": 1.0,
+  "cbLength": 1.0,
+  "sleeveLength": 1.0,
+  "cbToCuff": 1.5,
+  "bicepCircumference": 1.0,
+  "sleeveAtCuffSeam": 1.0,
+  "cuffOpeningRelaxed": 0.5,
+  "ribHeight": 0.3
+ },
+ "body": {
+  "S": {
+   "chestCm": [
+    87.0,
+    96.0
+   ],
+   "heightCm": [
+    169,
+    180
+   ]
+  },
+  "M": {
+   "chestCm": [
+    96.0,
+    102.0
+   ],
+   "heightCm": [
+    172,
+    184
+   ]
+  },
+  "L": {
+   "chestCm": [
+    102.0,
+    108.0
+   ],
+   "heightCm": [
+    176,
+    187
+   ]
+  },
+  "XL": {
+   "chestCm": [
+    108.0,
+    117.0
+   ],
+   "heightCm": [
+    180,
+    191
+   ]
+  }
+ },
+ "model": {
+  "chest": {
+   "a": 4.948799,
+   "b": 0.510215,
+   "c": -0.493998
+  },
+  "reachSlope": 0.45278,
+  "baseFitHeightCm": 178.0,
+  "cbToCuff": {
+   "S": 84.75,
+   "M": 86.5,
+   "L": 88.25,
+   "XL": 90.0
+  },
+  "profiles": {
+   "regular": {
+    "label": "Regular / relaxed (the JACKETEK varsity fit)",
+    "idealEaseCm": 20.0,
+    "acceptableEaseCm": [
+     14.0,
+     26.0
+    ]
+   },
+   "roomy": {
+    "label": "Roomier fit",
+    "idealEaseCm": 25.0,
+    "acceptableEaseCm": [
+     19.0,
+     31.0
+    ]
+   }
+  },
+  "chestSdCm": {
+   "heightWeightOnly": 4.0,
+   "measuredChest": 2.0
+  },
+  "sleeveReachToleranceCm": {
+   "good": 2.5,
+   "acceptable": 4.0
+  },
+  "alternativeThreshold": 0.25,
+  "inputRange": {
+   "heightCm": [
+    140,
+    215
+   ],
+   "weightKg": [
+    35,
+    200
+   ],
+   "chestCm": [
+    70,
+    160
+   ]
+  }
+ }
+}

@@ -16,7 +16,8 @@
     "test:techpack": "node --test --test-concurrency=1 scripts/techpack/rfq.test.mjs",
     "test:groups": "node --test --test-concurrency=1 scripts/groups/groups.test.mjs",
     "test:pricing": "node --test scripts/pricing/pricing.test.mjs",
-    "test:payments": "node --test --test-concurrency=1 scripts/payments/payments.test.mjs"
+    "test:payments": "node --test --test-concurrency=1 scripts/payments/payments.test.mjs",
+    "test:sizing": "node --test scripts/sizing/sizing.test.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",

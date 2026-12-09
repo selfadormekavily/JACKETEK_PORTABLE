@@ -23,7 +23,7 @@ type GltfJacketProps = {
 };
 
 /** Relaxed fit: a little more room through body and sleeves. */
-const FIT_EASE = { regular: 1, relaxed: 1.04 } as const;
+export const FIT_EASE = { regular: 1, relaxed: 1.04 } as const;
 
 /**
  * Renders a real jacket GLB, driven by the same appearance data as the

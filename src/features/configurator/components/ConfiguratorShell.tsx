@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useCatalogNames } from "@/i18n/useCatalogNames";
 import { useI18n } from "@/i18n/useI18n";
+import { MeasureViewProvider } from "@/features/sizing/measureContext";
 import { useConfigurator } from "../state/context";
 import { getStepPosition, type StepId } from "../state/steps";
 import ConfiguratorStage from "./ConfiguratorStage";
@@ -98,6 +99,8 @@ export default function ConfiguratorShell() {
   }, []);
 
   return (
+    // Measurement view state, shared by the size chart (panel) and the guides on the jacket (stage).
+    <MeasureViewProvider>
     <div className="jk-cfg bg-jk-canvas cfg:grid cfg:h-screen cfg:grid-cols-[minmax(0,1fr)_var(--cfg-panel)] cfg:overflow-hidden" data-step={active}>
       <ConfiguratorStage />
 
@@ -125,5 +128,6 @@ export default function ConfiguratorShell() {
         <StepActions />
       </aside>
     </div>
+    </MeasureViewProvider>
   );
 }

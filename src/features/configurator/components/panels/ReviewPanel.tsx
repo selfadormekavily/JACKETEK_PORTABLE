@@ -19,6 +19,9 @@ import type { StepId } from "../../state/steps";
 import { OptionGroup, SegmentedControl } from "../ui";
 import { PriceBreakdown, Price } from "@/features/cart/components/ui";
 import { GROUP_BASE_PRICE_IQD, GROUP_MINIMUM, priceJacket } from "@/features/cart/pricing";
+import SizeChart from "@/features/sizing/SizeChart";
+import FindYourSize from "@/features/sizing/FindYourSize";
+import type { SizeCode } from "@/features/sizing/recommend";
 
 type Row = { key: string; label: string; value: ReactNode; step: StepId };
 
@@ -28,7 +31,7 @@ const zoneOrder = (id: string) => {
   return i < 0 ? PLACEMENTS.length : i;
 };
 
-/** Size codes stay Latin, left-to-right; the row itself follows the page (XS first). */
+/** Size codes stay Latin, left-to-right; the row itself follows the page (S first). */
 const SIZE_OPTIONS = SIZES.map((size) => ({ id: size, name: <Ltr>{size}</Ltr> }));
 
 export default function ReviewPanel() {
@@ -170,6 +173,12 @@ export default function ReviewPanel() {
           onChange={(size) => dispatch({ type: "setSize", size })}
           dense
         />
+        {/* Sizing room: the chart (from the sizing registry) and, below it, the size finder. The finder only
+            suggests; the size changes when the customer presses a size or "Select size …". */}
+        <div className="mt-2 flex flex-col gap-6">
+          <SizeChart selected={(config.size as SizeCode | null) ?? null} />
+          <FindYourSize selected={(config.size as SizeCode | null) ?? null} onSelect={(size) => dispatch({ type: "setSize", size })} />
+        </div>
       </OptionGroup>
 
       {/* One standard fit — stated, not chosen (a saved design shows the fit it was made with). */}

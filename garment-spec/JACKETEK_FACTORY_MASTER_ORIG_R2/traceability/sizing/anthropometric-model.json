@@ -1,0 +1,102 @@
+{
+ "schema": "jacketek.size-calculator-body-model/1",
+ "source": {
+  "name": "ANSUR II (2012 U.S. Army Anthropometric Survey), public male data",
+  "url": "https://www.openlab.psu.edu/ansur2/",
+  "file": "ANSUR_II_MALE_Public.csv",
+  "subjects": 4082,
+  "fitSubjects": 3288,
+  "holdOutSubjects": 794
+ },
+ "chest": {
+  "formula": "chestCm = exp(a) * weightKg^b * heightCm^c",
+  "a": 4.948799,
+  "b": 0.510215,
+  "c": -0.493998,
+  "holdOut": {
+   "meanErrorCm": -0.01,
+   "sdCm": 3.2,
+   "meanAbsErrorCm": 2.51,
+   "p90AbsErrorCm": 5.19
+  },
+  "holdOutByWeight": [
+   {
+    "weightKg": [
+     0,
+     70
+    ],
+    "n": 115,
+    "meanErrorCm": 0.19,
+    "sdCm": 2.9,
+    "meanAbsErrorCm": 2.29,
+    "p90AbsErrorCm": 4.4
+   },
+   {
+    "weightKg": [
+     70,
+     85
+    ],
+    "n": 304,
+    "meanErrorCm": 0.04,
+    "sdCm": 2.92,
+    "meanAbsErrorCm": 2.24,
+    "p90AbsErrorCm": 4.97
+   },
+   {
+    "weightKg": [
+     85,
+     100
+    ],
+    "n": 265,
+    "meanErrorCm": 0.04,
+    "sdCm": 3.43,
+    "meanAbsErrorCm": 2.72,
+    "p90AbsErrorCm": 5.58
+   },
+   {
+    "weightKg": [
+     100,
+     115
+    ],
+    "n": 93,
+    "meanErrorCm": -0.53,
+    "sdCm": 3.37,
+    "meanAbsErrorCm": 2.79,
+    "p90AbsErrorCm": 5.65
+   }
+  ],
+  "measured": "chest circumference at the nipple level, relaxed breathing (ANSUR definition) \u2014 a body measurement, not a garment measurement"
+ },
+ "reach": {
+  "formula": "spineToWristCm = d + e * heightCm",
+  "d": 10.0906,
+  "e": 0.45278,
+  "holdOut": {
+   "meanErrorCm": -0.12,
+   "sdCm": 2.67,
+   "meanAbsErrorCm": 2.08,
+   "p90AbsErrorCm": 4.35
+  },
+  "use": "relative only: change of arm reach with height (e cm per cm); absolute garment reach is calibrated on the JACKETEK base size"
+ },
+ "range": {
+  "heightCm": [
+   158.0,
+   194.6
+  ],
+  "weightKg": [
+   55.6,
+   129.0
+  ],
+  "chestCm": [
+   85.8,
+   129.0
+  ]
+ },
+ "limitations": [
+  "US Army personnel (2010\u20132012): on average younger and fitter than the general population; body composition differs",
+  "Men only \u2014 no data-based estimate is made for other bodies; the calculator asks for a chest measurement instead",
+  "Height and weight explain about 87 % of chest variation in this sample; the rest (\u00b1 about 3 cm, more above 100 kg) is individual",
+  "Not validated on JACKETEK customers or on an Iraqi population sample"
+ ]
+}
