@@ -16,6 +16,7 @@
 import { argon2, createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { parsePhoneNumberFromString } from "libphonenumber-js";
+import { clientIp } from "./http.mjs";
 import { db } from "./orders.mjs";
 
 db.exec(`
@@ -204,7 +205,7 @@ export function publicUser(row) {
 // ---------------------------------------------------------------------------
 // The three actions
 
-const ipOf = (req) => req.socket.remoteAddress ?? "?";
+const ipOf = (req) => clientIp(req);
 
 export async function signUp(req, body) {
   limit(`signup:${ipOf(req)}`, 10, 10 * 60_000, "Too many sign-ups from here. Try again in a few minutes.");

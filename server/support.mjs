@@ -13,7 +13,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import "./migrations.mjs";
 import { checkSameSite, currentUser } from "./auth.mjs";
-import { HttpError, readJsonBody, send } from "./http.mjs";
+import { clientIp, HttpError, readJsonBody, send } from "./http.mjs";
 import { db } from "./orders.mjs";
 import { ownedOrders, ownsOrder } from "./ownership.mjs";
 
@@ -120,7 +120,7 @@ export async function handleSupport(req, res, path) {
     let thread = threadOf(owner.key);
     const orderId = linkedOrder(req, body);
     if (!thread) {
-      rateCheck(recentThreads, req.socket.remoteAddress ?? "?", 5, 60 * 60 * 1000);
+      rateCheck(recentThreads, clientIp(req), 5, 60 * 60 * 1000);
       const at = now();
       thread = { id: `ST-${randomUUID()}`, owner_key: owner.key, user_id: owner.userId, order_id: orderId ?? null, order_verified: orderId ? 1 : 0, status: "OPEN" };
       db.prepare("INSERT INTO support_threads (id, owner_key, user_id, order_id, order_verified, status, created_at, updated_at, last_message_at) VALUES (?, ?, ?, ?, ?, 'OPEN', ?, ?, ?)")

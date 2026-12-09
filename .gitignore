@@ -119,3 +119,10 @@ Thumbs.db
 /garment-spec/JACKETEK_SUPPLIER_PACKAGE_R2.zip
 /garment-spec/JACKETEK_R2_IRAN_SUPPLIER_PACKAGE/
 /garment-spec/JACKETEK_R2_IRAN_SUPPLIER_PACKAGE.zip
+
+# Deployment: the generated release folder (scripts/deployment/package-production.mjs) and test coverage
+/deployment-package/
+/coverage/
+# Licensed 3D model work (Blender sources + GLB built from the purchased CLO garment): kept local, never pushed
+/garment-spec/JACKETEK_R2_CHG06_3D_MODEL/
+/garment-spec/JACKETEK_R2_CHG07_3D_MODEL/

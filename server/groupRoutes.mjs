@@ -27,11 +27,11 @@
 import { checkSameSite, currentUser } from "./auth.mjs";
 import { DesignError, LIMITS, requestHash, validateConfig, validatePreview, validateQuantity } from "./groupDesign.mjs";
 import * as G from "./groups.mjs";
-import { readJsonBody, send } from "./http.mjs";
+import { clientIp, readJsonBody, send } from "./http.mjs";
 import { loadShared } from "./tsModule.mjs";
 
 const SMALL = 16 * 1024;
-const ipOf = (req) => req.socket.remoteAddress ?? "?";
+const ipOf = (req) => clientIp(req);
 
 function signedIn(req) {
   const user = currentUser(req);

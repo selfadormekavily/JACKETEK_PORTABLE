@@ -61,7 +61,8 @@ import { createOrder, DATA_DIR, DB_PATH, getDesign, getOrder, getProduction, lis
 import { designIdOf, generateRFQTechPack, latestRfq, PDF_NAME as RFQ_PDF, RfqError, SPEC_NAME as RFQ_SPEC } from "./rfq/generate.mjs";
 import { loadShared } from "./tsModule.mjs";
 import { handleDevelopmentTechPack } from "./techpack/routes.mjs";
-import { closeAfterResponse, HttpError, readJsonBody, send } from "./http.mjs";
+import { clientIp, closeAfterResponse, HttpError, readJsonBody, send } from "./http.mjs";
+import { sendFile } from "./staticFiles.mjs";
 import { handleGroups } from "./groupRoutes.mjs";
 import { afterOrderPlaced, checkoutApprovals, handleProductionTechPack } from "./productionTechpack/routes.mjs";
 import {
@@ -123,7 +124,7 @@ function checkConfigured() {
 
 function login(req, key) {
   checkConfigured();
-  const ip = req.socket.remoteAddress ?? "?";
+  const ip = clientIp(req);
   const now = Date.now();
   const recent = (failures.get(ip) ?? []).filter((t) => now - t < 60_000);
   if (recent.length >= 10) throw new HttpError(429, "Too many attempts. Try again in a minute.");
@@ -364,28 +365,28 @@ function serveStatic(req, res, path) {
   if (path.startsWith(`${LIBRARY_URL}/`)) {
     const file = servableLibraryFile(path);
     if (!file) return send(res, 404, { error: "Not found." });
-    res.writeHead(200, {
+    return sendFile(req, res, file, {
       "Content-Type": TYPES[extname(file).toLowerCase()] ?? "application/octet-stream",
-      "Content-Length": statSync(file).size,
       "Cache-Control": "public, max-age=86400",
       "X-Content-Type-Options": "nosniff",
       // Library files are data (images / JSON), never pages: no scripts even if opened directly.
       "Content-Security-Policy": "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox",
     });
-    return createReadStream(file).pipe(res);
   }
   if (!existsSync(DIST)) return send(res, 404, { error: "Not found. (Run `npm run build` to serve the site from here.)" });
   let file = resolve(DIST, `.${decodeURIComponent(path)}`);
   if (!file.startsWith(DIST + sep) && file !== DIST) return send(res, 403, { error: "Forbidden" });
   if (!existsSync(file) || statSync(file).isDirectory()) file = join(DIST, "index.html"); // client-side routes
-  res.writeHead(200, {
+  // Hashed build files (dist/assets/) never change: cached for a year. Everything else (index.html, the
+  // jacket model, fonts, images) is revalidated on each visit — a 304 without a body while unchanged
+  // (staticFiles.mjs), so a replaced file is never served stale.
+  sendFile(req, res, file, {
     "Content-Type": TYPES[extname(file)] ?? "application/octet-stream",
     "Cache-Control": file.includes(`${sep}assets${sep}`) ? "public, max-age=31536000, immutable" : "no-cache",
     "X-Content-Type-Options": "nosniff",
     // The cashier page's address holds the payment token: never sent on as a referrer.
     ...(path.startsWith("/cash-payment") ? { "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" } : {}),
   });
-  createReadStream(file).pipe(res);
 }
 
 // ---------------------------------------------------------------------------
@@ -412,7 +413,7 @@ async function handle(req, res) {
     // The deposit: checked before anything is stored; a cash code is redeemed
     // (and a receipt saved) in the SAME transaction as the order — if the code
     // can't be used, no order exists.
-    const plan = checkPayment(body, req.socket.remoteAddress ?? "?", await loadShared());
+    const plan = checkPayment(body, clientIp(req), await loadShared());
     accepted.payment = initialPayment(plan, accepted.pricing, accepted.createdAt);
     const userId = currentUser(req)?.id ?? null;
     // The browser placing the order becomes its owner (with the account, if signed in).
@@ -453,7 +454,7 @@ async function handle(req, res) {
   // The payment point's cashier (no account: the QR token is the key, the PIN confirms).
   // Responses are never cached; the PIN is never logged.
   if (parts[0] === "api" && parts[1] === "cash-payment") {
-    const ip = req.socket.remoteAddress ?? "?";
+    const ip = clientIp(req);
     const noStore = { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" };
     if (parts[2] === "verify" && parts.length === 4 && req.method === "GET") return send(res, 200, { payment: cashierLookup(parts[3], ip) }, noStore);
     if (parts[2] === "reference" && parts.length === 4 && req.method === "GET") return send(res, 200, { payment: cashierLookupByReference(decodeURIComponent(parts[3]), ip) }, noStore);

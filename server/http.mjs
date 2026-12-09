@@ -4,6 +4,23 @@
 // plus its processed PNG) travels inside the order.
 export const MAX_BODY = 100 * 1024 * 1024;
 
+const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
+
+/**
+ * The caller's IP address (rate limits, attempt counters). Behind a reverse proxy every connection
+ * comes from the proxy itself, which would turn every per-address limit into one global limit (e.g.
+ * five wrong cashier PINs from anyone locking every cashier out). With TRUST_PROXY=1 — set it only
+ * when the server listens behind a local reverse proxy — the address the proxy appends to
+ * X-Forwarded-For is used, and only for connections that come from the proxy (loopback), so the
+ * header cannot be forged by calling Node directly.
+ */
+export function clientIp(req) {
+  const peer = req.socket?.remoteAddress ?? "?";
+  if (process.env.TRUST_PROXY !== "1" || !LOOPBACK.has(peer)) return peer;
+  const forwarded = String(req.headers["x-forwarded-for"] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  return forwarded.at(-1) || peer;
+}
+
 /**
  * An error answered as JSON: { error: message, ...extra }. Group routes put
  * a stable machine-readable `code` in `extra` (e.g. "GROUP_NOT_OPEN").

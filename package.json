@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=24.7"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "dev:site": "vite",
@@ -17,12 +20,15 @@
     "test:groups": "node --test --test-concurrency=1 scripts/groups/groups.test.mjs",
     "test:pricing": "node --test scripts/pricing/pricing.test.mjs",
     "test:payments": "node --test --test-concurrency=1 scripts/payments/payments.test.mjs",
-    "test:sizing": "node --test scripts/sizing/sizing.test.mjs"
+    "test:sizing": "node --test scripts/sizing/sizing.test.mjs",
+    "package:production": "node scripts/deployment/package-production.mjs",
+    "audit:production": "node scripts/deployment/audit-production.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
     "country-flag-emoji-polyfill": "^0.1.10",
+    "esbuild": "^0.21.5",
     "libphonenumber-js": "^1.13.14",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
