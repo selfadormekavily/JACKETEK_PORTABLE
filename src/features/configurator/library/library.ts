@@ -18,6 +18,16 @@ import { LIBRARY_URL } from "./root";
  * when a design is chosen.
  */
 
+/**
+ * The browser's DISPLAY copy of a library design file: a ≤1024 px WebP
+ * (scripts/deployment/build-display-library.mjs; the server answers with the
+ * design's own file when there is no copy). Only for showing — the 3D
+ * stitch preview and small thumbnails. Orders keep `src` / `library.asset`
+ * (the design's own full file), and production reads that.
+ */
+export const displaySrc = (src: string): string =>
+  src.replace(/^(\/embroidery-library\/assets\/[A-Za-z0-9_-]+\/)full\.(?:webp|png|jpe?g)$/, "$1display.webp");
+
 export type LibraryDesign = {
   /** Stable JACKETEK id ("ojisan:<designId>"). Never a file name. */
   id: string;

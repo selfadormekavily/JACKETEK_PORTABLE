@@ -45,6 +45,7 @@ export const EXCLUDED_IN_APP = [
 export const VOLUMES = [
   { env: "DATA_DIR", default: "server-data", persistent: true, why: "SQLite database (WAL), payment receipts, generated PDFs / tech packs, migration backups, generated secrets" },
   { env: "EMBROIDERY_LIBRARY_DIR", default: "runtime-assets/embroidery-library", persistent: false, why: "embroidery library (1,866 designs: thumbnails + 1920 px masters, letter templates, colourways) — read-only, served publicly" },
+  { env: "EMBROIDERY_DISPLAY_DIR", default: "runtime-assets/embroidery-library-display", persistent: false, why: "≤1024 px WebP display copies of the library's designs for the browser (build-display-library.mjs) — read-only, served publicly; optional (missing copies fall back to the design file)" },
   { env: "EMBROIDERY_LAYERS_DIR", default: "embroidery-library-layers", persistent: false, why: "colour-layer overlay for the library (derived from licensed artwork) — read-only, served publicly" },
 ];
 

@@ -1,0 +1,33 @@
+[Unit]
+Description=JACKETEK website (Node)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jacketek
+Group=jacketek
+WorkingDirectory=/srv/jacketek/current
+# Settings + secrets (root-owned, 0640 root:jacketek). Never in Git.
+EnvironmentFile=/etc/jacketek/jacketek.env
+ExecStart=/usr/bin/node server/index.mjs
+Restart=always
+RestartSec=3
+# One process only: the SQLite database allows a single writer instance.
+KillMode=mixed
+TimeoutStopSec=20
+StandardOutput=journal
+StandardError=journal
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/jacketek
+UMask=0027
+LimitNOFILE=65536
+MemoryHigh=2500M
+MemoryMax=3G
+
+[Install]
+WantedBy=multi-user.target

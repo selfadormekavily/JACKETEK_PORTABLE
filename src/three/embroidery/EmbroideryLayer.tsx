@@ -10,6 +10,7 @@ import type { RigUniforms } from "../jacket/frontRig";
 import { getEmbroideryFont } from "@/features/embroidery/fonts/fontLibrary";
 import { loadEmbroideryFonts } from "@/features/embroidery/fonts/loadFonts";
 import { drawTextArtwork } from "@/features/embroidery/text/textArtwork";
+import { displaySrc } from "@/features/configurator/library/library";
 import {
   createImageEmbroidery,
   createLetteringEmbroidery,
@@ -98,7 +99,8 @@ function EmbroideredElement({
   onMoveInZone?: (placement: PlacementId, x: number, y: number) => void;
 }) {
   const zone = EMBROIDERY_ZONES[element.placement];
-  const image = useDecodedImage(element.image?.src ?? null);
+  // Library designs: the browser's display copy (the order keeps the full file).
+  const image = useDecodedImage(element.image?.src ? displaySrc(element.image.src) : null);
   const varsity = element.varsity;
   // Varsity lettering is drawn in the collegiate face: wait for it.
   const fontReady = useFontReady(varsity ? VARSITY_FONTS[varsity.face ?? "collegiate"] : null);

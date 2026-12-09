@@ -11,7 +11,7 @@ import { prepareUpload, UploadError, type UploadErrorCode } from "../../embroide
 import type { CutoutQuality } from "../../embroidery/backgroundRemoval";
 import { colourwayImage, slotThread, slotThreads, type Colours, type ColourwaySlot, type DesignColourway } from "../../library/colourways";
 import { colourSlotsOf, useDesignColourway } from "../../library/designColours";
-import { categoryTitle, designsForZone, libraryImage, useLibrary, type LibraryData, type LibraryDesign } from "../../library/library";
+import { categoryTitle, designsForZone, displaySrc, libraryImage, useLibrary, type LibraryData, type LibraryDesign } from "../../library/library";
 import { DEFAULT_LETTERS, frontLettersImage, isFrontLettersDesign, toLetter } from "../../library/frontLetters";
 import LibraryPicker from "../../library/LibraryPicker";
 import { useConfigurator } from "../../state/context";
@@ -339,7 +339,7 @@ function DesignControls({
       {replacesText && <p className="jk-cfg-note">{t("configurator.embroidery.replacesText")}</p>}
 
       <div className="flex items-center gap-4">
-        {image && <Thumb src={image.src} size={56} alt={t("configurator.embroidery.designAlt", { zone: names.placement(zone.id, zone.name) })} />}
+        {image && <Thumb src={displaySrc(image.src)} size={56} alt={t("configurator.embroidery.designAlt", { zone: names.placement(zone.id, zone.name) })} />}
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           <button type="button" onClick={onUpload} disabled={uploading} className={uploadButton}>
             {uploading ? t("configurator.embroidery.preparing") : image ? t("configurator.embroidery.replace") : t("configurator.embroidery.upload")}
@@ -709,7 +709,7 @@ function ZoneMap({
                     >
                       <span aria-hidden="true" className="jk-zonechip__mark">
                         {image ? (
-                          <img src={image.src} alt="" width={20} height={20} loading="lazy" decoding="async" />
+                          <img src={displaySrc(image.src)} alt="" width={20} height={20} loading="lazy" decoding="async" />
                         ) : text ? (
                           <span className="jk-zonechip__aa">Aa</span>
                         ) : (

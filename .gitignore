@@ -126,3 +126,6 @@ Thumbs.db
 # Licensed 3D model work (Blender sources + GLB built from the purchased CLO garment): kept local, never pushed
 /garment-spec/JACKETEK_R2_CHG06_3D_MODEL/
 /garment-spec/JACKETEK_R2_CHG07_3D_MODEL/
+
+# Web display copies of the embroidery library (scripts/deployment/build-display-library.mjs; derived from licensed artwork)
+runtime-assets/embroidery-library-display/

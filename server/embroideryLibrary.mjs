@@ -105,8 +105,33 @@ export function isLibraryTraversal(rawUrl) {
   return rest.includes("\0") || rest.split(/[\\/]/).some((seg) => seg.startsWith("."));
 }
 
+/**
+ * WEB DISPLAY copies (scripts/deployment/build-display-library.mjs): resized WebP copies of the
+ * designs for the browser's 3D preview and thumbnails — runtime-assets/embroidery-library-display/ at the project
+ * root, or EMBROIDERY_DISPLAY_DIR. Never used for orders or production (they read the design's own file).
+ */
+export const DISPLAY_DIR = resolve(ROOT, process.env.EMBROIDERY_DISPLAY_DIR?.trim() || join("runtime-assets", "embroidery-library-display"));
+
+const DISPLAY = /^\/embroidery-library\/assets\/([A-Za-z0-9_-]{1,80})\/display\.webp$/;
+
+/**
+ * /embroidery-library/assets/<id>/display.webp → the display copy, or (no copy: a design already small
+ * enough) the design's own file in the library; null when there is no such design.
+ */
+function displayFile(id) {
+  const copy = join(DISPLAY_DIR, "assets", id, "display.webp");
+  if (isFile(copy)) return copy;
+  for (const name of ["full.webp", "full.png", "full.jpg", "full.jpeg"]) {
+    const own = libraryPath(`assets/${id}/${name}`);
+    if (own && isFile(own)) return own;
+  }
+  return null;
+}
+
 /** An existing regular file for a library URL path (for serving; overlay first), or null. */
 export function servableLibraryFile(urlPath) {
+  const display = DISPLAY.exec(urlPath);
+  if (display) return displayFile(display[1]);
   const file = libraryFile(urlPath);
   return file && isFile(file) ? file : null;
 }

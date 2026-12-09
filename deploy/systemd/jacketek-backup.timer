@@ -1,0 +1,8 @@
+[Unit]
+Description=JACKETEK daily backup (03:30 Baghdad time)
+[Timer]
+OnCalendar=*-*-* 03:30:00 Asia/Baghdad
+Persistent=true
+RandomizedDelaySec=10m
+[Install]
+WantedBy=timers.target

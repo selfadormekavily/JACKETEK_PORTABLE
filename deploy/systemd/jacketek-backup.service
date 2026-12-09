@@ -1,0 +1,6 @@
+[Unit]
+Description=JACKETEK off-server backup
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/srv/jacketek/deploy/bin/backup.sh

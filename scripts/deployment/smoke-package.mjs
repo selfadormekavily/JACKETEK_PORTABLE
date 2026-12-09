@@ -29,14 +29,15 @@ const child = spawn(process.execPath, ["server/index.mjs"], {
   cwd: APP,
   // only what a production host would set (no .env file exists in the package)
   env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, TEMP: process.env.TEMP, TMP: process.env.TMP, PORT: String(port), DATA_DIR: DATA, ADMIN_KEY, NODE_ENV: "production",
-    EMBROIDERY_LIBRARY_DIR: join(ROOT, "runtime-assets/embroidery-library"), EMBROIDERY_LAYERS_DIR: join(ROOT, "embroidery-library-layers"),
+    EMBROIDERY_LIBRARY_DIR: process.env.EMBROIDERY_LIBRARY_DIR || join(ROOT, "runtime-assets/embroidery-library"), EMBROIDERY_LAYERS_DIR: process.env.EMBROIDERY_LAYERS_DIR || join(ROOT, "embroidery-library-layers"),
+    EMBROIDERY_DISPLAY_DIR: join(ROOT, "runtime-assets/embroidery-library-display"), HOST: "127.0.0.1",
     BOOK_CENTER_CASHIER_PIN: "246810", PAYMENT_CODE_SECRET: "smoke-payment-secret-0123456789abcdef" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 let log = "";
 child.stdout.on("data", (d) => (log += d));
 child.stderr.on("data", (d) => (log += d));
-const base = `http://localhost:${port}`;
+const base = `http://127.0.0.1:${port}`;
 for (let i = 0; i < 100 && !log.includes("JACKETEK server on"); i++) await new Promise((r) => setTimeout(r, 100));
 if (!log.includes("JACKETEK server on")) throw new Error(`server did not start:\n${log}`);
 const startupMs = Math.round(performance.now() - t0);
@@ -60,21 +61,33 @@ try {
   const home = await req("/", { headers: { "Accept-Encoding": "br" } });
   check("homepage", home.status === 200 && home.headers.get("content-encoding") === "br");
   check("client route /design → app shell", (await req("/design")).status === 200);
-  const glb = await req("/models/fidelio_varsity_v09.glb");
-  check("3D jacket model", glb.status === 200 && glb.data.length > 10e6, `${(glb.data.length / 1048576).toFixed(1)} MB`);
-  check("3D model revalidation → 304", (await req("/models/fidelio_varsity_v09.glb", { headers: { "If-None-Match": glb.headers.get("etag") } })).status === 304);
-  check("legacy models not shipped", (await req("/models/fidelio%20jacket_REALISM_PHASE2B.glb")).data.length < 100e3);
+  check("health endpoint", (await req("/api/health")).data?.ok === true);
+  // the model the site loads (MODEL_ASSETS) — the optimized, content-hashed web copy
+  const models = manifest.models ?? [];
+  const glbPath = models.map((m) => `/${String(m.path ?? m).replace(/^dist\//, "")}`).find((p) => p.endsWith(".glb")) ?? "/models/fidelio_varsity_v09.web-8ba4dd4524.glb";
+  const glb = await req(glbPath);
+  check("3D jacket model (web copy)", glb.status === 200 && glb.data.length > 1e6 && glb.data.length < 4e6, `${glbPath} ${(glb.data.length / 1048576).toFixed(2)} MB`);
+  check("3D model cached as immutable", glb.headers.get("cache-control")?.includes("immutable"));
+  check("3D model revalidation → 304", (await req(glbPath, { headers: { "If-None-Match": glb.headers.get("etag") } })).status === 304);
+  check("3D master model not shipped", (await req("/models/fidelio_varsity_v09.glb")).status === 404);
+  check("missing static file → 404 (not the app page)", (await req("/assets/does-not-exist-123.js")).status === 404);
+  const absent = async (path) => (await req(path)).status === 404;
+  check("legacy models not shipped", await absent("/models/fidelio%20jacket_REALISM_PHASE2B.glb"));
   const lib = await req("/embroidery-library/library.json");
   const design = lib.data.designs?.[0];
   check("embroidery library index", lib.status === 200 && lib.data.designs?.length > 1000, `${lib.data.designs?.length} designs`);
   check("library thumbnail", (await req(design.thumbnail)).status === 200);
   check("library master artwork", (await req(design.asset)).status === 200);
+  const big = lib.data.designs.find((d) => Math.max(d.width, d.height) > 1024) ?? design;
+  const display = await req(big.asset.replace(/full\.[a-z]+$/, "display.webp"));
+  check("library display copy", display.status === 200 && display.data.length > 0, `${(display.data.length / 1024).toFixed(0)} KB vs master ${((await req(big.asset)).data.length / 1024).toFixed(0)} KB`);
+  check("display copy of an unknown design → 404", (await req("/embroidery-library/assets/not-a-design/display.webp")).status === 404);
   check("library traversal refused", (await req("/embroidery-library/..%2f..%2fpackage.json")).status === 404);
   check("embroidery font", (await req("/fonts/embroidery/tajawal.ttf")).status === 200);
   const jsFiles = [...String(home.data.length ? (await req("/")).data : "").matchAll(/\/assets\/[^"]+\.js/g)].map((m) => m[0]);
   check("hashed bundles immutable", (await req(jsFiles[0])).headers.get("cache-control")?.includes("immutable"));
-  check("no source maps served", (await req(`${jsFiles[0]}.map`)).data.length < 5000);
-  check("private files not served", (await req("/server-data/jacketek.db")).data.length < 5000 && (await req("/.env.example")).data.length < 5000);
+  check("no source maps served", await absent(`${jsFiles[0]}.map`));
+  check("private files not served", (await absent("/server-data/jacketek.db")) && (await absent("/.env.example")) && (await absent("/package.json")));
 
   // an order with a cash deposit (the server prices it and validates it with the shared TypeScript via esbuild)
   const cfg = { colours: { body: "fabric-dark-navy", sleeves: "leather-soya-milk", trim: "fabric-dark-navy" }, materials: { body: "felt", sleeves: "leather" }, buttons: "silver", zipper: false, size: "M", fit: "regular",

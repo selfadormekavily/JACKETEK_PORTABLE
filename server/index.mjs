@@ -57,7 +57,7 @@ import { generateProductionPdf, MissingOrderDataError } from "../scripts/product
 import { AuthError, checkSameSite, currentUser, logIn, logOut, publicUser, signUp } from "./auth.mjs";
 import { digitizeOrder } from "./digitize.mjs";
 import { isLibraryTraversal, LIBRARY_URL, servableLibraryFile } from "./embroideryLibrary.mjs";
-import { createOrder, DATA_DIR, DB_PATH, getDesign, getOrder, getProduction, listDesigns, listOrders, ORDER_ID, productionDir, saveDesign, saveProduction } from "./orders.mjs";
+import { createOrder, DATA_DIR, db, DB_PATH, getDesign, getOrder, getProduction, listDesigns, listOrders, ORDER_ID, productionDir, saveDesign, saveProduction } from "./orders.mjs";
 import { designIdOf, generateRFQTechPack, latestRfq, PDF_NAME as RFQ_PDF, RfqError, SPEC_NAME as RFQ_SPEC } from "./rfq/generate.mjs";
 import { loadShared } from "./tsModule.mjs";
 import { handleDevelopmentTechPack } from "./techpack/routes.mjs";
@@ -96,6 +96,8 @@ function rfqSummary(order) {
 }
 const DIST = join(ROOT, "dist");
 const PORT = Number(process.env.PORT ?? 8787);
+/** HOST=127.0.0.1 in production: only the local reverse proxy can reach Node. Unset: every interface (development). */
+const HOST = process.env.HOST?.trim() || undefined;
 const ADMIN_KEY = process.env.ADMIN_KEY ?? "";
 
 // ---------------------------------------------------------------------------
@@ -357,6 +359,9 @@ const TYPES = {
   ".woff2": "font/woff2", ".ttf": "font/ttf", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".mp4": "video/mp4",
 };
 
+/** Files whose name carries a content hash never change: hashed build files (dist/assets/) and hashed model files (name.web-<hash>.glb). */
+const IMMUTABLE = (file) => file.includes(`${sep}assets${sep}`) || /\.web-[0-9a-f]{8,}\.glb$/.test(file);
+
 function serveStatic(req, res, path) {
   // The embroidery library is not part of dist/: it is served from its own
   // folder (runtime-assets/embroidery-library or EMBROIDERY_LIBRARY_DIR),
@@ -376,13 +381,18 @@ function serveStatic(req, res, path) {
   if (!existsSync(DIST)) return send(res, 404, { error: "Not found. (Run `npm run build` to serve the site from here.)" });
   let file = resolve(DIST, `.${decodeURIComponent(path)}`);
   if (!file.startsWith(DIST + sep) && file !== DIST) return send(res, 403, { error: "Forbidden" });
-  if (!existsSync(file) || statSync(file).isDirectory()) file = join(DIST, "index.html"); // client-side routes
-  // Hashed build files (dist/assets/) never change: cached for a year. Everything else (index.html, the
-  // jacket model, fonts, images) is revalidated on each visit — a 304 without a body while unchanged
+  if (!existsSync(file) || statSync(file).isDirectory()) {
+    // A missing file (a path with an extension: an old hashed asset, a typo) is a 404, never the
+    // site page — a CDN or a loader must not take HTML for a script or a model.
+    if (/\.[a-z0-9]{1,12}$/i.test(path) && !path.endsWith(".html")) return send(res, 404, { error: "Not found." });
+    file = join(DIST, "index.html"); // client-side routes
+  }
+  // Hashed files (dist/assets/, hashed jacket models) never change: cached for a year. Everything else
+  // (index.html, fonts, images) is revalidated on each visit — a 304 without a body while unchanged
   // (staticFiles.mjs), so a replaced file is never served stale.
   sendFile(req, res, file, {
     "Content-Type": TYPES[extname(file)] ?? "application/octet-stream",
-    "Cache-Control": file.includes(`${sep}assets${sep}`) ? "public, max-age=31536000, immutable" : "no-cache",
+    "Cache-Control": IMMUTABLE(file) ? "public, max-age=31536000, immutable" : "no-cache",
     "X-Content-Type-Options": "nosniff",
     // The cashier page's address holds the payment token: never sent on as a referrer.
     ...(path.startsWith("/cash-payment") ? { "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" } : {}),
@@ -403,6 +413,12 @@ async function handle(req, res) {
   if (!path.startsWith("/api/")) {
     if (req.method !== "GET" && req.method !== "HEAD") throw new HttpError(405, "Method not allowed.");
     return serveStatic(req, res, path);
+  }
+
+  // Uptime monitoring: the process answers and the database can be read. Nothing private.
+  if (path === "/api/health" && (req.method === "GET" || req.method === "HEAD")) {
+    db.prepare("SELECT 1").get();
+    return send(res, 200, { ok: true });
   }
 
   if (path === "/api/orders" && req.method === "POST") {
@@ -661,7 +677,7 @@ createServer((req, res) => {
     if (!res.headersSent) send(res, status, { error: status === 500 ? "Something went wrong." : err.message, ...extra }, closeAfterResponse(req, res));
     else res.end();
   });
-}).listen(PORT, () => {
-  console.log(`JACKETEK server on http://localhost:${PORT} — database ${DB_PATH}`);
+}).listen(PORT, HOST, () => {
+  console.log(`JACKETEK server on http://${HOST ?? "localhost"}:${PORT} — database ${DB_PATH}`);
   if (ADMIN_KEY.length < 16) console.warn("ADMIN_KEY is not set (16+ characters, e.g. in .env.local): admin sign-in is disabled.");
 });

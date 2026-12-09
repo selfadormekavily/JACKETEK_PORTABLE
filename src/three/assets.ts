@@ -21,7 +21,17 @@ const FIDELIO_JACKET_PHASE8 = encodeURI(
  * base colours so zone tinting shows true colours; fabric detail is in
  * the normal map.
  */
-const FIDELIO_JACKET_V09 = "/models/fidelio_varsity_v09.glb";
+// Master: /models/fidelio_varsity_v09.glb (kept in the repository, not deployed).
+/**
+ * The web delivery copy of the v09 jacket (what the site loads): same
+ * geometry, byte for byte (meshopt stream compression, no quantization),
+ * normal map as a 2048 px lossless WebP instead of the 4096 px PNG —
+ * 2.76 MB instead of 13.77 MB, visually checked against the master
+ * (docs/deployment/GLB_OPTIMIZATION.md). The name carries a content hash:
+ * a re-export gets a new name, so the file can be cached for good.
+ * The master above stays in the repository and is not deployed.
+ */
+const FIDELIO_JACKET_V09 = "/models/fidelio_varsity_v09.web-8ba4dd4524.glb";
 
 /**
  * THE list of 3D asset files. Files live in /public/models/ and are

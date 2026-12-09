@@ -1,0 +1,6 @@
+[Unit]
+Description=Refresh Cloudflare IP ranges (nginx real IP + firewall)
+After=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/srv/jacketek/deploy/bin/cloudflare-ips.sh
