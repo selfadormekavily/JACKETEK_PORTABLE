@@ -15,6 +15,7 @@ import { localizeServerMessage } from "@/i18n/serverErrors";
 import { Trans } from "@/i18n/Trans";
 import { useCatalogNames } from "@/i18n/useCatalogNames";
 import { useDocumentTitle, useI18n } from "@/i18n/useI18n";
+import { trackInitiateCheckout, trackPurchase } from "@/lib/metaPixel";
 import { ROUTES } from "@/lib/routes";
 import { CITIES, cityValue } from "@/features/cart/cities";
 
@@ -128,6 +129,13 @@ export default function CheckoutPage() {
     if (id) errors[name] = t(`checkout.errors.${id}`);
   }
   useDocumentTitle("meta.title.checkout");
+  // Meta InitiateCheckout: once per visit to checkout with jackets in the cart.
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (checkoutTracked.current || items.length === 0) return;
+    checkoutTracked.current = true;
+    trackInitiateCheckout(totals.total, items.reduce((n, i) => n + i.quantity, 0));
+  }, [items, totals.total]);
 
   const set = (name: keyof Form) => (value: string) => setForm((f) => ({ ...f, [name]: value }));
   const text = (name: Exclude<keyof Form, "payment">) => ({
@@ -160,6 +168,8 @@ export default function CheckoutPage() {
       const order = buildOrder(items, form, delivery, payment);
       // The server assigns the order its ID, date and every amount, and checks the deposit.
       const placed = await submitOrder(order);
+      // Meta Purchase: only now that the server has accepted the order, before leaving /checkout.
+      await trackPurchase(placed).catch(() => undefined);
       clear();
       navigate(`${ROUTES.order}/${placed.id}`, { state: { order: placed } });
     } catch (err) {

@@ -24,6 +24,8 @@ payment-receipts/
 .env
 .env.*
 !.env.example
+# Public build settings only (Meta Pixel ID); never secrets
+!.env.production
 # TypeScript incremental build info
 *.tsbuildinfo
 # Claude Code local session state

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import MetaPixelPageViews from "@/components/MetaPixelPageViews";
 import ScrollToTop from "@/components/ScrollToTop";
 import ThreadDyes from "@/components/ThreadDyes";
 import AuthProvider from "@/features/auth/AuthProvider";
@@ -32,6 +33,7 @@ export default function App() {
       <AuthProvider>
       <CartProvider>
         <ScrollToTop />
+        <MetaPixelPageViews />
         <ThreadDyes />
         <Suspense fallback={<div className="min-h-screen bg-jk-canvas" />}>
           <Routes>

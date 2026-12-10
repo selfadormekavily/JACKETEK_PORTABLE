@@ -13,6 +13,8 @@ import { useGroupError } from "@/features/groups/errors";
 import { draftSession, editKey, newJacketKey, type Loaded as Draft } from "@/features/groups/groupDraft";
 import type { GroupView, OwnGroupJacket } from "@/features/groups/types";
 import { useDocumentTitle, useI18n } from "@/i18n/useI18n";
+import { INDIVIDUAL_BASE_PRICE_IQD } from "@/features/cart/pricing";
+import { trackViewContent } from "@/lib/metaPixel";
 import { ROUTES } from "@/lib/routes";
 
 /**
@@ -29,8 +31,13 @@ export default function DesignPage() {
   const [params] = useSearchParams();
   const group = params.get("group");
   const item = params.get("item");
+  const forGroup = isGroupId(group);
+  // Meta ViewContent: the personal configurator (group designs are not tracked).
+  useEffect(() => {
+    if (!forGroup) trackViewContent(INDIVIDUAL_BASE_PRICE_IQD);
+  }, [forGroup]);
 
-  if (isGroupId(group)) return <GroupDesign key={`${group}:${item ?? ""}`} groupId={group} itemId={isGroupId(item) ? item : undefined} />;
+  if (forGroup) return <GroupDesign key={`${group}:${item ?? ""}`} groupId={group} itemId={isGroupId(item) ? item : undefined} />;
   return (
     <ConfiguratorProvider>
       <Stage />

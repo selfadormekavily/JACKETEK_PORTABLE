@@ -6,7 +6,9 @@ import { useCart } from "@/features/cart/context";
 import { savePendingAdd } from "@/features/cart/pendingAdd";
 import { GroupApiError, groupsApi } from "@/features/groups/api";
 import { useDesignTarget } from "@/features/groups/designTarget";
+import { trackAddToCart } from "@/lib/metaPixel";
 import { ROUTES } from "@/lib/routes";
+import { priceJacket } from "@/features/cart/pricing";
 import { getConfigIssues } from "../model/config";
 import { useConfigurator } from "../state/context";
 import { takeSnapshot } from "../viewer/snapshot";
@@ -43,6 +45,7 @@ export function useAddToCart() {
       user = await auth.refresh();
       setChecking(false);
     }
+    trackAddToCart(priceJacket(item.config).unitPrice);
     if (user) {
       cart.add(item);
       navigate(ROUTES.cart);
