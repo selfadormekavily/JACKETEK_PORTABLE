@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar-IQ" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <!-- Site / tab icon (public/): ICO for older browsers, PNGs for tabs, Apple and Android home screens. -->
@@ -13,12 +13,14 @@
     <!-- Meta Business: jacketek.com domain verification (public value). -->
     <meta name="facebook-domain-verification" content="b91hck3exe1qla7kpglue8w2bl186i" />
     <script>
-      // The saved language (jacketek.locale), applied before first paint so
-      // Arabic never flashes LTR. Mirrors src/i18n/config.ts.
+      // Arabic (ar-IQ, RTL) is the default and is already on <html> above, so a
+      // first visit never flashes English/LTR. Only a saved explicit "en"
+      // choice (jacketek.locale) switches before first paint. Mirrors
+      // src/i18n/config.ts.
       try {
-        if (localStorage.getItem("jacketek.locale") === "ar-IQ") {
-          document.documentElement.lang = "ar-IQ";
-          document.documentElement.dir = "rtl";
+        if (localStorage.getItem("jacketek.locale") === "en") {
+          document.documentElement.lang = "en";
+          document.documentElement.dir = "ltr";
         }
       } catch (e) {}
     </script>

@@ -11,14 +11,19 @@ export const LOCALES = {
 export type Locale = keyof typeof LOCALES;
 export type Dir = "ltr" | "rtl";
 
-export const DEFAULT_LOCALE: Locale = "en";
+/**
+ * The business default: a visitor with no saved choice gets Iraqi Arabic.
+ * Browser/OS language and location are deliberately not consulted. English
+ * stays the source locale for missing keys (MESSAGES.en in I18nProvider).
+ */
+export const DEFAULT_LOCALE: Locale = "ar-IQ";
 
 /** Only the locale preference lives here — never auth or session data. */
 export const LOCALE_STORAGE_KEY = "jacketek.locale";
 
 export const isLocale = (v: unknown): v is Locale => typeof v === "string" && v in LOCALES;
 
-/** The saved preference, or English. Storage can throw (private mode): ignore. */
+/** The saved preference, or the default (Arabic). Storage can throw (private mode): ignore. */
 export function readStoredLocale(): Locale {
   try {
     const v = window.localStorage.getItem(LOCALE_STORAGE_KEY);
