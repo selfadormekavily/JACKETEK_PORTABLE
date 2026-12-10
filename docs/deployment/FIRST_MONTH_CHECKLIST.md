@@ -1,14 +1,14 @@
 # JACKETEK — first-month checklist (one-month hosting trial)
 
-Fill in the blanks on the day each thing happens.
+Actual launch values (filled in 2026-12-10).
 
 | | Date | Notes |
 |---|---|---|
-| Domain purchased | ____-__-__ | registrar Cloudflare; term 1 year |
-| Domain expiry | ____-__-__ | auto-renew: **keep ON** (losing a brand domain is worse than a $10 renewal) |
-| Server created | ____-__-__ | Hetzner Cloud, plan ____, NBG1 |
-| Site live on the real domain | ____-__-__ | |
-| **Review date (launch + 25 days)** | ____-__-__ | 📅 **"Review JACKETEK hosting before second month."** |
+| Domain purchased | 2026-12-10 | registrar Cloudflare; term 1 year; US$11.17 paid at checkout; WHOIS redaction on |
+| Domain expiry | 2027-12-10 | auto-renew: **keep ON** (losing a brand domain is worse than a $10 renewal) |
+| Server created | 2026-12-10 | Hetzner Cloud `jacketek-prod-1`, plan **CX23** (CX33 was unavailable in NBG1/FSN1/HEL1), NBG1, Ubuntu 24.04, IPv4 167.233.81.143, IPv6 2a01:4f8:1c19:efd2::1 |
+| Site live on the real domain | 2026-12-10 | https://jacketek.com via Cloudflare (Full strict, Origin CA cert, Authenticated Origin Pulls) |
+| **Review date (launch + 25 days)** | 2027-01-04 | 📅 **"Review JACKETEK hosting before second month."** |
 | First Hetzner invoice expected | early next calendar month | Hetzner invoices per calendar month (the FAQ says up to 28 days after the month ends); the first invoice may cover a partial month |
 
 ## How the one-month trial works
