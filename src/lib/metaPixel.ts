@@ -20,6 +20,7 @@ type Fbq = ((...args: unknown[]) => void) & {
   loaded: boolean;
   version: string;
   disablePushState?: boolean;
+  allowDuplicatePageViews?: boolean;
 };
 
 declare global {
@@ -66,6 +67,9 @@ function ensureLoaded(): Fbq | null {
     fbq.queue = [];
     // The SPA sends its own PageView per route; no automatic one on history changes.
     fbq.disablePushState = true;
+    // fbevents.js drops every PageView after the first in one page load unless this is set; in a
+    // single-page app each route is its own page. trackPageView() sends one per route change.
+    fbq.allowDuplicatePageViews = true;
     window.fbq = fbq;
     if (!window._fbq) window._fbq = fbq;
     const script = document.createElement("script");
