@@ -11,6 +11,7 @@ traceability/*
 !traceability/design-change-CHG-04.json
 !traceability/design-change-CHG-05.json
 !traceability/design-change-CHG-06.json
+!traceability/design-change-CHG-07.json
 !traceability/supplier-build/
 traceability/supplier-build/*
 !traceability/supplier-build/artwork-manifest.json
@@ -18,3 +19,19 @@ traceability/supplier-build/*
 !traceability/supplier-build/flat-vector-anchors.json
 !traceability/supplier-build/flat-vector-front.png
 !traceability/supplier-build/flat-vector-back.png
+# graded size set S / L / XL (2026-12-09, scripts/jacketek-grading): the DXF + POM data of each size and the sizing registry
+!traceability/sizing/
+traceability/sizing/*
+!traceability/sizing/size-system.json
+!traceability/sizing/grading-verification.json
+!traceability/sizing/anthropometric-model.json
+!sizes/
+sizes/*
+!sizes/S/
+!sizes/L/
+!sizes/XL/
+sizes/*/*
+!sizes/*/JACKETEK_ORIGINAL_Patterns_1to1.dxf
+!sizes/*/traceability/
+sizes/*/traceability/*
+!sizes/*/traceability/factory-master-data.json

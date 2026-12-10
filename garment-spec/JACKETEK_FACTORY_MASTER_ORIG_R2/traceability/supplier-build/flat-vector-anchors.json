@@ -21,22 +21,22 @@
   "rightSleeveUpper": {
    "view": "front",
    "pct": [
-    29.765,
-    29.798
+    31.245,
+    31.55
    ]
   },
   "rightSleeveMiddle": {
    "view": "front",
    "pct": [
-    26.639,
-    46.066
+    28.119,
+    47.818
    ]
   },
   "rightSleeveLower": {
    "view": "front",
    "pct": [
-    24.221,
-    58.65
+    25.703,
+    60.391
    ]
   },
   "leftChest": {
@@ -49,22 +49,22 @@
   "leftSleeveUpper": {
    "view": "front",
    "pct": [
-    70.195,
-    29.591
+    68.715,
+    31.343
    ]
   },
   "leftSleeveMiddle": {
    "view": "front",
    "pct": [
-    73.275,
-    45.62
+    71.795,
+    47.372
    ]
   },
   "leftSleeveLower": {
    "view": "front",
    "pct": [
-    75.752,
-    58.508
+    74.27,
+    60.249
    ]
   },
   "mainBack": {
@@ -91,14 +91,14 @@
   "@ART-03-LEFT_CHEST": {
    "view": "front",
    "pct": [
-    58.515,
+    57.487,
     31.795
    ]
   },
   "@ART-04-RIGHT_CHEST": {
    "view": "front",
    "pct": [
-    41.71,
+    42.711,
     31.797
    ]
   },

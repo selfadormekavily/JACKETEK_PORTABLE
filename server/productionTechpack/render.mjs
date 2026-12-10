@@ -30,7 +30,7 @@ function cover(spec) {
     ["Jacket ID", `<b class="big">${esc(j.jacketId)}</b>`],
     ["Order / line", `${esc(j.orderId)} · line ${j.line} · quantity ${j.quantity} (identical jackets of this one design)`],
     ["Product", `${esc(j.productName)} — style ${esc(m.style)}`],
-    ["Customer size", `<b>${esc(j.size ?? "—")}</b>`],
+    ["Customer size", `<b class="big">${esc(j.size ?? "—")}</b> — cut from the size ${esc(j.size ?? "—")} pattern only (section 2)`],
     ["Design approval", `${esc(a.method)} · ${esc(a.approvedAt)}${a.reference ? ` · ${esc(a.reference)}` : ""}`],
     ["Approved design snapshot", `<code>${esc(a.snapshotSha256)}</code> (design ${esc(a.designSha256.slice(0, 16))}…)`],
     ["Base garment master", `${esc(m.style)} Rev ${esc(m.revision)} (${esc(m.engineeringRevision)}, ${esc(m.revisionDate)}) · base size: ${esc(m.baseSize)} · registry <code>${esc(m.registrySha256.slice(0, 16))}…</code>`],
@@ -39,6 +39,40 @@ function cover(spec) {
   return `<div class="cols"><div>${table(["Item", "Specification"], rows.map(([k, v]) => [esc(k), v]), "kv")}</div>
     <div><div class="box warn"><h3>Before cutting — open items</h3><ul>${spec.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></div>
     <div class="box"><h3>How to use this document</h3><p>This Production Tech Pack defines <b>this one jacket</b>: its size, colours, materials and every artwork, size and position as the customer approved them. The garment itself — pattern, construction, measurements, rib, snaps, pockets, labels and QC — is the master <b>${esc(m.style)} Rev ${esc(m.revision)}</b> supplier package. Use those sections unchanged and replace the reference design's colours and artwork with this document.</p></div></div></div>`;
+}
+
+function sizePage(spec) {
+  const z = spec.size;
+  const g = z.garment;
+  const row = (k, label) => (g[k] ? [esc(g[k].pom), esc(label), `<b>${cm(g[k].cm)}</b>`] : null);
+  const chart = [
+    row("chestCircumference", "Chest circumference (closed, 2.54 cm below the underarm)"), row("chestFlat", "Chest width, flat"),
+    row("hemOpeningRelaxed", "Hem opening, rib relaxed *"), row("acrossShoulder", "Across shoulder"), row("hpsLength", "Jacket length from HPS"),
+    row("cbLength", "Centre-back length"), row("sleeveLength", "Sleeve length, shoulder point → cuff edge"), row("cbToCuff", "Centre back → cuff edge"),
+    row("bicepCircumference", "Upper-arm (bicep) circumference"), row("cuffOpeningRelaxed", "Cuff opening, rib relaxed *"), row("ribHeight", "Rib height, visible"),
+  ].filter(Boolean);
+  const r = z.rib;
+  const ribRows = [
+    ["Waistband rib", `<b>${cm(r.waistband.relaxedLengthCm)}</b> relaxed × ${cm(r.waistband.visibleHeightCm)} visible`, `body edge ${cm(r.waistband.shellAttachLengthCm)} · ratio ${r.waistband.ribToBody}`],
+    ["Cuff rib (×2)", `<b>${cm(r.cuff.relaxedLengthCm)}</b> relaxed ring × ${cm(r.cuff.visibleHeightCm)} visible`, `sleeve opening ${cm(r.cuff.sleeveOpeningCm)} · ratio ${r.cuff.ribToBody}`],
+    ["Collar rib", `<b>${cm(r.collar.attachedLengthCm)}</b> attached / ${cm(r.collar.outerEdgeCm)} outer`, `neck seam ${cm(r.collar.neckSeamCm)} · ratio ${r.collar.ribToBody}`],
+  ].map((x) => x.map((c, i) => (i ? c : esc(c))));
+  const name = (p) => esc(p.path.split("/").pop());
+  const files = [
+    ["Production DXF (sew line)", name(z.patternFiles.supplierDxf), z.patternFiles.supplierDxf.sha256],
+    ["1:1 pattern sheets", name(z.patternFiles.patternSheets), z.patternFiles.patternSheets.sha256],
+    ["Cutting / piece inventory", name(z.patternFiles.cuttingInventory), z.patternFiles.cuttingInventory.sha256],
+    ["A0 1:1 print set", `${name(z.a0[0])} + ${z.a0.length - 1} PLT`, z.a0[0].sha256],
+  ].map(([k, f, h]) => [esc(k), `<b>${f}</b>`, `<code>${esc(h.slice(0, 16))}…</code>`]);
+  return `<div class="cols g2"><div>
+      <h3>Size ${esc(z.code)} — finished garment (flat, cm, measured on the size ${esc(z.code)} pattern)</h3>${table(["POM", "Measurement", "cm"], chart, "tight")}
+      <p class="small">* knit-dependent: confirmed by the rib stretch / recovery test (FC-10). Tolerances: master size chart (FC-09). Graded from base size ${esc(z.baseSize)} (${z.gradeStep > 0 ? "+" : ""}${z.gradeStep} size step${Math.abs(z.gradeStep) === 1 ? "" : "s"}).</p>
+    </div><div>
+      <div class="box warn"><h3>Cut from size ${esc(z.code)} only</h3><p>Every pattern piece of size ${esc(z.code)} is labelled <b>SIZE: ${esc(z.code)}</b> (${z.pieceLabelsVerified} labels verified). Folder <b>02_PATTERNS / SIZES / ${esc(z.code)}</b> of the master supplier package. Do not use another size's pattern or the base-size folder for this jacket.</p></div>
+      <h3>Pattern files — size ${esc(z.code)}</h3>${table(["File", "Name", "SHA-256"], files, "tight")}
+      <h3>Rib — size ${esc(z.code)}</h3>${table(["Part", "Knit to size", "Attached to"], ribRows, "tight")}
+      <p class="small">${esc(z.status)}</p>
+    </div></div>`;
 }
 
 function garment(spec, flats) {
@@ -62,7 +96,7 @@ function garment(spec, flats) {
       <h3>Technical flats — numbered markers = this jacket's artwork</h3>
       <div class="flats"><div class="flat"><img src="${flats.front}"><div class="mks">${marker("front")}</div><span class="cap">FRONT</span></div>
       <div class="flat"><img src="${flats.back}"><div class="mks">${marker("back")}</div><span class="cap">BACK</span></div></div>
-      <p class="small">Line drawing from the R2 pattern sew lines, NOT TO SCALE (burgundy = sleeves). Numbered markers = this jacket's artwork (listed in section 3); the reference design's artwork is not drawn. Artwork in a zone without a marker has no R2 position (see its status).${spec.master.flatViewsNote ? ` ${esc(spec.master.flatViewsNote)}` : ""}</p>
+      <p class="small">Line drawing from the R2 pattern sew lines, NOT TO SCALE (burgundy = sleeves). Numbered markers = this jacket's artwork (listed in section 5); the reference design's artwork is not drawn. Artwork in a zone without a marker has no R2 position (see its status).${spec.master.flatViewsNote ? ` ${esc(spec.master.flatViewsNote)}` : ""}</p>
     </div></div>`;
 }
 
@@ -95,7 +129,7 @@ function base(spec) {
   const pomRows = spec.basePoms.map((p) => [esc(p.id), esc(p.name), `<b>${cm(p.baseSizeCm)}</b>`]);
   const fcRows = spec.factoryConfirmation.map((f) => [esc(f.id), esc(f.title), esc(f.detail)]);
   return `<div class="cols g2"><div>
-      <h3>Master ${esc(spec.master.style)} Rev ${esc(spec.master.revision)} — key measurements, BASE SIZE</h3>${table(["POM", "Measurement", "cm"], pomRows)}
+      <h3>Master ${esc(spec.master.style)} Rev ${esc(spec.master.revision)} — key measurements, SIZE ${esc(spec.size.code)}</h3>${table(["POM", "Measurement", "cm"], pomRows)}
       <p class="small">${esc(spec.master.grading)} Full POM list, tolerances (FC-09), patterns and construction: master supplier package, sections listed on the right.</p>
       <h3>Master supplier Tech Pack sections</h3>
       <p class="small"><b>Apply unchanged:</b> ${spec.sections.appliesUnchanged.map(esc).join(" · ")}.</p>
@@ -119,6 +153,7 @@ export function renderProductionTechPack(spec) {
   for (let i = 0; i < art.length; i += 2) artPages.push(art.slice(i, i + 2));
   const pages = [
     ["Jacket identification", cover(spec)],
+    [`Size ${spec.size.code} — measurements and pattern`, sizePage(spec)],
     ["Garment and colourway", garment(spec, flats)],
     ["Bill of materials — this jacket", bomPage(spec)],
     ...(artPages.length ? artPages.map((p, i) => [`Artwork${artPages.length > 1 ? ` (${i + 1} of ${artPages.length})` : ""}`, `<div class="cards">${p.map(artworkCard).join("")}</div>`]) : [["Artwork", "<p>No artwork on this jacket.</p>"]]),
@@ -126,7 +161,7 @@ export function renderProductionTechPack(spec) {
   ];
   const total = pages.length;
   const nArt = Math.max(1, artPages.length);
-  const sectionNo = (i) => (i < 3 ? i + 1 : i < 3 + nArt ? 4 : 5);
+  const sectionNo = (i) => (i < 4 ? i + 1 : i < 4 + nArt ? 5 : 6);
   const body = pages.map(([title, html], i) => `<section class="page">${header(spec, sectionNo(i), total, title)}<main>${html}</main>${footer(spec, i + 1, total)}</section>`).join("");
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JACKETEK Production Tech Pack ${esc(spec.jacket.jacketId)}</title><style>${CSS}</style></head><body>${body}<script>${CHECK}</script></body></html>`;
   return { html, pages: total };

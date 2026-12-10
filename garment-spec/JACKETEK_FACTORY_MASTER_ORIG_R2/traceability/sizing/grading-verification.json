@@ -1,0 +1,595 @@
+{
+ "allPass": true,
+ "checks": 97,
+ "failed": 0,
+ "results": [
+  {
+   "size": "M",
+   "check": "engineering build checks (orig_data) all pass",
+   "result": "PASS",
+   "detail": "36 checks; failing: none"
+  },
+  {
+   "size": "M",
+   "check": "graded POMs = M + step × grade rule",
+   "result": "PASS",
+   "detail": "B01-C 119.0 (+0.000), B09 51.0 (+0.000), B07 68.71 (+0.000), B06 66.01 (+0.000), B08 68.31 (+0.000), B14 30.28 (+0.000), S02 55.5 (+0.000), S02-E 61.0 (+0.000), S10 10.11 (+0.000), C05 19.59 (+0.000)"
+  },
+  {
+   "size": "M",
+   "check": "S01 CB→cuff reach = M + step × (sleeve + shoulder / 2)",
+   "result": "PASS",
+   "detail": "S01 86.5 (M 86.5)"
+  },
+  {
+   "size": "M",
+   "check": "flat chest width B01 = half of B01-C on the same line",
+   "result": "PASS",
+   "detail": "B01 59.5 × 2 = 119.00 / B01-C 119.0"
+  },
+  {
+   "size": "M",
+   "check": "fixed POMs unchanged (rib height, collar height, pocket, front extension, snaps, shoulder drop, back neck drop)",
+   "result": "PASS",
+   "detail": "R01 5.5, S09 5.5, C01 4.0, C02 4.0, P01 15.0, P02 2.0, P05 12.9, F02 2.0, F03 7, F05 1.43, F07 1.27, B11 6.32, C07 2.7"
+  },
+  {
+   "size": "M",
+   "check": "cutting inventory complete (same pieces, notches, internal marks, snaps, edges as M)",
+   "result": "PASS",
+   "detail": "49 pieces"
+  },
+  {
+   "size": "M",
+   "check": "every sewn shell seam: length difference within 1.0 mm of M (no new mismatch)",
+   "result": "PASS",
+   "detail": "21 seams compared, max |Δ| 0.00 mm"
+  },
+  {
+   "size": "M",
+   "check": "every rib-strip seam (CLO collar / cuff / waistband strips): gathering ratio kept",
+   "result": "PASS",
+   "detail": "95 seams; ratio within 0.5 % or |Δ| ≤ 1 mm (short collar-end segments); worst ratio change 0.00 % on a 0.80 cm segment; outside: 0"
+  },
+  {
+   "size": "M",
+   "check": "sleeve cap − armhole = M on all 4 armhole seams (±0.06 mm)",
+   "result": "PASS",
+   "detail": "FRONT_R/SLEEVE_R arm 26.60 cap 26.30 (-2.99 mm); BACK/SLEEVE_R arm 28.22 cap 28.18 (-0.36 mm); FRONT_L/SLEEVE_L arm 26.60 cap 26.30 (-2.99 mm); BACK/SLEEVE_L arm 28.22 cap 28.18 (-0.36 mm)"
+  },
+  {
+   "size": "M",
+   "check": "armhole notch alignment (body ↔ cap notch mismatch ≤ 3 mm)",
+   "result": "PASS",
+   "detail": "mismatch mm -1.5, -0.1, -0.2, -1.5, -0.1, -0.2"
+  },
+  {
+   "size": "M",
+   "check": "rib : body ratios = M (waistband, cuff, collar ±0.003) and 5.5 cm visible height",
+   "result": "PASS",
+   "detail": "waistband 87.0 / 102.25 = 0.8508; cuff 21.0 / 29.95 = 0.7011; collar 41.0 / 44.89 = 0.9132"
+  },
+  {
+   "size": "M",
+   "check": "left / right pieces symmetric (area and perimeter within 0.01 %)",
+   "result": "PASS",
+   "detail": "38 pairs, max 0.00016 %"
+  },
+  {
+   "size": "M",
+   "check": "grain lines: same direction as M (≤ 0.01° change; shell pieces exactly parallel to CB / CF / sleeve centre)",
+   "result": "PASS",
+   "detail": "49 pieces, max 0.0611° (M 0.0611°)"
+  },
+  {
+   "size": "M",
+   "check": "artwork sizes identical to M (anchors move, artwork is not scaled)",
+   "result": "PASS",
+   "detail": "7 artworks"
+  },
+  {
+   "size": "M",
+   "check": "artwork inside its piece, status OK, every seam clearance ≥ the 2.0 cm rule (fixed-size artwork: clearance follows the size)",
+   "result": "PASS",
+   "detail": "ART-01 10.71 (M 10.71), ART-02 7.61 (M 7.61), ART-03 5.19 (M 5.19), ART-04 6.39 (M 6.39), ART-05 8.44 (M 8.44), ART-06 15.67 (M 15.67), ART-07 7.50 (M 7.50)"
+  },
+  {
+   "size": "M",
+   "check": "chest patches 20.00 cm below the front HPS, mirrored about CF within 0.5 cm",
+   "result": "PASS",
+   "detail": "ART-03 x 10.48 y 20.00; ART-04 x 10.21 y 20.00"
+  },
+  {
+   "size": "M",
+   "check": "supplier DXF: every cut-piece sew line = graded engineering geometry; every block labelled with this size",
+   "result": "PASS",
+   "detail": "12 blocks (9 cut + 3 rib), max deviation 0.00000 mm, labels ['SIZE: M']"
+  },
+  {
+   "size": "M",
+   "check": "DXF waistband rib block length = size rib spec",
+   "result": "PASS",
+   "detail": "870.00 mm (spec 870.0)"
+  },
+  {
+   "size": "M",
+   "check": "1:1 pattern sheets: 8 pages, this size printed, SEW LINE ONLY / NOT CUT-READY",
+   "result": "PASS",
+   "detail": "JACKETEK_SIZE-M_Pattern_Sheets_1to1.pdf"
+  },
+  {
+   "size": "M",
+   "check": "A0 PDF + PLT verified at 1:1 against this size's DXF",
+   "result": "PASS",
+   "detail": "worst PDF 6.497240911671502e-05 mm, PLT 0.017056374293204106 mm"
+  },
+  {
+   "size": "S",
+   "check": "engineering build checks (orig_data) all pass",
+   "result": "PASS",
+   "detail": "28 checks; failing: none"
+  },
+  {
+   "size": "S",
+   "check": "graded POMs = M + step × grade rule",
+   "result": "PASS",
+   "detail": "B01-C 113.02 (+0.020), B09 49.5 (+0.000), B07 66.21 (+0.000), B06 63.51 (-0.000), B08 65.81 (+0.000), B14 29.58 (-0.000), S02 54.5 (+0.000), S02-E 60.0 (+0.000), S10 9.71 (+0.000), C05 19.09 (+0.000)"
+  },
+  {
+   "size": "S",
+   "check": "S01 CB→cuff reach = M + step × (sleeve + shoulder / 2)",
+   "result": "PASS",
+   "detail": "S01 84.75 (M 86.5)"
+  },
+  {
+   "size": "S",
+   "check": "flat chest width B01 = half of B01-C on the same line",
+   "result": "PASS",
+   "detail": "B01 56.51 × 2 = 113.02 / B01-C 113.02"
+  },
+  {
+   "size": "S",
+   "check": "fixed POMs unchanged (rib height, collar height, pocket, front extension, snaps, shoulder drop, back neck drop)",
+   "result": "PASS",
+   "detail": "R01 5.5, S09 5.5, C01 4.0, C02 4.0, P01 15.0, P02 2.0, P05 12.9, F02 2.0, F03 7, F05 1.43, F07 1.27, B11 6.32, C07 2.7"
+  },
+  {
+   "size": "S",
+   "check": "cutting inventory complete (same pieces, notches, internal marks, snaps, edges as M)",
+   "result": "PASS",
+   "detail": "49 pieces"
+  },
+  {
+   "size": "S",
+   "check": "every sewn shell seam: length difference within 1.0 mm of M (no new mismatch)",
+   "result": "PASS",
+   "detail": "21 seams compared, max |Δ| 0.07 mm"
+  },
+  {
+   "size": "S",
+   "check": "every rib-strip seam (CLO collar / cuff / waistband strips): gathering ratio kept",
+   "result": "PASS",
+   "detail": "95 seams; ratio within 0.5 % or |Δ| ≤ 1 mm (short collar-end segments); worst ratio change 2.47 % on a 0.80 cm segment; outside: 0"
+  },
+  {
+   "size": "S",
+   "check": "sleeve cap − armhole = M on all 4 armhole seams (±0.06 mm)",
+   "result": "PASS",
+   "detail": "FRONT_R/SLEEVE_R arm 25.66 cap 25.37 (-2.99 mm); BACK/SLEEVE_R arm 27.29 cap 27.25 (-0.36 mm); FRONT_L/SLEEVE_L arm 25.66 cap 25.37 (-2.99 mm); BACK/SLEEVE_L arm 27.29 cap 27.25 (-0.36 mm)"
+  },
+  {
+   "size": "S",
+   "check": "armhole notch alignment (body ↔ cap notch mismatch ≤ 3 mm)",
+   "result": "PASS",
+   "detail": "mismatch mm -1.5, -0.2, -0.2, -1.5, -0.2, -0.2"
+  },
+  {
+   "size": "S",
+   "check": "rib : body ratios = M (waistband, cuff, collar ±0.003) and 5.5 cm visible height",
+   "result": "PASS",
+   "detail": "waistband 82.6 / 97.07 = 0.8509; cuff 20.3 / 28.95 = 0.7012; collar 40.3 / 44.10 = 0.9138"
+  },
+  {
+   "size": "S",
+   "check": "left / right pieces symmetric (area and perimeter within 0.01 %)",
+   "result": "PASS",
+   "detail": "38 pairs, max 0.00014 %"
+  },
+  {
+   "size": "S",
+   "check": "grain lines: same direction as M (≤ 0.01° change; shell pieces exactly parallel to CB / CF / sleeve centre)",
+   "result": "PASS",
+   "detail": "49 pieces, max 0.0612° (M 0.0611°)"
+  },
+  {
+   "size": "S",
+   "check": "artwork sizes identical to M (anchors move, artwork is not scaled)",
+   "result": "PASS",
+   "detail": "7 artworks"
+  },
+  {
+   "size": "S",
+   "check": "artwork inside its piece, status OK, every seam clearance ≥ the 2.0 cm rule (fixed-size artwork: clearance follows the size)",
+   "result": "PASS",
+   "detail": "ART-01 9.99 (M 10.71), ART-02 7.17 (M 7.61), ART-03 4.81 (M 5.19), ART-04 6.01 (M 6.39), ART-05 7.49 (M 8.44), ART-06 15.03 (M 15.67), ART-07 7.08 (M 7.50)"
+  },
+  {
+   "size": "S",
+   "check": "chest patches 19.50 cm below the front HPS, mirrored about CF within 0.5 cm",
+   "result": "PASS",
+   "detail": "ART-03 x 10.07 y 19.50; ART-04 x 9.81 y 19.50"
+  },
+  {
+   "size": "S",
+   "check": "supplier DXF: every cut-piece sew line = graded engineering geometry; every block labelled with this size",
+   "result": "PASS",
+   "detail": "12 blocks (9 cut + 3 rib), max deviation 0.00000 mm, labels ['SIZE: S']"
+  },
+  {
+   "size": "S",
+   "check": "DXF waistband rib block length = size rib spec",
+   "result": "PASS",
+   "detail": "826.00 mm (spec 826.0)"
+  },
+  {
+   "size": "S",
+   "check": "1:1 pattern sheets: 8 pages, this size printed, SEW LINE ONLY / NOT CUT-READY",
+   "result": "PASS",
+   "detail": "JACKETEK_SIZE-S_Pattern_Sheets_1to1.pdf"
+  },
+  {
+   "size": "S",
+   "check": "A0 PDF + PLT verified at 1:1 against this size's DXF",
+   "result": "PASS",
+   "detail": "worst PDF 5.697850041649608e-05 mm, PLT 0.017151458413044014 mm"
+  },
+  {
+   "size": "L",
+   "check": "engineering build checks (orig_data) all pass",
+   "result": "PASS",
+   "detail": "28 checks; failing: none"
+  },
+  {
+   "size": "L",
+   "check": "graded POMs = M + step × grade rule",
+   "result": "PASS",
+   "detail": "B01-C 124.98 (-0.020), B09 52.5 (+0.000), B07 71.21 (+0.000), B06 68.51 (+0.000), B08 70.81 (+0.000), B14 30.98 (+0.000), S02 56.5 (+0.000), S02-E 62.0 (+0.000), S10 10.51 (+0.000), C05 20.09 (+0.000)"
+  },
+  {
+   "size": "L",
+   "check": "S01 CB→cuff reach = M + step × (sleeve + shoulder / 2)",
+   "result": "PASS",
+   "detail": "S01 88.25 (M 86.5)"
+  },
+  {
+   "size": "L",
+   "check": "flat chest width B01 = half of B01-C on the same line",
+   "result": "PASS",
+   "detail": "B01 62.49 × 2 = 124.98 / B01-C 124.98"
+  },
+  {
+   "size": "L",
+   "check": "fixed POMs unchanged (rib height, collar height, pocket, front extension, snaps, shoulder drop, back neck drop)",
+   "result": "PASS",
+   "detail": "R01 5.5, S09 5.5, C01 4.0, C02 4.0, P01 15.0, P02 2.0, P05 12.9, F02 2.0, F03 7, F05 1.43, F07 1.27, B11 6.32, C07 2.7"
+  },
+  {
+   "size": "L",
+   "check": "cutting inventory complete (same pieces, notches, internal marks, snaps, edges as M)",
+   "result": "PASS",
+   "detail": "49 pieces"
+  },
+  {
+   "size": "L",
+   "check": "every sewn shell seam: length difference within 1.0 mm of M (no new mismatch)",
+   "result": "PASS",
+   "detail": "21 seams compared, max |Δ| 0.08 mm"
+  },
+  {
+   "size": "L",
+   "check": "every rib-strip seam (CLO collar / cuff / waistband strips): gathering ratio kept",
+   "result": "PASS",
+   "detail": "95 seams; ratio within 0.5 % or |Δ| ≤ 1 mm (short collar-end segments); worst ratio change 2.35 % on a 0.80 cm segment; outside: 0"
+  },
+  {
+   "size": "L",
+   "check": "sleeve cap − armhole = M on all 4 armhole seams (±0.06 mm)",
+   "result": "PASS",
+   "detail": "FRONT_R/SLEEVE_R arm 27.55 cap 27.25 (-2.99 mm); BACK/SLEEVE_R arm 29.16 cap 29.12 (-0.36 mm); FRONT_L/SLEEVE_L arm 27.55 cap 27.25 (-2.99 mm); BACK/SLEEVE_L arm 29.16 cap 29.12 (-0.36 mm)"
+  },
+  {
+   "size": "L",
+   "check": "armhole notch alignment (body ↔ cap notch mismatch ≤ 3 mm)",
+   "result": "PASS",
+   "detail": "mismatch mm -1.5, -0.2, -0.2, -1.5, -0.2, -0.2"
+  },
+  {
+   "size": "L",
+   "check": "rib : body ratios = M (waistband, cuff, collar ±0.003) and 5.5 cm visible height",
+   "result": "PASS",
+   "detail": "waistband 91.4 / 107.44 = 0.8507; cuff 21.7 / 30.95 = 0.7011; collar 41.7 / 45.69 = 0.9127"
+  },
+  {
+   "size": "L",
+   "check": "left / right pieces symmetric (area and perimeter within 0.01 %)",
+   "result": "PASS",
+   "detail": "38 pairs, max 0.00017 %"
+  },
+  {
+   "size": "L",
+   "check": "grain lines: same direction as M (≤ 0.01° change; shell pieces exactly parallel to CB / CF / sleeve centre)",
+   "result": "PASS",
+   "detail": "49 pieces, max 0.0609° (M 0.0611°)"
+  },
+  {
+   "size": "L",
+   "check": "artwork sizes identical to M (anchors move, artwork is not scaled)",
+   "result": "PASS",
+   "detail": "7 artworks"
+  },
+  {
+   "size": "L",
+   "check": "artwork inside its piece, status OK, every seam clearance ≥ the 2.0 cm rule (fixed-size artwork: clearance follows the size)",
+   "result": "PASS",
+   "detail": "ART-01 11.43 (M 10.71), ART-02 8.06 (M 7.61), ART-03 5.58 (M 5.19), ART-04 6.78 (M 6.39), ART-05 9.36 (M 8.44), ART-06 16.32 (M 15.67), ART-07 7.92 (M 7.50)"
+  },
+  {
+   "size": "L",
+   "check": "chest patches 20.50 cm below the front HPS, mirrored about CF within 0.5 cm",
+   "result": "PASS",
+   "detail": "ART-03 x 10.89 y 20.50; ART-04 x 10.60 y 20.50"
+  },
+  {
+   "size": "L",
+   "check": "supplier DXF: every cut-piece sew line = graded engineering geometry; every block labelled with this size",
+   "result": "PASS",
+   "detail": "12 blocks (9 cut + 3 rib), max deviation 0.00000 mm, labels ['SIZE: L']"
+  },
+  {
+   "size": "L",
+   "check": "DXF waistband rib block length = size rib spec",
+   "result": "PASS",
+   "detail": "914.00 mm (spec 914.0)"
+  },
+  {
+   "size": "L",
+   "check": "1:1 pattern sheets: 8 pages, this size printed, SEW LINE ONLY / NOT CUT-READY",
+   "result": "PASS",
+   "detail": "JACKETEK_SIZE-L_Pattern_Sheets_1to1.pdf"
+  },
+  {
+   "size": "L",
+   "check": "A0 PDF + PLT verified at 1:1 against this size's DXF",
+   "result": "PASS",
+   "detail": "worst PDF 7.090923027728676e-05 mm, PLT 0.01731132788294915 mm"
+  },
+  {
+   "size": "XL",
+   "check": "engineering build checks (orig_data) all pass",
+   "result": "PASS",
+   "detail": "28 checks; failing: none"
+  },
+  {
+   "size": "XL",
+   "check": "graded POMs = M + step × grade rule",
+   "result": "PASS",
+   "detail": "B01-C 130.97 (-0.030), B09 54.0 (+0.000), B07 73.71 (+0.000), B06 71.01 (+0.000), B08 73.31 (+0.000), B14 31.68 (+0.000), S02 57.5 (+0.000), S02-E 63.0 (+0.000), S10 10.91 (+0.000), C05 20.59 (+0.000)"
+  },
+  {
+   "size": "XL",
+   "check": "S01 CB→cuff reach = M + step × (sleeve + shoulder / 2)",
+   "result": "PASS",
+   "detail": "S01 90.0 (M 86.5)"
+  },
+  {
+   "size": "XL",
+   "check": "flat chest width B01 = half of B01-C on the same line",
+   "result": "PASS",
+   "detail": "B01 65.48 × 2 = 130.96 / B01-C 130.97"
+  },
+  {
+   "size": "XL",
+   "check": "fixed POMs unchanged (rib height, collar height, pocket, front extension, snaps, shoulder drop, back neck drop)",
+   "result": "PASS",
+   "detail": "R01 5.5, S09 5.5, C01 4.0, C02 4.0, P01 15.0, P02 2.0, P05 12.9, F02 2.0, F03 7, F05 1.43, F07 1.27, B11 6.32, C07 2.7"
+  },
+  {
+   "size": "XL",
+   "check": "cutting inventory complete (same pieces, notches, internal marks, snaps, edges as M)",
+   "result": "PASS",
+   "detail": "49 pieces"
+  },
+  {
+   "size": "XL",
+   "check": "every sewn shell seam: length difference within 1.0 mm of M (no new mismatch)",
+   "result": "PASS",
+   "detail": "21 seams compared, max |Δ| 0.16 mm"
+  },
+  {
+   "size": "XL",
+   "check": "every rib-strip seam (CLO collar / cuff / waistband strips): gathering ratio kept",
+   "result": "PASS",
+   "detail": "95 seams; ratio within 0.5 % or |Δ| ≤ 1 mm (short collar-end segments); worst ratio change 5.68 % on a 0.80 cm segment; outside: 0"
+  },
+  {
+   "size": "XL",
+   "check": "sleeve cap − armhole = M on all 4 armhole seams (±0.06 mm)",
+   "result": "PASS",
+   "detail": "FRONT_R/SLEEVE_R arm 28.51 cap 28.21 (-2.99 mm); BACK/SLEEVE_R arm 30.11 cap 30.07 (-0.36 mm); FRONT_L/SLEEVE_L arm 28.51 cap 28.21 (-2.99 mm); BACK/SLEEVE_L arm 30.11 cap 30.07 (-0.36 mm)"
+  },
+  {
+   "size": "XL",
+   "check": "armhole notch alignment (body ↔ cap notch mismatch ≤ 3 mm)",
+   "result": "PASS",
+   "detail": "mismatch mm -1.5, -0.2, -0.2, -1.5, -0.2, -0.2"
+  },
+  {
+   "size": "XL",
+   "check": "rib : body ratios = M (waistband, cuff, collar ±0.003) and 5.5 cm visible height",
+   "result": "PASS",
+   "detail": "waistband 95.8 / 112.63 = 0.8506; cuff 22.4 / 31.95 = 0.7011; collar 42.5 / 46.49 = 0.9142"
+  },
+  {
+   "size": "XL",
+   "check": "left / right pieces symmetric (area and perimeter within 0.01 %)",
+   "result": "PASS",
+   "detail": "38 pairs, max 0.00018 %"
+  },
+  {
+   "size": "XL",
+   "check": "grain lines: same direction as M (≤ 0.01° change; shell pieces exactly parallel to CB / CF / sleeve centre)",
+   "result": "PASS",
+   "detail": "49 pieces, max 0.0608° (M 0.0611°)"
+  },
+  {
+   "size": "XL",
+   "check": "artwork sizes identical to M (anchors move, artwork is not scaled)",
+   "result": "PASS",
+   "detail": "7 artworks"
+  },
+  {
+   "size": "XL",
+   "check": "artwork inside its piece, status OK, every seam clearance ≥ the 2.0 cm rule (fixed-size artwork: clearance follows the size)",
+   "result": "PASS",
+   "detail": "ART-01 12.15 (M 10.71), ART-02 8.50 (M 7.61), ART-03 5.97 (M 5.19), ART-04 7.16 (M 6.39), ART-05 10.28 (M 8.44), ART-06 16.96 (M 15.67), ART-07 8.35 (M 7.50)"
+  },
+  {
+   "size": "XL",
+   "check": "chest patches 21.00 cm below the front HPS, mirrored about CF within 0.5 cm",
+   "result": "PASS",
+   "detail": "ART-03 x 11.30 y 21.00; ART-04 x 10.99 y 21.00"
+  },
+  {
+   "size": "XL",
+   "check": "supplier DXF: every cut-piece sew line = graded engineering geometry; every block labelled with this size",
+   "result": "PASS",
+   "detail": "12 blocks (9 cut + 3 rib), max deviation 0.00000 mm, labels ['SIZE: XL']"
+  },
+  {
+   "size": "XL",
+   "check": "DXF waistband rib block length = size rib spec",
+   "result": "PASS",
+   "detail": "958.00 mm (spec 958.0)"
+  },
+  {
+   "size": "XL",
+   "check": "1:1 pattern sheets: 8 pages, this size printed, SEW LINE ONLY / NOT CUT-READY",
+   "result": "PASS",
+   "detail": "JACKETEK_SIZE-XL_Pattern_Sheets_1to1.pdf"
+  },
+  {
+   "size": "XL",
+   "check": "A0 PDF + PLT verified at 1:1 against this size's DXF",
+   "result": "PASS",
+   "detail": "worst PDF 6.067143378244437e-05 mm, PLT 0.017663211322469067 mm"
+  },
+  {
+   "size": "S–XL",
+   "check": "B01-C: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [5.98, 5.98, 5.99]"
+  },
+  {
+   "size": "S–XL",
+   "check": "B03: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [2.77, 2.76, 2.76]"
+  },
+  {
+   "size": "S–XL",
+   "check": "B09: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [1.5, 1.5, 1.5]"
+  },
+  {
+   "size": "S–XL",
+   "check": "B07: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [2.5, 2.5, 2.5]"
+  },
+  {
+   "size": "S–XL",
+   "check": "B06: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [2.5, 2.5, 2.5]"
+  },
+  {
+   "size": "S–XL",
+   "check": "B14: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [0.7, 0.7, 0.7]"
+  },
+  {
+   "size": "S–XL",
+   "check": "B16: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [1.87, 1.88, 1.91]"
+  },
+  {
+   "size": "S–XL",
+   "check": "S11: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [1.86, 1.89, 1.91]"
+  },
+  {
+   "size": "S–XL",
+   "check": "S04: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [0.81, 0.83, 0.84]"
+  },
+  {
+   "size": "S–XL",
+   "check": "S02-E: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [1.0, 1.0, 1.0]"
+  },
+  {
+   "size": "S–XL",
+   "check": "S01: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [1.75, 1.75, 1.75]"
+  },
+  {
+   "size": "S–XL",
+   "check": "B12: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [1.83, 1.82, 1.81]"
+  },
+  {
+   "size": "S–XL",
+   "check": "B13: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [1.9, 1.85, 1.84]"
+  },
+  {
+   "size": "S–XL",
+   "check": "C03: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [0.66, 0.67, 0.67]"
+  },
+  {
+   "size": "S–XL",
+   "check": "S06: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [0.5, 0.5, 0.5]"
+  },
+  {
+   "size": "S–XL",
+   "check": "S07: increases every size, smooth (increments within 0.15 cm)",
+   "result": "PASS",
+   "detail": "increments [0.35, 0.35, 0.35]"
+  },
+  {
+   "size": "S–XL",
+   "check": "four distinct size DXFs (no size reuses another size's file)",
+   "result": "PASS",
+   "detail": "S 4191b60509fe, M 9fe785c705a8, L b93cbe153cee, XL 1d25f1cd6a9e"
+  }
+ ],
+ "dxfSha256": {
+  "S": "4191b60509fe9cfa68dd31477fe6a78f9211014b0d8afc7964223fe44c638308",
+  "M": "9fe785c705a875745c54674f9e625a796e2c90de4d4baaf3b176615bbd6e6825",
+  "L": "b93cbe153cee2bb275ebced20468f882245b90585a7d13e592d96f7add1221a2",
+  "XL": "1d25f1cd6a9e8b980153db9897787d2c8c2826a572b26a072c26981c1c63d69a"
+ }
+}

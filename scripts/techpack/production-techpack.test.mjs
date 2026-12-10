@@ -101,20 +101,35 @@ function variantB() {
 }
 
 describe("active master", () => {
-  test("registry: R2-CHG06, pinned files verify, pending owner approval", () => {
+  test("registry: R2-CHG07, pinned files verify, pending owner approval", () => {
     if (EXTERNAL_MISSING.length) {
       // fresh clone: the generator must refuse with the provisioning instruction (fail closed, no fallback geometry)
       assert.throws(() => master.loadMaster(), /External master asset not provisioned.*provision-external-assets/);
     }
     const m = EXTERNAL_MISSING.length ? REGISTRY : master.loadMaster().master;
-    assert.equal(m.revision, "R2-CHG06");
-    assert.deepEqual(m.revisionChanges.slice(-1), ["CHG-06"]);
-    assert.equal(m.keyPoms.find((p) => p.id === "B01-C").baseSizeCm, 128);
-    assert.equal(m.keyPoms.find((p) => p.id === "B09").baseSizeCm, 57);
+    assert.equal(m.revision, "R2-CHG07");
+    assert.deepEqual(m.revisionChanges.slice(-2), ["CHG-05", "CHG-07"]);
+    assert.ok(!m.revisionChanges.includes("CHG-06"), "CHG-06 withdrawn");
+    assert.equal(m.designBaseline.id, "CHG-07");
+    assert.equal(m.keyPoms.find((p) => p.id === "B01-C").baseSizeCm, 119);
+    assert.equal(m.keyPoms.find((p) => p.id === "B09").baseSizeCm, 51);
+    assert.equal(m.keyPoms.find((p) => p.id === "B07").baseSizeCm, 68.71);
     assert.equal(m.zoneAnchors.length, 10, "every website zone has an R2 anchor");
     assert.ok(m.zoneAnchors.every((z) => z.flatCallout && z.zoneCentreCm), "anchors carry a pattern centre and a flat position");
     assert.equal(m.approval.status, "PENDING_OWNER_APPROVAL");
-    assert.equal(m.supplierPackage.files.length, 19);
+    assert.equal(m.supplierPackage.files.length, 19 + 12, "base package + 3 files per graded size S / M / L / XL");
+    // graded size set: every size has its own key POMs, rib, anchors and pinned pattern files
+    assert.equal(m.grading.status, "PROPOSED_GRADED");
+    assert.deepEqual(m.sizes.available, ["S", "M", "L", "XL"]);
+    const chest = Object.fromEntries(Object.entries(m.sizes.perSize).map(([k, b]) => [k, b.keyPoms.find((p) => p.id === "B01-C").baseSizeCm]));
+    assert.deepEqual(chest, { S: 113.02, M: 119, L: 124.98, XL: 130.97 });
+    assert.deepEqual(m.sizes.perSize.M.keyPoms, m.keyPoms, "size M block = the base-size master");
+    for (const [k, b] of Object.entries(m.sizes.perSize)) {
+      for (const p of [b.patternFiles.engineeringDxf, b.patternFiles.engineeringData]) assert.ok(!p.external && existsSync(join(ROOT, p.path)), p.path);
+      assert.match(b.patternFiles.supplierDxf.path, new RegExp(`/SIZES/${k}/.*SIZE-${k}_Production_Pattern\\.dxf$`));
+      assert.equal(b.rib.cuff.visibleHeightCm, 5.5);
+    }
+    for (const p of [m.sizes.registry, m.sizes.verification, m.sizes.bodyModel]) assert.ok(!p.external && existsSync(join(ROOT, p.path)), p.path);
     assert.ok(m.supplierPackage.files.every((p) => p.external) && m.supplierPackage.zip.external, "supplier package declared external");
     // every NON-external reference must resolve in any checkout (fresh clone included)
     for (const p of [m.supplierPackage.verification, ...m.engineeringData]) assert.ok(!p.external && existsSync(join(ROOT, p.path)), p.path);
@@ -123,12 +138,42 @@ describe("active master", () => {
     assert.equal(m.zoneReferences.find((z) => z.zoneId === "leftChest").piece, "JKT_FRONT_L");
     assert.equal(m.zoneReferences.find((z) => z.zoneId === "rightChest").piece, "JKT_FRONT_R");
   });
+
+  test("no silent fallback: a registry that still carries the withdrawn CHG-06 is refused", () => {
+    const tmp = join(mkdtempSync(join(tmpdir(), "jk-master-")), "ACTIVE_TECHPACK_MASTER.json");
+    const old = { ...REGISTRY, revision: "R2-CHG06", revisionChanges: ["CHG-02", "CHG-04", "CHG-05", "CHG-06"], designBaseline: { id: "CHG-06" } };
+    writeFileSync(tmp, JSON.stringify(old));
+    assert.throws(() => master.loadMaster({ file: tmp }), /withdrawn change \(CHG-06\)/);
+  });
   test("a registry whose pinned hash no longer matches is refused", () => {
     const m = JSON.parse(readFileSync(join(ROOT, master.MASTER_FILE), "utf8"));
     m.engineeringData[0].sha256 = "0".repeat(64);
     const f = join(TMP, "bad-master.json");
     writeFileSync(f, JSON.stringify(m));
     assert.throws(() => master.loadMaster({ file: f }), /changed since the registry was built/);
+  });
+});
+
+describe("size guard", { skip: EXTERNAL_MISSING.length ? "R2 supplier package not provisioned" : false }, () => {
+  test("only S / M / L / XL: legacy and missing sizes are refused, never mapped to M", () => {
+    const m = master.loadMaster().master;
+    for (const bad of ["XS", "XXL", "2XL", "", null, undefined, "m l"]) assert.throws(() => master.sizeBlockOf(m, bad), (e) => e.status === 422 && /graded set|no size recorded/.test(e.message), String(bad));
+    for (const k of ["S", "M", "L", "XL", "l"]) {
+      const b = master.sizeBlockOf(m, k);
+      assert.equal(b.sizeCode, k.toUpperCase());
+      assert.equal(b.pieceLabels, 12, "every DXF piece labelled with this size");
+    }
+  });
+  test("an XL label pointing at another size's pattern is refused (mismatch guard)", () => {
+    const m = structuredClone(master.loadMaster().master);
+    m.sizes.perSize.XL.patternFiles.supplierDxf = m.sizes.perSize.M.patternFiles.supplierDxf;
+    assert.throws(() => master.sizeBlockOf(m, "XL"), /Size mismatch: the size XL production DXF carries piece labels M/);
+    const m2 = structuredClone(master.loadMaster().master);
+    m2.sizes.perSize.L.patternFiles.engineeringData = m2.sizes.perSize.S.patternFiles.engineeringData;
+    assert.throws(() => master.sizeBlockOf(m2, "L"), /Size mismatch: the size L pattern data .* is labelled S/);
+    const m3 = structuredClone(master.loadMaster().master);
+    m3.sizes.perSize.S.patternFiles.supplierDxf.sha256 = "0".repeat(64);
+    assert.throws(() => master.sizeBlockOf(m3, "S"), /changed since the registry was built/);
   });
 });
 
@@ -156,7 +201,7 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     assert.equal(ap.jacketId, `${refOrder.id}-J1`);
     refRun = await gen.generateJacketTechPack(refOrder.id, 0);
     assert.equal(refRun.status, "GENERATED");
-    assert.equal(refRun.masterRevision, "R2-CHG06");
+    assert.equal(refRun.masterRevision, "R2-CHG07");
     const spec = readSpec(refRun);
     assert.equal(spec.artwork.length, 7);
     for (const a of spec.artwork) {
@@ -182,8 +227,10 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     assert.match(txt, new RegExp(refRun.jacketId));
     assert.match(txt, /JKT-VJ-01 Rev R2/);
     assert.match(txt, /PENDING OWNER APPROVAL/);
-    assert.match(txt, /grading is\s+MISSING/);
-    assert.equal(refRun.pages, 8);
+    assert.match(txt, /Cut from size M only/i);
+    assert.match(txt, /JACKETEK_JKT-VJ-01_R2_SIZE-M_Production_Pattern\.dxf/);
+    assert.doesNotMatch(txt, /grading is\s+MISSING/);
+    assert.equal(refRun.pages, 9);
   });
 
   test("retry is idempotent: same folder, same PDF bytes, no new files", async () => {
@@ -239,7 +286,11 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     assert.equal(B.garment.colourway[2].id, "fabric-burgundy");
     assert.equal(A.jacket.size, "L");
     assert.equal(B.jacket.size, "S");
-    assert.ok(A.warnings.some((w) => /Size L.*grading is MISSING/.test(w)));
+    assert.ok(A.warnings.some((w) => /Size L: cut ONLY from the size L pattern/.test(w)));
+    assert.equal(A.size.code, "L");
+    assert.match(A.size.patternFiles.supplierDxf.path, /SIZES\/L\/.*SIZE-L_/);
+    assert.equal(B.size.code, "S");
+    assert.equal(B.basePoms.find((p) => p.id === "B01-C").baseSizeCm, 113.02);
     // English personalised text: exact content, own thread
     const name = A.artwork.find((a) => a.zoneId === "backQuote");
     assert.equal(name.text.content, "SARA AHMED");
@@ -247,7 +298,7 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     assert.ok(name.file, "text drawn to an artwork file");
     // Moved / scaled flag: size from the live zone rule, centre derived from R2 (front right: x toward the side seam = −zone x)
     const flag = A.artwork.find((a) => a.zoneId === "rightChest");
-    const ref = R2ART.find((x) => x.id === "ART-04-RIGHT_CHEST");
+    const ref = { ...R2ART.find((x) => x.id === "ART-04-RIGHT_CHEST"), centreCm: master.loadMaster().master.sizes.perSize.L.zoneReferenceCentres.rightChest.centreCm };
     assert.equal(flag.placement.status, "DERIVED_FROM_R2_REFERENCE");
     assert.ok(flag.sizeCm[0] < ref.sizeCm[0]);
     assert.ok(Math.abs(flag.sizeCm[0] / flag.sizeCm[1] - ref.sizeCm[0] / ref.sizeCm[1]) < 0.01, "flag proportions kept");
@@ -261,7 +312,7 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     assert.ok(ar.file, "Arabic text drawn to an artwork file");
     // Zone without reference artwork: placed from the R2 zone anchor (current geometry), flagged for confirmation — never silently exact
     const low = B.artwork.find((a) => a.zoneId === "leftSleeveLower");
-    const anchor = master.loadMaster().master.zoneAnchors.find((z) => z.zoneId === "leftSleeveLower");
+    const anchor = master.loadMaster().master.sizes.perSize.S.zoneAnchors.find((z) => z.zoneId === "leftSleeveLower");
     assert.ok(["R2_ZONE_ANCHOR", "R2_ZONE_ANCHOR_SLEEVE"].includes(low.placement.status), low.placement.status);
     assert.deepEqual(low.placement.centreCm, anchor.zoneCentreCm);
     assert.equal(low.piece, "JKT_SLEEVE_L");
@@ -270,6 +321,46 @@ describe("generation", { skip: SKIP_GENERATION }, () => {
     if (txt === null) return t.skip("pymupdf not installed: PDF text not checked");
     assert.match(txt, /علي/);
     assert.match(readFileSync(pdfOf(aRun)) && pdfText(pdfOf(aRun)), /SARA AHMED/);
+  });
+
+  test("all four sizes: each pack uses that size's own pattern, measurements, rib and artwork positions", async (t) => {
+    const m = master.loadMaster().master;
+    const order = placeOrder(["S", "M", "L", "XL"].map((size) => ({ config: { ...clone(REF.config), size } })));
+    const specs = {};
+    for (let i = 0; i < 4; i++) {
+      approve(order, i);
+      const run = await gen.generateJacketTechPack(order.id, i);
+      const spec = readSpec(run);
+      const k = spec.jacket.size;
+      specs[k] = { spec, run };
+      const b = m.sizes.perSize[k];
+      assert.equal(spec.size.code, k);
+      assert.deepEqual(spec.basePoms, b.keyPoms, `${k} POMs`);
+      assert.deepEqual(spec.size.rib, b.rib, `${k} rib`);
+      assert.equal(spec.size.patternFiles.supplierDxf.sha256, b.patternFiles.supplierDxf.sha256);
+      for (const f of ["supplierDxf", "patternSheets", "cuttingInventory"]) assert.match(spec.size.patternFiles[f].path, new RegExp(`/SIZES/${k}/`));
+      assert.ok(spec.size.a0.every((p) => p.path.includes(`/SIZES/${k}/`) && p.state !== "CHANGED"));
+      const yo = spec.artwork.find((a) => a.zoneId === "leftChest");
+      assert.deepEqual(yo.placement.centreCm, b.zoneReferenceCentres.leftChest.centreCm, `${k} chest patch centre`);
+      assert.deepEqual(yo.sizeCm, [10, 8.12], "artwork size fixed across sizes");
+      const txt = pdfText(pdfOf(run));
+      if (txt !== null) {
+        assert.match(txt, new RegExp(`SIZE-${k}_Production_Pattern`));
+        for (const other of ["S", "M", "L", "XL"].filter((x) => x !== k)) assert.doesNotMatch(txt, new RegExp(`SIZE-${other}_Production_Pattern`), `${k} pack names ${other}`);
+      }
+    }
+    assert.deepEqual(Object.keys(specs).sort(), ["L", "M", "S", "XL"]);
+    assert.equal(new Set(Object.values(specs).map((x) => x.spec.size.patternFiles.supplierDxf.sha256)).size, 4, "four distinct patterns");
+    const chest = (k) => specs[k].spec.basePoms.find((p) => p.id === "B01-C").baseSizeCm;
+    assert.ok(chest("S") < chest("M") && chest("M") < chest("L") && chest("L") < chest("XL"));
+    if (process.env.PTP_KEEP_SAMPLES) t.diagnostic(`samples: ${Object.values(specs).map((x) => x.run.dir).join(", ")}`);
+  });
+
+  test("a legacy size (XS) is refused with a clear message; nothing is generated", async () => {
+    const order = placeOrder([{ config: { ...clone(REF.config), size: "XS" } }]);
+    approve(order, 0);
+    await assert.rejects(gen.generateJacketTechPack(order.id, 0), /Size XS is not in the graded set \(S, M, L, XL\)/);
+    assert.equal(store.listPacks(order.id).filter((p) => p.status === "GENERATED").length, 0);
   });
 });
 

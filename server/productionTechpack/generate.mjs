@@ -22,7 +22,7 @@ import { DATA_DIR, getOrder } from "../orders.mjs";
 import { decodeImageDataUrl } from "../rfq/generate.mjs";
 import { withTextArtwork } from "../textArtwork.mjs";
 import { loadGeometry } from "./geometry.mjs";
-import { loadMaster } from "./master.mjs";
+import { loadMaster, sizeBlockOf } from "./master.mjs";
 import { ASSET_URLS, renderProductionTechPack } from "./render.mjs";
 import * as store from "./store.mjs";
 
@@ -104,8 +104,14 @@ export async function buildProductionSpec({ order, line, approval, master, maste
   const { catalog } = G;
   const item = order.items[line];
   const c = item.customization ?? {};
-  const refs = new Map(master.zoneReferences.map((z) => [z.zoneId, z]));
-  const anchors = new Map((master.zoneAnchors ?? []).map((z) => [z.zoneId, z]));
+  // the ordered size's graded block (refuses legacy / missing sizes and any size-label mismatch); artwork positions of THIS size
+  const size = sizeBlockOf(master, item.size);
+  const refs = new Map(master.zoneReferences.map((z) => {
+    const c = size.zoneReferenceCentres[z.zoneId];
+    return [z.zoneId, c ? { ...z, referenceCentreCm: c.centreCm, referenceRotationDeg: c.rotationDeg } : z];
+  }));
+  const sizedAnchor = new Map(size.zoneAnchors.map((z) => [z.zoneId, z]));
+  const anchors = new Map((master.zoneAnchors ?? []).map((z) => [z.zoneId, sizedAnchor.has(z.zoneId) ? { ...z, ...sizedAnchor.get(z.zoneId) } : z]));
   const pieceOf = (g) => refs.get(g.zoneId)?.piece ?? { front: g.zoneId === "rightChest" ? "JKT_FRONT_R" : "JKT_FRONT_L", back: "JKT_BACK", leftSleeve: "JKT_SLEEVE_L", rightSleeve: "JKT_SLEEVE_R" }[g.side] ?? null;
 
   const colour = (z) => catalog.colour(c.colours?.[z]);
@@ -154,7 +160,8 @@ export async function buildProductionSpec({ order, line, approval, master, maste
 
   const warnings = [];
   if (master.approval.status !== "APPROVED") warnings.push(`Master ${master.style.id} Rev ${master.revision} is PENDING OWNER APPROVAL — sample development only, not released for bulk production.`);
-  warnings.push(`Size ${item.size ?? "—"}: master ${master.revision} is drafted in one base size (${master.baseSize}); grading is MISSING. Do not cut size ${item.size ?? "—"} until the owner approves grading.`);
+  warnings.push(`Size ${size.sizeCode}: cut ONLY from the size ${size.sizeCode} pattern (${size.patternFiles.supplierDxf.path.split("/").pop()}). The graded size set is digitally verified but NOT fit-sampled and NOT factory-approved — fit sample before bulk.`);
+  warnings.push(`Rib for size ${size.sizeCode} (waistband ${size.rib.waistband.relaxedLengthCm} cm, cuff ${size.rib.cuff.relaxedLengthCm} cm relaxed): knit stretch / recovery NOT validated until FC-10 passes.`);
   warnings.push("Patterns are the sew line only: add the confirmed seam allowance (FC-01) before cutting.");
   const notExact = artwork.filter((a) => a.placement.status !== "R2_REFERENCE_EXACT");
   if (notExact.length) warnings.push(`Artwork ${notExact.map((a) => a.n).join(", ")}: position not identical to the R2 reference — see each artwork's placement status.`);
@@ -167,7 +174,7 @@ export async function buildProductionSpec({ order, line, approval, master, maste
       rib: trim && sleeves ? `Base ${trim.name} (${trim.hex}) with ${sleeves.name} (${sleeves.hex}) stripes` : null,
       snaps: snaps ? `${snaps.name} finish (${snaps.hex})` : null,
       welts: sleeves ? `${sleeves.name} (${sleeves.hex}) — material to be proposed` : null,
-      artwork: artwork.length ? `${artwork.length} artwork(s), section 3` : "No artwork",
+      artwork: artwork.length ? `${artwork.length} artwork(s), section 5` : "No artwork",
     }[b.customerField];
     return { id: b.id, component: b.component, placement: b.placement, customerValue: v ?? null };
   });
@@ -175,17 +182,29 @@ export async function buildProductionSpec({ order, line, approval, master, maste
   return {
     schema: "jacketek.production-techpack/1",
     document: { type: "CUSTOMER_PRODUCTION_TECH_PACK", banner: master.approval.status === "APPROVED" ? "PRODUCTION TECH PACK" : "MASTER PENDING OWNER APPROVAL — NOT FOR BULK PRODUCTION" },
-    jacket: { jacketId: approval.jacketId, orderId: order.id, line: line + 1, quantity: item.quantity, size: item.size ?? null, productName: item.productName },
+    jacket: { jacketId: approval.jacketId, orderId: order.id, line: line + 1, quantity: item.quantity, size: size.sizeCode, productName: item.productName },
     approval: { method: approval.method, reference: approval.reference, approvedAt: approval.approvedAt, snapshotSha256: approval.snapshotSha256, designSha256: snapshot.designSha256 },
     master: {
-      style: master.style.id, revision: master.revision, engineeringRevision: master.engineeringRevision, revisionDate: master.revisionDate, baseSize: master.baseSize,
+      style: master.style.id, revision: master.revision, engineeringRevision: master.engineeringRevision, revisionDate: master.revisionDate, baseSize: master.sizes.baseSize,
       grading: master.grading.note, approvalStatus: master.approval.status, registry: "garment-spec/ACTIVE_TECHPACK_MASTER.json", registrySha256: masterSha256, supplierPackage: master.supplierPackage.path,
       flatViewsNote: master.flatViewsNote ?? null,
     },
     garment: { fit: catalog.fit(c.fit), colourway },
     bom,
     artwork,
-    basePoms: master.keyPoms,
+    basePoms: size.keyPoms,
+    size: {
+      code: size.sizeCode,
+      gradeStep: size.gradeStep,
+      baseSize: master.sizes.baseSize,
+      status: master.sizes.status,
+      registrySha256: master.sizes.registry.sha256,
+      garment: size.garment,
+      rib: size.rib,
+      pieceLabelsVerified: size.pieceLabels,
+      patternFiles: Object.fromEntries(["supplierDxf", "patternSheets", "cuttingInventory", "engineeringDxf", "engineeringData"].map((k) => [k, { path: size.patternFiles[k].path, sha256: size.patternFiles[k].sha256 }])),
+      a0: size.a0.map((p) => ({ path: p.path, sha256: p.sha256, state: p.state })),
+    },
     // The master's wording names the reference jacket's colours; for this jacket it points to its own colourway.
     factoryConfirmation: master.factoryConfirmation.map((f) => ({ ...f, detail: f.detail.replace(/for Black #171717 and Burgundy #64152B/g, "for this jacket's colours (section 2)").replace(/gunmetal finish reference/g, "snap finish reference (section 2)") })),
     sections: master.supplierTechPackSections,

@@ -101,6 +101,16 @@ test("approval that does not match the design sent: refused, nothing stored", as
   assert.equal((await (await adminGet("/api/admin/orders")).json()).orders.length, before);
 });
 
+test("new orders only in the graded sizes S / M / L / XL: a legacy XXL / XS order is refused, nothing stored", async () => {
+  const before = (await (await adminGet("/api/admin/orders")).json()).orders.length;
+  for (const size of ["XXL", "XS"]) {
+    const r = await post("/api/orders", order([{ customization: { ...REF, size }, quantity: 1 }]));
+    assert.equal(r.status, 400, size);
+    assert.match(JSON.stringify(await r.json()), new RegExp(`size ${size} is not available — choose S, M, L or XL`));
+  }
+  assert.equal((await (await adminGet("/api/admin/orders")).json()).orders.length, before);
+});
+
 test("approved checkout: Jacket IDs, automatic generation, admin download", async () => {
   const two = { ...structuredClone(REF), size: "L", colours: { body: "fabric-navy", sleeves: "leather-white", trim: "fabric-navy" } };
   const r = await post("/api/orders", order([
@@ -111,7 +121,7 @@ test("approved checkout: Jacket IDs, automatic generation, admin download", asyn
   const { order: o } = await r.json();
   const j = await waitForPacks(o.id, 2);
   assert.deepEqual(j.approvals.map((a) => a.jacketId), [`${o.id}-J1`, `${o.id}-J2`]);
-  assert.ok(j.techpacks.every((p) => p.status === "GENERATED" && p.masterRevision === "R2-CHG06"), JSON.stringify(j.techpacks));
+  assert.ok(j.techpacks.every((p) => p.status === "GENERATED" && p.masterRevision === "R2-CHG07"), JSON.stringify(j.techpacks));
   const p = j.techpacks[1];
   const folder = p.dir.split("/").at(-1);
   const pdf = await adminGet(`/api/admin/orders/${o.id}/production-techpack/${p.jacketId}/${folder}/pdf`);
