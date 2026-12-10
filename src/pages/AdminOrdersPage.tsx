@@ -45,7 +45,7 @@ function OrdersList() {
           <table className="w-full min-w-[1040px] border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b border-jk-ink">
-                {["Order", "Date", "Customer", "Phones", "Jacket", "Customisation", "Payment", "Status", "PDF"].map((h) => (
+                {["Order", "Date", "Customer", "Phones", "Jacket", "Customisation", "Payment", "Status"].map((h) => (
                   <th key={h} scope="col" className="jk-label py-3 pr-4 font-semibold text-jk-muted">
                     {h}
                   </th>
@@ -93,7 +93,6 @@ function OrdersList() {
                     )}
                   </td>
                   <td className="py-4 pr-4 capitalize">{o.status}</td>
-                  <td className="whitespace-nowrap py-4 pr-4 text-jk-muted">{o.productionPdf ? "Ready" : "Not yet"}</td>
                 </tr>
               ))}
             </tbody>

@@ -89,7 +89,10 @@ test("checkout without approval: order placed exactly as before, no Tech Pack", 
   assert.equal(r.status, 201);
   const { order: o } = await r.json();
   const j = await (await adminGet(`/api/admin/orders/${o.id}/production-techpack`)).json();
-  assert.deepEqual(j, { approvals: [], techpacks: [] });
+  assert.deepEqual({ approvals: j.approvals, techpacks: j.techpacks }, { approvals: [], techpacks: [] });
+  // The admin panel's read-only context: the active master and each line's Jacket ID / size.
+  assert.equal(j.master.revision, "R2-CHG07");
+  assert.deepEqual(j.jackets, [{ line: 0, jacketId: `${o.id}-J1`, size: o.items[0].size }]);
   // The RFQ / production routes are unchanged: the order still opens in the admin.
   assert.equal((await adminGet(`/api/admin/orders/${o.id}`)).status, 200);
 });

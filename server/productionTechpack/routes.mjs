@@ -7,15 +7,27 @@
 //   changes: the order is placed exactly as before and no Tech Pack is generated.
 //
 // Admin (admin session + X-Jacketek-Admin, inside the admin block of server/index.mjs):
-//   GET  /api/admin/orders/:id/production-techpack                       approvals + generated packs
+//   GET  /api/admin/orders/:id/production-techpack                       approvals + generated packs, the active
+//        master's revision ({ revision, approvalStatus } or { error }) and each line's Jacket ID / size (read-only)
 //   POST /api/admin/orders/:id/production-techpack {line, approvalReference?}
 //        generate (idempotent). approvalReference records the customer's confirmation received
 //        outside the website (e.g. "confirmed by phone 2026-11-25") when the line has none yet.
 //   GET  /api/admin/orders/:id/production-techpack/:jacketId/:folder/pdf   download (?inline=1 to open)
 import { createReadStream, statSync } from "node:fs";
 import { generateJacketTechPack, packPdfFile, TechPackError } from "./generate.mjs";
-import { ApprovalConflict, designHash, getApproval, listApprovals, listPacks, recordApproval } from "./store.mjs";
-import { MasterError } from "./master.mjs";
+import { ApprovalConflict, designHash, getApproval, jacketIdOf, listApprovals, listPacks, recordApproval } from "./store.mjs";
+import { loadMaster, MasterError } from "./master.mjs";
+
+/** The active master as the admin sees it; a broken master is reported, never hidden. */
+function activeMaster() {
+  try {
+    const { master } = loadMaster();
+    return { revision: master.revision, approvalStatus: master.approval?.status ?? null };
+  } catch (err) {
+    if (err instanceof MasterError) return { revision: null, error: err.message };
+    throw err;
+  }
+}
 
 /** Validates checkout approvals against the designs sent. Returns [{ index }] of confirmed lines. Throws on mismatch. */
 export function checkoutApprovals(body, HttpError) {
@@ -55,7 +67,10 @@ export function afterOrderPlaced(order, confirmed, log = console) {
 export async function handleProductionTechPack(req, res, { order, parts, url, readJsonBody, send, HttpError }) {
   if (parts[4] !== "production-techpack") return false;
   const id = order.id;
-  if (parts.length === 5 && req.method === "GET") return send(res, 200, { approvals: listApprovals(id), techpacks: listPacks(id) }), true;
+  if (parts.length === 5 && req.method === "GET") {
+    const jackets = order.items.map((item, line) => ({ line, jacketId: jacketIdOf(id, line), size: item.size ?? null }));
+    return send(res, 200, { approvals: listApprovals(id), techpacks: listPacks(id), master: activeMaster(), jackets }), true;
+  }
   if (parts.length === 5 && req.method === "POST") {
     const body = (await readJsonBody(req, 4096)) ?? {};
     const line = Number(body.line ?? 1) - 1;

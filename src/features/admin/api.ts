@@ -138,6 +138,63 @@ export const productionPdfUrl = (id: string, pdfName: string, inline = false) =>
   `/api/admin/orders/${encodeURIComponent(id)}/production-pdf/${encodeURIComponent(pdfName)}${inline ? "?inline=1" : ""}`;
 
 // ---------------------------------------------------------------------------
+// Production Tech Pack — the active master (R2-CHG07), per jacket (server/productionTechpack/routes.mjs).
+// The only production document the admin works with; RFQ and the legacy drawing stay server-side only.
+
+export type JacketApproval = { orderId: string; line: number; jacketId: string; snapshotSha256: string; method: string; reference: string; approvedAt: string };
+export type TechPackStatus = "PENDING" | "GENERATED" | "FAILED";
+export type TechPackRecord = {
+  jacketId: string;
+  orderId: string;
+  line: number;
+  masterRevision: string;
+  masterSha256: string;
+  snapshotSha256: string;
+  status: TechPackStatus;
+  dir: string | null;
+  pdfName: string | null;
+  pdfSha256: string | null;
+  pages: number | null;
+  error: string | null;
+  createdAt: string;
+  generatedAt: string | null;
+};
+export type ProductionTechPackState = {
+  approvals: JacketApproval[];
+  techpacks: TechPackRecord[];
+  master: { revision: string | null; approvalStatus?: string | null; error?: string };
+  jackets: { line: number; jacketId: string; size: string | null }[];
+};
+
+/** The server's minimum length for a customer approval reference (routes.mjs). */
+export const APPROVAL_REFERENCE_MIN = 5;
+
+export async function fetchProductionTechPack(id: string) {
+  const res = await call(`/orders/${encodeURIComponent(id)}/production-techpack`);
+  return (await res.json()) as ProductionTechPackState;
+}
+
+/**
+ * Generates (idempotently) the Production Tech Pack of one jacket. `line` is 1-based, as the API expects.
+ * approvalReference records how/when the customer confirmed the final design; the server requires it when
+ * the jacket has no recorded approval yet.
+ */
+export async function generateProductionTechPack(id: string, line: number, approvalReference?: string) {
+  const res = await call(`/orders/${encodeURIComponent(id)}/production-techpack`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(approvalReference ? { line, approvalReference } : { line }),
+  });
+  return (await res.json()) as Omit<ProductionTechPackState, "master" | "jackets"> & { techpack: TechPackRecord & { reused?: boolean } };
+}
+
+/** A generated pack's PDF (the session cookie authorises it). The folder is the last part of the pack's dir. */
+export const productionTechPackPdfUrl = (id: string, pack: Pick<TechPackRecord, "jacketId" | "dir">, inline = false) =>
+  `/api/admin/orders/${encodeURIComponent(id)}/production-techpack/${encodeURIComponent(pack.jacketId)}/${encodeURIComponent(
+    (pack.dir ?? "").split(/[\\/]/).pop() ?? ""
+  )}/pdf${inline ? "?inline=1" : ""}`;
+
+// ---------------------------------------------------------------------------
 // Deposits and the payment ledger (server/payments.mjs)
 
 export type LedgerEntry = {
