@@ -36,12 +36,14 @@ scp -r runtime-assets/embroidery-library-display    root@SERVER:/srv/jacketek/li
 On the PC, from a clean checkout of the release branch:
 
 ```
-npm ci && npm run package:production            # → deployment-package/ (web profile; no secrets, DB, receipts)
+npm ci && npm run package:production -- --profile manufacturing   # → deployment-package/ (no secrets, DB, receipts)
 npm run audit:production -- --package deployment-package
 tar -czf jacketek-release.tar.gz -C deployment-package .
 scp jacketek-release.tar.gz root@SERVER:/tmp/
 ssh root@SERVER 'bash /srv/jacketek/deploy/bin/deploy-release.sh /tmp/jacketek-release.tar.gz'
 ```
+
+Use the **manufacturing** profile: it adds the active Tech Pack master (`garment-spec/ACTIVE_TECHPACK_MASTER.json`, R2-CHG07) and every file it pins — the S/M/L/XL patterns, the size registry, the supplier package R2 and its ZIP, the licensed technical flat. The checkout must have the supplier package provisioned (`scripts/techpack-master/provision-external-assets.mjs`) and `garment-spec/working-varsity-flat/`; packaging refuses if a pinned file is missing. The web profile has no master, so the current-spec Tech Pack would fail with "No active Tech Pack master". On the server these files sit in `<release>/garment-spec/` (root:jacketek, no access for others), outside `dist/`, so they are never served.
 
 `deploy-release.sh` installs Linux dependencies (`npm ci --omit=dev`), switches `/srv/jacketek/current`, restarts the service and checks `/api/health`. Rollback: `ln -sfn /srv/jacketek/releases/<previous> /srv/jacketek/current && systemctl restart jacketek`. The data folder is never touched.
 
