@@ -125,7 +125,11 @@ export function configuratorReducer(
       // customer placed it; a different design starts at the default.
       const previous = config.embroidery.find((e) => e.placement === action.placement);
       const sameDesign = !!previous?.image?.library && previous.image.library.id === action.image.library?.id;
-      const element = createZoneDesign(action.placement, action.image, sameDesign ? previous?.inZone : undefined);
+      // The same upload with its background kept / cleaned: same original
+      // file — keeps the customer's placement and thread too.
+      const sameUpload = !!previous?.image?.original?.src && previous.image.original.src === action.image.original?.src;
+      const created = createZoneDesign(action.placement, action.image, sameDesign || sameUpload ? previous?.inZone : undefined);
+      const element = sameUpload && previous ? { ...created, thread: previous.thread } : created;
       return {
         config: {
           ...config,
