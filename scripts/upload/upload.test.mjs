@@ -199,3 +199,42 @@ describe("time limits: an upload always settles", () => {
     await assert.rejects(M.withTimeout(Promise.reject(new M.UploadError("heic", "x")), 1000), (e) => e.code === "heic");
   });
 });
+
+describe("temporary upload diagnostics (server log)", () => {
+  const req = { headers: { "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Mobile/15E148 Safari/604.1" } };
+  const capture = async (fn) => {
+    const lines = [];
+    const log = console.log;
+    console.log = (l) => lines.push(String(l));
+    try {
+      return { result: await fn(), lines };
+    } finally {
+      console.log = log;
+    }
+  };
+  test("only whitelisted short fields are logged — never names or image data", async () => {
+    const { logUploadDiag } = await import("../../server/uploadDiag.mjs");
+    const { result, lines } = await capture(() =>
+      logUploadDiag({ s: "FILE_SELECTED", j: "abc123", ms: 4100, size: 2400000, mime: "image/jpeg", name: "IMG_0001 my face.jpg", src: "data:image/png;base64,AAAA", code: "x y z" }, req)
+    );
+    assert.equal(result, 1);
+    assert.equal(lines.length, 1);
+    assert.match(lines[0], /^\[upload-diag\] \{"s":"FILE_SELECTED","j":"abc123","ms":4100/);
+    assert.match(lines[0], /iPhone Version\/26\.6\.2$/);
+    assert.doesNotMatch(lines[0], /IMG_0001|base64|x y z|name|src/);
+  });
+  test("bad stages are dropped, and a flood is capped per minute", async () => {
+    const { logUploadDiag } = await import("../../server/uploadDiag.mjs");
+    const { lines } = await capture(() => {
+      assert.equal(logUploadDiag({ s: "<script>" }, req), 0);
+      assert.equal(logUploadDiag(null, req), 0);
+      // A batch: one line per valid event, at most 30 per request.
+      assert.equal(logUploadDiag({ e: [{ s: "PICKER_OPENED", j: "a" }, { s: "bad stage" }, { s: "FILE_SELECTED", j: "a" }] }, req), 2);
+      assert.equal(logUploadDiag({ e: Array.from({ length: 50 }, () => ({ s: "PAGE_VISIBLE" })) }, req), 30);
+      let kept = 0;
+      for (let i = 0; i < 700; i++) kept += logUploadDiag({ s: "JOB_FINISHED" }, req);
+      assert.ok(kept < 600);
+    });
+    assert.ok(lines.length < 600);
+  });
+});

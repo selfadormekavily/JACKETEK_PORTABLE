@@ -62,6 +62,7 @@ import { designIdOf, generateRFQTechPack, latestRfq, PDF_NAME as RFQ_PDF, RfqErr
 import { loadShared } from "./tsModule.mjs";
 import { handleDevelopmentTechPack } from "./techpack/routes.mjs";
 import { clientIp, closeAfterResponse, HttpError, readJsonBody, send } from "./http.mjs";
+import { logUploadDiag } from "./uploadDiag.mjs";
 import { sendFile } from "./staticFiles.mjs";
 import { handleGroups } from "./groupRoutes.mjs";
 import { afterOrderPlaced, checkoutApprovals, handleProductionTechPack } from "./productionTechpack/routes.mjs";
@@ -418,6 +419,12 @@ async function handle(req, res) {
   // Uptime monitoring: the process answers and the database can be read. Nothing private.
   if (path === "/api/health" && (req.method === "GET" || req.method === "HEAD")) {
     db.prepare("SELECT 1").get();
+    return send(res, 200, { ok: true });
+  }
+
+  // TEMPORARY: embroidery upload stage timings (server/uploadDiag.mjs). Tiny bodies only.
+  if (path === "/api/diag/upload" && req.method === "POST") {
+    logUploadDiag(await readJsonBody(req, 8 * 1024), req);
     return send(res, 200, { ok: true });
   }
 

@@ -217,6 +217,8 @@ const configurator: Messages<typeof en> = {
     reading: "دنقرأ الصورة…",
     retry: "جرّب مرة ثانية",
     chooseAnother: "اختار صورة ثانية",
+    cancel: "إلغاء",
+    slow: "بعدنا نجهّز صورتك — الصور الكبيرة تاخذ كم ثانية.",
     stitchNote: "نطابق الألوان ويا خيوط التطريز وتنطرّز على شكل مساحات. ملفك الأصلي يبقى مثل ما هو للإنتاج.",
     errors: {
       unreadable: "ما قدرنا نقرأ هاي الصورة. جرّب مرة ثانية أو اختار صورة ثانية.",
@@ -229,6 +231,7 @@ const configurator: Messages<typeof en> = {
     },
     background: {
       label: "الخلفية",
+      checking: "دنفحص الخلفية…",
       keep: "خلّي الأصلية",
       remove: "شيل الخلفية البيضة",
       before: "قبل",

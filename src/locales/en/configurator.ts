@@ -216,6 +216,8 @@ const configurator = {
     reading: "Reading image…",
     retry: "Try again",
     chooseAnother: "Choose another image",
+    cancel: "Cancel",
+    slow: "Still preparing your image — large photos can take a few seconds.",
     stitchNote: "Colours are matched to embroidery threads and stitched in blocks. Your original file is kept unchanged for production.",
     errors: {
       unreadable: "That image couldn't be read. Please try again or choose another image.",
@@ -228,6 +230,7 @@ const configurator = {
     },
     background: {
       label: "Background",
+      checking: "Checking the background…",
       keep: "Keep original",
       remove: "Remove white background",
       before: "Before",

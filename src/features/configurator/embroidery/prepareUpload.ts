@@ -1,5 +1,6 @@
 import type { EmbroideryImage } from "../model/types";
 import { headerSize, sniffImage } from "./imageFormat";
+import type { DiagInfo, DiagStage } from "./uploadDiag";
 import { analyzeWhiteBackground, applyMask, hasTransparency, opaqueBounds, type WhiteBackgroundVerdict } from "./whiteBackground";
 
 /**
@@ -12,13 +13,16 @@ import { analyzeWhiteBackground, applyMask, hasTransparency, opaqueBounds, type 
  *   WORKING    a capped copy (longest side WORKING_PX, EXIF orientation
  *              applied, aspect kept) as a PNG: what the jacket shows and
  *              the digitizer stitches (`image.src`, size in `processed`)
- *   CLEANED    only if the customer asks for it AND the image passes the
- *              conservative white-background check (whiteBackground.ts):
- *              the working copy with the edge-connected white canvas made
- *              transparent. Offered, never applied automatically.
+ *   CLEANED    only if the customer chooses "Remove white background" AND
+ *              the image passes the conservative white-background check
+ *              (whiteBackground.ts): the working copy with the edge-connected
+ *              white canvas made transparent. Checked only on request, after
+ *              the artwork is already on the jacket; applied only on Apply.
  *
- * Every step has a time limit, so the promise always settles: READY with
- * the artwork, or an UploadError the panel shows with Retry / Choose another.
+ * The critical path is select → decode → working copy → jacket: no
+ * background analysis in it. Every step has a time limit, so the promise
+ * always settles: READY with the artwork, or an UploadError the panel shows
+ * with Retry / Choose another.
  */
 
 /** Longest side of the working copy (plenty for stitching; unchanged from before). */
@@ -28,19 +32,20 @@ export const MAX_BYTES = 15 * 1024 * 1024;
 /** Decoding needs ~4 bytes per pixel: above this a phone may run out of memory. */
 export const MAX_PIXELS = 50_000_000;
 /** Time limits, ms. */
-export const TIMEOUTS = { header: 10_000, decode: 25_000, read: 25_000, total: 45_000 } as const;
+export const TIMEOUTS = { header: 10_000, decode: 20_000, read: 20_000, total: 35_000, background: 15_000 } as const;
 
 export type UploadStage = "reading" | "processing";
 
 /** Offered white-background cleanup for this upload. */
 export type BackgroundOption =
   | { available: true; image: EmbroideryImage; removedShare: number }
-  | { available: false; reason: Exclude<WhiteBackgroundVerdict, { eligible: true }>["reason"] };
+  | { available: false; reason: Exclude<WhiteBackgroundVerdict, { eligible: true }>["reason"] | "failed" };
 
 export type PreparedUpload = {
-  /** Default: the artwork as uploaded (working copy, background kept). */
+  /** The artwork as uploaded (working copy, background kept). */
   image: EmbroideryImage;
-  background: BackgroundOption;
+  /** The upload has its own transparency (kept as supplied; no cleanup offered). */
+  transparent: boolean;
 };
 
 /**
@@ -156,78 +161,113 @@ function pngOf(data: Uint8ClampedArray, w: number, h: number, crop?: { x: number
   return result;
 }
 
+/** Fully loads an image URL (load/error events, with a time limit). */
+async function decoded(url: string, ms: number): Promise<{ img: HTMLImageElement; cancel: () => void }> {
+  const loading = loadImage(url);
+  try {
+    return { img: await withTimeout(loading.promise, ms, loading.cancel), cancel: loading.cancel };
+  } catch (e) {
+    loading.cancel();
+    throw e;
+  }
+}
+
+/** Draws `img` at w×h and reads its pixels (throws if the device refuses the canvas). */
+function pixelsOf(img: HTMLImageElement, w: number, h: number): Uint8ClampedArray {
+  const work = canvas2d(w, h);
+  try {
+    work.ctx.imageSmoothingEnabled = true;
+    work.ctx.imageSmoothingQuality = "high";
+    work.ctx.drawImage(img, 0, 0, w, h);
+    const pixels = work.ctx.getImageData(0, 0, w, h).data;
+    if (pixels.length !== w * h * 4) throw new UploadError("unreadable", "That image couldn't be decoded.");
+    return pixels;
+  } finally {
+    release(work.canvas);
+  }
+}
+
+/** Working-copy sizes to try, largest first (smaller ones only if a phone refuses the canvas). */
+const WORKING_SIZES = [WORKING_PX, 512, 320] as const;
+
+export type UploadProgress = {
+  /** READING_FILE → PROCESSING, for the button label. */
+  onStage?: (stage: UploadStage) => void;
+  /** Temporary diagnostics (uploadDiag.ts): one call per pipeline stage. */
+  probe?: (stage: DiagStage, info?: DiagInfo) => void;
+};
+
 /**
- * Upload → artwork for the jacket. Always settles within TIMEOUTS.total.
- * `onStage` reports progress (reading the file, then processing it).
+ * Upload → artwork for the jacket, KEEP ORIGINAL: no background analysis or
+ * removal happens here (that runs only when the customer asks — see
+ * checkWhiteBackground). Always settles within TIMEOUTS.total.
  */
-export function prepareUpload(file: File, onStage?: (stage: UploadStage) => void): Promise<PreparedUpload> {
+export function prepareUpload(file: File, { onStage, probe }: UploadProgress = {}): Promise<PreparedUpload> {
   const cleanups: (() => void)[] = [];
   const run = async (): Promise<PreparedUpload> => {
     onStage?.("reading");
+    probe?.("FILE_METADATA_READ", { size: file.size, mime: file.type || "none" });
     if (file.size > MAX_BYTES) throw new UploadError("tooLarge", "That image is too large (max 15 MB).");
     if (file.size === 0) throw new UploadError("unreadable", "The file is empty.");
 
     // What the file really is (not its name or reported type).
     const head = await withTimeout(readBytes(file.slice(0, 256 * 1024)), TIMEOUTS.header);
     const format = sniffImage(head);
+    const dims = headerSize(head);
+    probe?.("ARRAYBUFFER_READ", { mime: format.kind === "supported" ? format.mime : format.kind === "unsupported" ? format.name : "unknown", w: dims?.width, h: dims?.height });
     if (format.kind === "unsupported") throw new UploadError(format.name === "HEIC" ? "heic" : "type", `${format.name} images aren't supported.`);
     if (format.kind !== "supported") throw new UploadError(/hei[cf]/i.test(file.type + file.name) ? "heic" : "type", "Unsupported image type.");
     const mime = format.mime;
-    const dims = headerSize(head);
     if (dims && dims.width * dims.height > MAX_PIXELS) throw new UploadError("tooManyPixels", "The image has too many pixels.");
 
     onStage?.("processing");
     const typed = file.type === mime ? file : new Blob([file], { type: mime });
+    // Revoked only after the image has loaded and been drawn (finally, below).
     const url = URL.createObjectURL(typed);
     cleanups.push(() => URL.revokeObjectURL(url));
-    const loading = loadImage(url);
-    cleanups.push(loading.cancel);
-    const img = await withTimeout(loading.promise, TIMEOUTS.decode);
+    probe?.("OBJECT_URL_CREATED");
+    probe?.("IMAGE_DECODE_START");
+    const { img, cancel } = await decoded(url, TIMEOUTS.decode);
+    cleanups.push(cancel);
     const w = img.naturalWidth || img.width || WORKING_PX;
     const h = img.naturalHeight || img.height || WORKING_PX;
+    probe?.("IMAGE_DECODE_DONE", { w, h });
+    // <img> applies EXIF orientation: a portrait phone photo whose header says landscape comes out upright.
+    probe?.("ORIENTATION_NORMALIZED", { w, h, code: dims && dims.width !== dims.height && dims.width > dims.height !== w > h ? "rotated" : "as-stored" });
     if (w * h > MAX_PIXELS) throw new UploadError("tooManyPixels", "The image has too many pixels.");
 
-    // The working copy: upright, capped, aspect kept.
-    const s = Math.min(1, WORKING_PX / Math.max(w, h));
-    const ww = Math.max(1, Math.round(w * s));
-    const wh = Math.max(1, Math.round(h * s));
-    const work = canvas2d(ww, wh);
-    work.ctx.imageSmoothingEnabled = true;
-    work.ctx.imageSmoothingQuality = "high";
-    work.ctx.drawImage(img, 0, 0, ww, wh);
-    loading.cancel(); // the full-size decode can go now
-    const pixels = work.ctx.getImageData(0, 0, ww, wh).data;
-    release(work.canvas);
-    if (pixels.length !== ww * wh * 4) throw new UploadError("unreadable", "That image couldn't be decoded.");
-
-    // KEEP ORIGINAL (default). Supplied transparency is respected: only the
-    // fully transparent margin is trimmed, nothing else changes.
-    const kept = pngOf(pixels, ww, wh, hasTransparency(pixels) ? opaqueBounds(pixels, ww, wh) : null);
-
-    // Offered (never applied here): cleanup of a plain white, edge-connected background.
-    const verdict = analyzeWhiteBackground(pixels, ww, wh);
-    let cleaned: Png | null = null;
-    if (verdict.eligible) {
-      const out = applyMask(pixels, verdict.mask);
-      cleaned = pngOf(out, ww, wh, opaqueBounds(out, ww, wh));
+    // The working copy: upright, capped, aspect kept. A phone that refuses
+    // the canvas gets a smaller copy rather than no artwork.
+    let kept: Png | null = null;
+    let transparent = false;
+    let lastError: unknown = null;
+    for (const side of WORKING_SIZES) {
+      const s = Math.min(1, side / Math.max(w, h));
+      const ww = Math.max(1, Math.round(w * s));
+      const wh = Math.max(1, Math.round(h * s));
+      try {
+        const pixels = pixelsOf(img, ww, wh);
+        // Supplied transparency is respected: only the fully transparent margin is trimmed.
+        transparent = hasTransparency(pixels);
+        kept = pngOf(pixels, ww, wh, transparent ? opaqueBounds(pixels, ww, wh) : null);
+        break;
+      } catch (e) {
+        lastError = e;
+        probe?.("PREVIEW_RETRY_SMALLER", { w: ww, h: wh });
+      }
     }
+    cancel(); // the full-size decode can go now
+    if (!kept) throw lastError instanceof UploadError ? lastError : new UploadError("failed", "Processing failed.");
+    probe?.("PREVIEW_CREATED", { w: kept.widthPx, h: kept.heightPx });
 
     // The original file itself, byte for byte (read last: lower peak memory).
     const reading = readDataUrl(typed);
     const originalSrc = await withTimeout(reading.promise, TIMEOUTS.read, reading.abort);
+    probe?.("ORIGINAL_READ", { size: file.size });
     const original = { src: originalSrc, fileName: file.name, mimeType: mime, widthPx: w, heightPx: h };
-
-    const image = (p: Png): EmbroideryImage => ({
-      src: p.src,
-      aspect: p.widthPx / p.heightPx,
-      processed: { widthPx: p.widthPx, heightPx: p.heightPx },
-      original,
-    });
     return {
-      image: image(kept),
-      background: verdict.eligible && cleaned
-        ? { available: true, image: image(cleaned), removedShare: verdict.removed }
-        : { available: false, reason: verdict.eligible ? "nothingToRemove" : verdict.reason },
+      image: { src: kept.src, aspect: kept.widthPx / kept.heightPx, processed: { widthPx: kept.widthPx, heightPx: kept.heightPx }, original },
+      transparent,
     };
   };
 
@@ -240,4 +280,37 @@ export function prepareUpload(file: File, onStage?: (stage: UploadStage) => void
     }),
     TIMEOUTS.total
   ).finally(() => cleanups.forEach((f) => f()));
+}
+
+/**
+ * ONLY when the customer chooses "Remove white background", after the
+ * artwork is already on the jacket: the conservative white-background check
+ * on the working copy (whiteBackground.ts), and the cleaned copy if it passes.
+ * Never throws: anything unexpected means "not offered" (keep original).
+ */
+export async function checkWhiteBackground(image: EmbroideryImage): Promise<BackgroundOption> {
+  let cancel: (() => void) | null = null;
+  try {
+    const loaded = await decoded(image.src, TIMEOUTS.background);
+    cancel = loaded.cancel;
+    const w = loaded.img.naturalWidth;
+    const h = loaded.img.naturalHeight;
+    if (!w || !h) return { available: false, reason: "failed" };
+    const pixels = pixelsOf(loaded.img, w, h);
+    cancel();
+    const verdict = analyzeWhiteBackground(pixels, w, h);
+    if (!verdict.eligible) return { available: false, reason: verdict.reason };
+    const out = applyMask(pixels, verdict.mask);
+    const cleaned = pngOf(out, w, h, opaqueBounds(out, w, h));
+    return {
+      available: true,
+      removedShare: verdict.removed,
+      image: { ...image, src: cleaned.src, aspect: cleaned.widthPx / cleaned.heightPx, processed: { widthPx: cleaned.widthPx, heightPx: cleaned.heightPx } },
+    };
+  } catch (e) {
+    console.warn("White-background check failed:", e);
+    return { available: false, reason: "failed" };
+  } finally {
+    cancel?.();
+  }
 }

@@ -21,6 +21,7 @@ import {
   type EmbroideryMaps,
 } from "./embroideryMaps";
 import { EMBROIDERY_ZONES, placeOnSurface, zoneOffsetAt, type JacketFit } from "./surfacePlacement";
+import { jacketProgress } from "@/features/configurator/embroidery/uploadDiag";
 
 const raycaster = new Raycaster();
 
@@ -126,6 +127,10 @@ function EmbroideredElement({
     return image ? createImageEmbroidery(image, element.threadHex) : null;
   }, [element.kind, element.text, element.threadHex, image, varsity, fontReady, textStyle, libraryFontsReady]);
   useEffect(() => () => maps?.dispose(), [maps]);
+  // Temporary upload diagnostics: the uploaded artwork is stitched on the jacket.
+  useEffect(() => {
+    if (maps && element.image?.src) jacketProgress(displaySrc(element.image.src), "EMBROIDERY_PREVIEW_READY");
+  }, [maps, element.image?.src]);
   // On-demand canvases (the configurator) redraw only when asked.
   const invalidate = useThree((s) => s.invalidate);
   useEffect(() => invalidate(), [maps, invalidate]);
@@ -300,6 +305,9 @@ function ZoneFrame({
 /** Decoded images, shared across renders and viewers. */
 const imageCache = new Map<string, HTMLImageElement>();
 
+/** The artwork image for the jacket loads within this, or the zone shows no artwork (never a hang). */
+const TEXTURE_TIMEOUT_MS = 15_000;
+
 function useDecodedImage(src: string | null) {
   const [image, setImage] = useState<HTMLImageElement | null>(() =>
     src ? imageCache.get(src) ?? null : null
@@ -314,18 +322,25 @@ function useDecodedImage(src: string | null) {
       setImage(cached);
       return;
     }
+    // load/error events with a time limit: HTMLImageElement.decode() can stay
+    // pending forever in Safari, which left the jacket without the artwork.
     let live = true;
     const img = new Image();
+    const done = (ok: boolean, stage: "3D_TEXTURE_READY" | "3D_TEXTURE_ERROR" | "3D_TEXTURE_TIMEOUT") => {
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
+      jacketProgress(src, stage);
+      if (ok) imageCache.set(src, img);
+      if (live) setImage(ok ? img : null);
+    };
+    const timer = setTimeout(() => done(false, "3D_TEXTURE_TIMEOUT"), TEXTURE_TIMEOUT_MS);
+    img.onload = () => done(true, "3D_TEXTURE_READY");
+    img.onerror = () => done(false, "3D_TEXTURE_ERROR");
     img.src = src;
-    img
-      .decode()
-      .then(() => {
-        imageCache.set(src, img);
-        if (live) setImage(img);
-      })
-      .catch(() => live && setImage(null));
     return () => {
       live = false;
+      clearTimeout(timer);
+      img.onload = img.onerror = null;
     };
   }, [src]);
   return image;

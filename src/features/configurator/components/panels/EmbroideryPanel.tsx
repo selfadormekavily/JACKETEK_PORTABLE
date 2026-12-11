@@ -7,7 +7,8 @@ import { Price } from "@/features/cart/components/ui";
 import { colourDistance, getThread, PLACEMENTS, THREADS, type PlacementOption } from "../../model/catalog";
 import { ZONE_GROUPS } from "../../model/embroideryGeometry";
 import type { ColourwaySlotId, EmbroideryElement, EmbroideryImage, FrontLettersSelection, PlacementId, ThreadId } from "../../model/types";
-import { prepareUpload, UploadError, type BackgroundOption, type UploadErrorCode } from "../../embroidery/prepareUpload";
+import { checkWhiteBackground, prepareUpload, UploadError, type BackgroundOption, type UploadErrorCode } from "../../embroidery/prepareUpload";
+import { diag, expectOnJacket, newJob, reportReloadDuringJob, type DiagJob } from "../../embroidery/uploadDiag";
 import { colourwayImage, slotThread, slotThreads, type Colours, type ColourwaySlot, type DesignColourway } from "../../library/colourways";
 import { colourSlotsOf, useDesignColourway } from "../../library/designColours";
 import { categoryTitle, designsForZone, displaySrc, libraryImage, useLibrary, type LibraryData, type LibraryDesign } from "../../library/library";
@@ -57,6 +58,19 @@ export default function EmbroideryPanel() {
   const busy = useRef(false);
   // The last file that failed, for "Try again".
   const retryFile = useRef<{ zone: PlacementId; file: File } | null>(null);
+  // The running job: bumped by Cancel, so a late result is ignored.
+  const runToken = useRef(0);
+  // Temporary diagnostics (uploadDiag.ts): the job from picker opening to READY / ERROR.
+  const job = useRef<DiagJob | null>(null);
+  useEffect(() => reportReloadDuringJob(), []);
+  // The picker closed without a photo (Safari 16.4+ / Chrome fire "cancel").
+  useEffect(() => {
+    const input = fileInput.current;
+    if (!input) return;
+    const onCancel = () => diag(job.current, "PICKER_CANCELLED");
+    input.addEventListener("cancel", onCancel);
+    return () => input.removeEventListener("cancel", onCancel);
+  }, []);
   // This session's uploads per zone: the artwork as uploaded and the offered
   // white-background cleanup (never applied without the customer's Apply).
   const [backgrounds, setBackgrounds] = useState<Partial<Record<PlacementId, UploadBackground>>>({});
@@ -107,38 +121,69 @@ export default function EmbroideryPanel() {
   const chooseFile = (zone: PlacementOption) => {
     if (busy.current) return;
     uploadZone.current = zone.id;
-    if (fileInput.current) {
-      fileInput.current.accept = zone.accept.join(",");
-      fileInput.current.click();
+    const input = fileInput.current;
+    if (input) {
+      // Cleared before opening too: picking the same photo again always fires change.
+      input.value = "";
+      input.accept = zone.accept.join(",");
+      job.current = newJob();
+      diag(job.current, "PICKER_OPENED");
+      input.click();
     }
   };
 
-  const runUpload = async (zone: PlacementId, file: File) => {
+  const runUpload = async (zone: PlacementId, file: File, diagJob: DiagJob | null) => {
     if (busy.current) return;
     busy.current = true;
+    const token = ++runToken.current;
     retryFile.current = null;
     setUpload({ status: "reading", zone });
     try {
-      // prepareUpload always settles (every step has a time limit).
-      const prepared = await prepareUpload(file, (stage) => setUpload({ status: stage, zone }));
+      // prepareUpload always settles (every step has a time limit); background
+      // analysis is not part of it (only on request, once the artwork is on the jacket).
+      const prepared = await prepareUpload(file, {
+        onStage: (stage) => token === runToken.current && setUpload({ status: stage, zone }),
+        probe: (stage, info) => diag(diagJob, stage, info),
+      });
+      if (token !== runToken.current) return; // cancelled meanwhile
+      expectOnJacket(diagJob, prepared.image.src);
       nextRequest(zone);
       dispatch({ type: "setZoneDesign", placement: zone, image: prepared.image });
-      setBackgrounds((b) => ({ ...b, [zone]: { kept: prepared.image, option: prepared.background, applied: false, previewing: false } }));
+      diag(diagJob, "STATE_UPDATED", { w: prepared.image.processed?.widthPx, h: prepared.image.processed?.heightPx });
+      setBackgrounds((b) => ({
+        ...b,
+        [zone]: { kept: prepared.image, transparent: prepared.transparent, option: null, checking: false, applied: false, previewing: false },
+      }));
       setUpload({ status: "ready", zone });
+      diag(diagJob, "JOB_FINISHED");
     } catch (e) {
+      if (token !== runToken.current) return;
       const code: UploadErrorCode = e instanceof UploadError ? e.code : "failed";
+      diag(diagJob, code === "timeout" ? "JOB_TIMEOUT" : "JOB_ERROR", { code });
       retryFile.current = { zone, file };
       setUpload({ status: "error", zone, code });
     } finally {
-      busy.current = false;
+      if (token === runToken.current) busy.current = false;
     }
+  };
+
+  /** Stops waiting for the running job: the panel is usable again at once. */
+  const cancelUpload = () => {
+    runToken.current++;
+    busy.current = false;
+    diag(job.current, "JOB_CANCELLED");
+    setUpload({ status: "idle" });
   };
 
   const onFile = (input: HTMLInputElement) => {
     const file = input.files?.[0];
     const zone = uploadZone.current;
     input.value = ""; // the same file can be chosen again later
-    if (file && zone) void runUpload(zone, file);
+    if (!job.current) job.current = newJob();
+    if (file && zone) {
+      diag(job.current, "FILE_SELECTED", { size: file.size, mime: file.type || "none" });
+      void runUpload(zone, file, job.current);
+    } else diag(job.current, "PICKER_CANCELLED");
   };
 
   const setBackground = (zone: PlacementId, patch: Partial<UploadBackground>) =>
@@ -147,10 +192,28 @@ export default function EmbroideryPanel() {
   const applyBackground = (zone: PlacementId, remove: boolean) => {
     const bg = backgrounds[zone];
     if (!bg) return;
-    const image = remove && bg.option.available ? bg.option.image : bg.kept;
+    const cleaned = remove && bg.option?.available ? bg.option.image : null;
     nextRequest(zone);
-    dispatch({ type: "setZoneDesign", placement: zone, image });
-    setBackground(zone, { applied: remove && bg.option.available, previewing: false });
+    dispatch({ type: "setZoneDesign", placement: zone, image: cleaned ?? bg.kept });
+    setBackground(zone, { applied: !!cleaned, previewing: false });
+  };
+  /** "Remove white background": the check runs now (first time only), then the before / after preview. */
+  const previewBackground = async (zone: PlacementId) => {
+    const bg = backgrounds[zone];
+    if (!bg || bg.checking) return;
+    if (bg.option) return setBackground(zone, { previewing: bg.option.available });
+    setBackground(zone, { checking: true, previewing: true });
+    const checkJob = newJob();
+    diag(checkJob, "BACKGROUND_CHECK_START");
+    const option = await checkWhiteBackground(bg.kept);
+    diag(checkJob, "BACKGROUND_CHECK_DONE", { code: option.available ? "offered" : option.reason });
+    diag(checkJob, "JOB_FINISHED");
+    // Still the same upload in this zone (not replaced meanwhile)?
+    setBackgrounds((b) => {
+      const cur = b[zone];
+      if (!cur || cur.kept !== bg.kept) return b;
+      return { ...b, [zone]: { ...cur, option, checking: false, previewing: option.available } };
+    });
   };
 
   const zone = PLACEMENTS.find((z) => z.id === selected) ?? null;
@@ -198,12 +261,16 @@ export default function EmbroideryPanel() {
           onUpload={() => chooseFile(zone)}
           onRetry={() => {
             const r = retryFile.current;
-            if (r && r.zone === zone.id) void runUpload(r.zone, r.file);
+            if (r && r.zone === zone.id) {
+              job.current = newJob();
+              void runUpload(r.zone, r.file, job.current);
+            }
           }}
+          onCancelUpload={cancelUpload}
           background={backgrounds[zone.id]}
           onBackground={(choice) => {
             if (choice === "keep") applyBackground(zone.id, false);
-            else setBackground(zone.id, { previewing: true });
+            else void previewBackground(zone.id);
           }}
           onApplyBackground={() => applyBackground(zone.id, true)}
           onCancelBackground={() => applyBackground(zone.id, false)}
@@ -255,6 +322,8 @@ type ZoneRowProps = {
   upload: UploadState;
   onUpload: () => void;
   onRetry: () => void;
+  /** Stops waiting for the running upload. */
+  onCancelUpload: () => void;
   /** This session's upload in this zone: its background options. */
   background?: UploadBackground;
   onBackground: (choice: "keep" | "remove") => void;
@@ -350,6 +419,7 @@ function DesignControls({
   upload: uploadState,
   onUpload,
   onRetry,
+  onCancelUpload,
   background,
   onBackground,
   onApplyBackground,
@@ -376,6 +446,14 @@ function DesignControls({
   const libraryName = fromLibrary ? (category ? categoryTitle(category, locale) : fromLibrary.libraryTitle) : "";
   const thread = getThread(upload?.thread ?? "ivory");
   const working = uploadState.status === "reading" || uploadState.status === "processing";
+  // A job still running after a few seconds says so (and can be stopped).
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    setSlow(false);
+    if (!working) return;
+    const timer = setTimeout(() => setSlow(true), 6000);
+    return () => clearTimeout(timer);
+  }, [working]);
   // The background choice belongs to the upload now in the zone (same original file).
   const bg = background && upload?.image?.original?.src && background.kept.original?.src === upload.image.original.src ? background : null;
   const errorCode = uploadState.status === "error" ? uploadState.code : null;
@@ -403,13 +481,23 @@ function DesignControls({
               {t("configurator.embroidery.readyMade")}
             </button>
           )}
-          {design && (
+          {working && (
+            <button type="button" onClick={onCancelUpload} className={quietAction}>
+              {t("configurator.upload.cancel")}
+            </button>
+          )}
+          {design && !working && (
             <button type="button" onClick={() => onRemove(design.id)} className={quietAction}>
               {t("configurator.embroidery.remove")}
             </button>
           )}
         </div>
       </div>
+      {working && slow && (
+        <p className="text-xs leading-relaxed text-jk-muted" role="status">
+          {t("configurator.upload.slow")}
+        </p>
+      )}
       {errorCode && (
         <div className="flex flex-col gap-2" role="alert">
           <p className="text-xs leading-relaxed text-jk-crimson">{t(`configurator.upload.errors.${errorCode}`)}</p>
@@ -703,12 +791,22 @@ type UploadState =
   | { status: "reading" | "processing" | "ready"; zone: PlacementId }
   | { status: "error"; zone: PlacementId; code: UploadErrorCode };
 
-/** This session's upload in a zone: as uploaded, and the offered white-background cleanup. */
-type UploadBackground = { kept: EmbroideryImage; option: BackgroundOption; applied: boolean; previewing: boolean };
+/**
+ * This session's upload in a zone: as uploaded, and the white-background
+ * cleanup — checked only once the customer chooses it (`option` null until then).
+ */
+type UploadBackground = {
+  kept: EmbroideryImage;
+  transparent: boolean;
+  option: BackgroundOption | null;
+  checking: boolean;
+  applied: boolean;
+  previewing: boolean;
+};
 
 /**
- * Background: Keep original (default) or Remove white background — the
- * latter only when the conservative check offered it, and only after a
+ * Background: Keep original (default) or Remove white background. Choosing
+ * the latter runs the conservative check (only then); if it passes, a
  * before / after preview and Apply. The original upload is never changed.
  */
 function BackgroundChoice({
@@ -724,13 +822,9 @@ function BackgroundChoice({
 }) {
   const { t } = useI18n();
   const { option } = bg;
-  if (!option.available)
-    return (
-      <p className="text-xs leading-relaxed text-jk-muted">
-        {option.reason === "transparency" ? t("configurator.upload.background.transparent") : t("configurator.upload.background.notOffered")}
-      </p>
-    );
-  const value = bg.applied || bg.previewing ? "remove" : "keep";
+  if (bg.transparent || (option && !option.available && option.reason === "transparency"))
+    return <p className="text-xs leading-relaxed text-jk-muted">{t("configurator.upload.background.transparent")}</p>;
+  const value = bg.applied || bg.previewing || bg.checking ? "remove" : "keep";
   return (
     <OptionGroup label={t("configurator.upload.background.label")} value={bg.applied ? t("configurator.upload.background.remove") : t("configurator.upload.background.keep")}>
       <SegmentedControl
@@ -742,7 +836,13 @@ function BackgroundChoice({
         value={value}
         onChange={onChoose}
       />
-      {bg.previewing && !bg.applied && (
+      {bg.checking && (
+        <p className="text-xs leading-relaxed text-jk-muted" role="status">
+          {t("configurator.upload.background.checking")}
+        </p>
+      )}
+      {option && !option.available && <p className="text-xs leading-relaxed text-jk-muted">{t("configurator.upload.background.notOffered")}</p>}
+      {bg.previewing && !bg.applied && option?.available && (
         <div className="flex flex-col gap-3" role="group" aria-label={t("configurator.upload.background.previewAria")}>
           <div className="flex items-start gap-4">
             <figure className="flex flex-col items-center gap-1">
