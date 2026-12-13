@@ -1,3 +1,4 @@
+import LocaleLink from "@/components/LocaleLink";
 import { Link } from "react-router-dom";
 import Atmosphere from "@/components/Atmosphere";
 import Reveal from "@/components/Reveal";
@@ -75,9 +76,9 @@ export default function GroupOffer() {
               </p>
             </div>
             <div className="jk-offer__ctas">
-              <Link to={ROUTES.design} className="jk-btn-primary">
+              <LocaleLink to={ROUTES.design} className="jk-btn-primary">
                 {t("offer.ctaDesign")}
-              </Link>
+              </LocaleLink>
               <Link to={ROUTES.groups} className="jk-offer__link">
                 {t("offer.cta")}
               </Link>

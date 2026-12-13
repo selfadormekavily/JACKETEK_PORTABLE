@@ -6,7 +6,7 @@ import catalog from "@/locales/ar-IQ/catalog";
 import checkout from "@/locales/ar-IQ/checkout";
 import configurator from "@/locales/ar-IQ/configurator";
 import group from "@/locales/ar-IQ/group";
-import { account, common, footer, language, meta, nav, notFound } from "@/locales/ar-IQ/core";
+import { account, common, footer, language, meta, nav, notFound, seo } from "@/locales/ar-IQ/core";
 import hero from "@/locales/ar-IQ/hero";
 import offer from "@/locales/ar-IQ/offer";
 import order from "@/locales/ar-IQ/order";
@@ -29,6 +29,7 @@ const arIQ: Messages<EnMessages> = {
   account,
   footer,
   notFound,
+  seo,
   hero,
   story,
   offer,

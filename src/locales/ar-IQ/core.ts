@@ -69,7 +69,7 @@ export const account: Messages<typeof en.account> = {
 export const footer: Messages<typeof en.footer> = {
   brand: "JACKETEK",
   tagline: "مصمّم <accent>لدفعتك.</accent>",
-  columns: { explore: "استكشف", studio: "الاستوديو" },
+  columns: { explore: "استكشف", help: "مساعدة", studio: "JACKETEK" },
   links: {
     home: "الرئيسية",
     design: "صمّم جاكيتك",
@@ -79,6 +79,10 @@ export const footer: Messages<typeof en.footer> = {
   },
   copyright: "© {year} JACKETEK",
   small: "جاكيتات تخرّج على ذوقك",
+};
+
+export const seo: Messages<typeof en.seo> = {
+  breadcrumbAria: "مسار الصفحة",
 };
 
 export const notFound: Messages<typeof en.notFound> = {

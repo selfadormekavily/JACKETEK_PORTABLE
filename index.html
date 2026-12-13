@@ -17,8 +17,9 @@
       // first visit never flashes English/LTR. Only a saved explicit "en"
       // choice (jacketek.locale) switches before first paint. Mirrors
       // src/i18n/config.ts.
+      // Prerendered public pages carry data-url-locale: their URL decides the language.
       try {
-        if (localStorage.getItem("jacketek.locale") === "en") {
+        if (!document.documentElement.hasAttribute("data-url-locale") && localStorage.getItem("jacketek.locale") === "en") {
           document.documentElement.lang = "en";
           document.documentElement.dir = "ltr";
         }

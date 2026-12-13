@@ -4,23 +4,31 @@ import type { TKey } from "@/i18n/context";
 import { Trans } from "@/i18n/Trans";
 import { useI18n } from "@/i18n/useI18n";
 import { ROUTES } from "@/lib/routes";
+import { PAGE_META } from "@/content/meta";
+import { pathFor, type PageId } from "@/seo/routes";
+import { SOCIAL_PROFILES } from "@/seo/site";
 
-type FooterLink = { label: TKey; to?: string; href?: string };
+type FooterLink = { page?: PageId; label?: TKey; to?: string; href?: string };
 
+/**
+ * Crawlable links to every public page (plain <a href>), in the page's language. Contact and
+ * Instagram are real now: the contact page and the official profile (seo/site.ts).
+ */
 const COLUMNS: readonly { title: TKey; links: readonly FooterLink[] }[] = [
   {
     title: "footer.columns.explore",
-    links: [
-      { label: "footer.links.home", to: ROUTES.home },
-      { label: "footer.links.design", to: ROUTES.design },
-    ],
+    links: [{ page: "design" }, { page: "senior" }, { page: "varsity" }, { page: "groupOrders" }, { page: "embroidery" }],
+  },
+  {
+    title: "footer.columns.help",
+    links: [{ page: "howItWorks" }, { page: "sizeGuide" }, { page: "materials" }, { page: "faq" }],
   },
   {
     title: "footer.columns.studio",
     links: [
-      // Placeholders until the real address / profile are provided.
-      { label: "footer.links.contact" },
-      { label: "footer.links.instagram" },
+      { page: "about" },
+      { page: "contact" },
+      { label: "footer.links.instagram", href: SOCIAL_PROFILES.instagram },
       { label: "footer.links.cart", to: ROUTES.cart },
     ],
   },
@@ -68,20 +76,20 @@ export default function SiteFooter({ className = "" }: { className?: string }) {
             />
           </p>
         </div>
-        <div className="flex gap-16 md:gap-24">
+        <nav aria-label={t("footer.small")} className="flex flex-wrap gap-x-16 gap-y-10 md:gap-x-20">
           {COLUMNS.map(({ title, links }) => (
             <div key={title}>
               <p className="jk-label-xs text-jk-muted">{t(title)}</p>
               <ul className="mt-5 space-y-3">
                 {links.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.page ?? link.label}>
                     <FooterAnchor {...link} />
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-        </div>
+        </nav>
       </div>
 
       {/* The wordmark fills the space left — as wide as the footer's own
@@ -112,9 +120,15 @@ export default function SiteFooter({ className = "" }: { className?: string }) {
   );
 }
 
-function FooterAnchor({ label: labelKey, to, href }: FooterLink) {
-  const { t } = useI18n();
-  const label = t(labelKey);
+function FooterAnchor({ page, label: labelKey, to, href }: FooterLink) {
+  const { t, locale } = useI18n();
+  if (page)
+    return (
+      <Link to={pathFor(page, locale)} className={LINK}>
+        {PAGE_META[locale][page].name}
+      </Link>
+    );
+  const label = labelKey ? t(labelKey) : "";
   if (to)
     return (
       <Link to={to} className={LINK}>
@@ -123,11 +137,7 @@ function FooterAnchor({ label: labelKey, to, href }: FooterLink) {
     );
   const external = href?.startsWith("http");
   return (
-    <a
-      href={href ?? "#"}
-      className={LINK}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-    >
+    <a href={href ?? "#"} className={LINK} {...(external ? { target: "_blank", rel: "noopener me" } : {})}>
       {label}
     </a>
   );

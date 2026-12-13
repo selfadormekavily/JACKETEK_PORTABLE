@@ -1,4 +1,7 @@
-import { useLayoutEffect, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
+
+/** useLayoutEffect in the browser; useEffect when prerendering (it never runs there either way). */
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export type TextBox = { x: number; y: number; width: number; height: number };
 
@@ -10,7 +13,7 @@ export type TextBox = { x: number; y: number; width: number; height: number };
 export function useSvgTextBox(text: RefObject<SVGTextElement | null>, deps: readonly unknown[]): TextBox | null {
   const [box, setBox] = useState<TextBox | null>(null);
 
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     let live = true;
     const measure = () => {
       const el = text.current;
@@ -42,7 +45,6 @@ export function useSvgTextBox(text: RefObject<SVGTextElement | null>, deps: read
     return () => {
       live = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
   return box;

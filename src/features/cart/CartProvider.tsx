@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { isHydrationBoot } from "@/lib/hydration";
 import { CartContext, type CartContextValue } from "./context";
 import { normalizeChoices } from "@/features/configurator/model/config";
 import { priceJacket } from "./pricing";
@@ -51,8 +52,18 @@ function save(items: CartItem[]) {
  * in this browser's storage across reloads.
  */
 export default function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>(load);
-  useEffect(() => save(items), [items]);
+  // Hydrating a prerendered page: start empty like the server's HTML, then read storage right
+  // after. Nothing is saved until the stored cart has been read, so it is never overwritten.
+  const [items, setItems] = useState<CartItem[]>(() => (isHydrationBoot() ? [] : load()));
+  const [loaded, setLoaded] = useState(() => !isHydrationBoot());
+  useEffect(() => {
+    if (loaded) return;
+    setItems((early) => [...load(), ...early]); // keeps anything added in the first instant
+    setLoaded(true);
+  }, [loaded]);
+  useEffect(() => {
+    if (loaded) save(items);
+  }, [items, loaded]);
 
   const add = useCallback<CartContextValue["add"]>(({ config, preview }) => {
     setItems((prev) => [

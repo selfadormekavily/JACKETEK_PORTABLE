@@ -10,7 +10,7 @@ import Ltr from "@/i18n/Ltr";
 import { Trans } from "@/i18n/Trans";
 import { useI18n } from "@/i18n/useI18n";
 import { exitStyle, seg } from "@/lib/scrollTimeline";
-import { canUseWebGL } from "@/lib/webgl";
+import { useWebGL, useWebGLPlaceholder } from "@/lib/webgl";
 import AnnotationArrows from "@/sections/AnnotationArrows";
 import DesignFrame from "@/sections/DesignFrame";
 import HeroBadges from "@/sections/HeroBadges";
@@ -86,7 +86,13 @@ function CinematicHero() {
   const stage = useInView<HTMLDivElement>({ threshold: 0, once: false });
   const frame = useDesignFrame(stage.ref);
   const anchorListener = useRef<AnchorListener | null>(null);
-  const webgl = canUseWebGL();
+  // false on the server and while hydrating (the prerendered HTML has no 3D), then the real check.
+  const webgl = useWebGL();
+  // The placeholder is in the prerendered HTML too (it holds the jacket's place from the first paint).
+  const placeholder = useWebGLPlaceholder();
+  // Three.js and the jacket model start once the page has loaded and the browser is idle, so the
+  // words and the page's first paint never wait for the 3D scene.
+  const sceneGo = useAfterLoad();
   // The entrance: lettering and jackets stitched in, right to left.
   const { revealing, onSceneReady } = useEntrance(stage.ref, reducedMotion, webgl);
   // Until the 3D jacket has drawn, a quiet placeholder holds its place.
@@ -127,7 +133,7 @@ function CinematicHero() {
         {wide ? (
           <DesignFrame>
             <HeroThread />
-            {webgl && <HeroLoading shown={!sceneShown} style={at(JACKET_X, 430, { width: 400, transform: "translate(-50%, -50%)" })} />}
+            {placeholder && <HeroLoading shown={!sceneShown} style={at(JACKET_X, 430, { width: 400, transform: "translate(-50%, -50%)" })} />}
             <HeroBadges interactive={opening} revealing={revealing} />
             <StoryBackdrop />
           </DesignFrame>
@@ -135,7 +141,7 @@ function CinematicHero() {
           <>
             <HeroBadges compact interactive={opening} revealing={revealing} />
             <CompactWordmark revealing={revealing} />
-            {webgl && <HeroLoading shown={!sceneShown} className="absolute left-1/2 top-[40%] w-[min(58%,320px)] -translate-x-1/2 -translate-y-1/2" />}
+            {placeholder && <HeroLoading shown={!sceneShown} className="absolute left-1/2 top-[40%] w-[min(58%,320px)] -translate-x-1/2 -translate-y-1/2" />}
             <CompactBackdrop />
           </>
         )}
@@ -144,7 +150,7 @@ function CinematicHero() {
             is shown only inside the craft panel. It lets the pointer
             through to the badges beneath (the scene reads the cursor from
             the window). */}
-        {webgl && (
+        {webgl && sceneGo && (
           <div
             role="img"
             aria-label={t("hero.jacketAria")}
@@ -633,3 +639,26 @@ function CompactCounter({ chapter }: { chapter: number }) {
 const HEADLINE_TAGS = {
   accent: (c: ReactNode) => <span className="block text-jk-crimson">{c}</span>,
 };
+
+/** true once the page has loaded and the browser has had an idle moment (at most 2.5 s after load). */
+function useAfterLoad() {
+  const [go, setGo] = useState(false);
+  useEffect(() => {
+    let idle = 0;
+    let timer = 0;
+    const start = () => {
+      const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      if (ric) idle = ric(() => setGo(true), { timeout: 2500 });
+      else timer = window.setTimeout(() => setGo(true), 300);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+      if (idle && cic) cic(idle);
+      window.clearTimeout(timer);
+    };
+  }, []);
+  return go;
+}

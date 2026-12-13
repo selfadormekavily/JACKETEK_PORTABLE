@@ -41,7 +41,7 @@ export const nav = {
   design: "Design",
   cart: "Cart",
   cartCountAria: { one: "{count} item", other: "{count} items" },
-  homeAria: "Jacketek home",
+  homeAria: "JACKETEK home",
   collection: "Collection 27 — Graduation",
   primaryAria: "Primary",
   menu: "Menu",
@@ -60,9 +60,9 @@ export const account = {
 };
 
 export const footer = {
-  brand: "Jacketek",
+  brand: "JACKETEK",
   tagline: "Designed for <accent>your year.</accent>",
-  columns: { explore: "Explore", studio: "Studio" },
+  columns: { explore: "Explore", help: "Help", studio: "JACKETEK" },
   links: {
     home: "Home",
     design: "Design your jacket",
@@ -70,8 +70,13 @@ export const footer = {
     instagram: "Instagram",
     cart: "Cart",
   },
-  copyright: "© {year} Jacketek",
+  copyright: "© {year} JACKETEK",
   small: "Custom graduation jackets",
+};
+
+/** SEO and content pages (pages/ContentPage, the homepage facts block). */
+export const seo = {
+  breadcrumbAria: "Breadcrumb",
 };
 
 export const notFound = {

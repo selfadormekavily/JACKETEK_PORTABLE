@@ -11,6 +11,8 @@ export type I18nValue = {
   dir: Dir;
   isRtl: boolean;
   setLocale: (locale: Locale) => void;
+  /** A link target in the current language: public pages get /en in English (seo/routes.ts localizeHref). */
+  href: (to: string) => string;
   /** A message, with {placeholders} filled. */
   t: (key: TKey, vars?: Vars) => string;
   /** A plural message: picks the form for `count` (also available as {count}). */

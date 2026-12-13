@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
+import LocaleLink from "@/components/LocaleLink";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { AccountMenuSheetItem, AccountNavItem } from "@/components/AccountMenu";
 import Atmosphere from "@/components/Atmosphere";
@@ -53,7 +54,7 @@ export default function Nav({ variant = "overlay" }: NavProps) {
   const overFooter = useOverFooter(variant === "overlay");
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const { t } = useI18n();
+  const { t, href } = useI18n();
 
   // Close the menu on navigation; lock page scroll while it's open.
   useEffect(() => setOpen(false), [pathname]);
@@ -81,7 +82,7 @@ export default function Nav({ variant = "overlay" }: NavProps) {
         // The configurator bar is styled by .jk-nav-stage (frosted on phones and tablets, clear beside the panel).
         style={filled ? FILLED : stage ? undefined : TRANSPARENT}
       >
-        <Link to={ROUTES.home} aria-label={t("nav.homeAria")} className="jk-hit relative z-10 justify-self-start">
+        <LocaleLink to={ROUTES.home} aria-label={t("nav.homeAria")} className="jk-hit relative z-10 justify-self-start">
           <span className="md:hidden">
             <Wordmark compact />
           </span>
@@ -94,7 +95,7 @@ export default function Nav({ variant = "overlay" }: NavProps) {
               <Wordmark tagOnly />
             </span>
           )}
-        </Link>
+        </LocaleLink>
 
         <p
           className={`jk-label hidden justify-self-center text-jk-muted transition-opacity duration-300 xl:block ${
@@ -110,7 +111,7 @@ export default function Nav({ variant = "overlay" }: NavProps) {
             {NAV_LINKS.map(({ id, to }) => (
               <li key={id}>
                 {to ? (
-                  <NavLink to={to} end className="jk-label jk-nav-link jk-nav-rule whitespace-nowrap" style={INK}>
+                  <NavLink to={href(to)} end className="jk-label jk-nav-link jk-nav-rule whitespace-nowrap" style={INK}>
                     <NavLabel id={id} />
                   </NavLink>
                 ) : (
@@ -166,9 +167,9 @@ export default function Nav({ variant = "overlay" }: NavProps) {
         <Atmosphere className="jk-atmos--page absolute inset-0" />
         {/* The same header row as the page: logo left, close right. */}
         <div className="relative flex h-[60px] shrink-0 items-center justify-between">
-          <Link to={ROUTES.home} onClick={() => setOpen(false)} aria-label={t("nav.homeAria")} tabIndex={open ? undefined : -1} className="jk-hit">
+          <LocaleLink to={ROUTES.home} onClick={() => setOpen(false)} aria-label={t("nav.homeAria")} tabIndex={open ? undefined : -1} className="jk-hit">
             <Wordmark compact />
-          </Link>
+          </LocaleLink>
           <button
             type="button"
             aria-label={t("nav.closeMenuAria")}
@@ -183,7 +184,7 @@ export default function Nav({ variant = "overlay" }: NavProps) {
           {NAV_LINKS.map(({ id, to }, i) => (
             <li key={id} className={`jk-menu-item jk-dashed-top py-[9px] ${i === NAV_LINKS.length - 1 ? "jk-dashed-bottom" : ""}`}>
               <Link
-                to={to ?? "#"}
+                to={to ? href(to) : "#"}
                 onClick={() => setOpen(false)}
                 className="jk-headline jk-hit block text-[40px] text-jk-ink"
                 tabIndex={open ? undefined : -1}

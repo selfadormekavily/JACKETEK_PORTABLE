@@ -1,0 +1,35 @@
+# JACKETEK: https://jacketek.com/robots.txt
+#
+# Public pages (Arabic at the root, English under /en) are open to search engines,
+# including Google, Bing and ChatGPT search (OAI-SearchBot).
+# OpenAI's model-training crawler (GPTBot) is not allowed. This is a separate rule; it
+# does not affect ChatGPT search (owner decision, 2026-12-13).
+#
+# robots.txt is not security: private pages are protected by the site itself and are
+# served with "noindex". Cart, sign-in and group pages stay crawlable so search engines
+# can read that noindex. Tokenized links, orders, payments, admin and the API are blocked.
+
+User-agent: *
+Disallow: /api/
+Disallow: /admin
+Disallow: /order/
+Disallow: /cash-payment
+Disallow: /join/
+Disallow: /_pages/
+Allow: /
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+Disallow: /api/
+Disallow: /admin
+Disallow: /order/
+Disallow: /cash-payment
+Disallow: /join/
+Disallow: /_pages/
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://jacketek.com/sitemap.xml

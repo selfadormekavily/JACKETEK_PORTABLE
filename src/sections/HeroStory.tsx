@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Link } from "react-router-dom";
+import LocaleLink from "@/components/LocaleLink";
 import OutlineText from "@/components/OutlineText";
 import StitchedText from "@/components/StitchedText";
 import { CREAM_THREAD } from "@/components/ThreadDyes";
@@ -373,10 +373,10 @@ function WideStory({ active, arrived, goTo }: StoryProps) {
             {t("story.finale.body")}
           </p>
           <div style={rise(4)}>
-            <Link to={ROUTES.design} className="jk-btn-primary w-[320px]">
+            <LocaleLink to={ROUTES.design} className="jk-btn-primary w-[320px]">
               {t("story.finale.cta")}
               <ArrowRight />
-            </Link>
+            </LocaleLink>
             <div className="mt-[18px]">
               <button type="button" onClick={() => goTo(CRAFT_AT)} className="jk-label jk-link text-jk-ink">
                 {t("story.finale.viewCraft")}
@@ -616,10 +616,10 @@ function CompactStory({ active, arrived, goTo }: StoryProps) {
           {t("story.finale.body")}
         </p>
         <div className="mt-5" style={rise(4)}>
-          <Link to={ROUTES.design} className="jk-btn-primary h-14 w-full py-0">
+          <LocaleLink to={ROUTES.design} className="jk-btn-primary h-14 w-full py-0">
             {t("story.finale.cta")}
             <ArrowRight />
-          </Link>
+          </LocaleLink>
           <button type="button" onClick={() => goTo(CRAFT_AT)} className="jk-label jk-link mt-4 text-jk-ink">
             {t("story.finale.viewCraft")}
           </button>

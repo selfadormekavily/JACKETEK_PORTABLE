@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import LocaleLink from "@/components/LocaleLink";
 import Atmosphere from "@/components/Atmosphere";
 import Nav from "@/components/Nav";
 import { Trans } from "@/i18n/Trans";
@@ -22,12 +22,12 @@ export default function NotFoundPage() {
           <h1 className="jk-headline text-[clamp(40px,6vw,80px)] text-jk-ink">
             <Trans k="notFound.title" tags={{ accent: (c) => <span className="block text-jk-taupe">{c}</span> }} />
           </h1>
-          <Link to={ROUTES.home} className="jk-btn-primary relative mt-4 w-[320px]">
+          <LocaleLink to={ROUTES.home} className="jk-btn-primary relative mt-4 w-[320px]">
             {t("notFound.cta")}
             <svg aria-hidden="true" className="jk-arrow" width={18} height={18} viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 9 H15 M10 4 L15 9 L10 14" />
             </svg>
-          </Link>
+          </LocaleLink>
         </div>
       </main>
     </>

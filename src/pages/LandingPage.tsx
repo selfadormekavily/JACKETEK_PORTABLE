@@ -1,9 +1,10 @@
 import Nav from "@/components/Nav";
 import SiteFooter from "@/components/SiteFooter";
-import { useDocumentTitle } from "@/i18n/useI18n";
 import GroupOffer from "@/sections/GroupOffer";
 import Hero from "@/sections/Hero";
 import MaterialStudies from "@/sections/MaterialStudies";
+import FactBlockSection from "@/sections/FactBlockSection";
+import { HOME_FACTS } from "@/content/sections";
 
 /**
  * Homepage: the pinned 3D story (hero → idea → jacket → craft →
@@ -14,7 +15,6 @@ import MaterialStudies from "@/sections/MaterialStudies";
  * like a curtain to uncover it, instead of a new section starting.
  */
 export default function LandingPage() {
-  useDocumentTitle("meta.title.default");
   return (
     <>
       <Nav />
@@ -22,6 +22,7 @@ export default function LandingPage() {
         <Hero />
         <GroupOffer />
         <MaterialStudies />
+        <FactBlockSection block={HOME_FACTS} id="about-jacketek" className="jk-facts--home" />
       </main>
       <SiteFooter className="relative z-0 md:sticky md:bottom-0" />
     </>

@@ -46,23 +46,23 @@ function fresh(req, etag, mtimeMs) {
 }
 
 /**
- * Sends `file` with `headers` (Content-Type, Cache-Control…), answering 304 when the browser's copy is
- * current and compressing text formats. GET and HEAD only (other methods never reach static files).
+ * Sends `file` with `headers` (Content-Type, Cache-Control…) and `status` (200, or 404 for the not-found
+ * page), answering 304 when the browser's copy is current (200 only) and compressing text formats. GET and HEAD only (other methods never reach static files).
  */
-export function sendFile(req, res, file, headers) {
+export function sendFile(req, res, file, headers, status = 200) {
   const st = statSync(file);
   const etag = etagOf(st);
   const base = { ...headers, ETag: etag, "Last-Modified": new Date(st.mtimeMs).toUTCString() };
   const ext = extname(file).toLowerCase();
   const compressible = COMPRESSIBLE.has(ext) && st.size > 1024 && st.size <= MAX_COMPRESS_BYTES;
   if (compressible) base.Vary = "Accept-Encoding";
-  if (fresh(req, etag, st.mtimeMs)) {
+  if (status === 200 && fresh(req, etag, st.mtimeMs)) {
     res.writeHead(304, base);
     return res.end();
   }
   const encoding = compressible ? pickEncoding(req) : null;
   if (!encoding) {
-    res.writeHead(200, { ...base, "Content-Length": st.size });
+    res.writeHead(status, { ...base, "Content-Length": st.size });
     if (req.method === "HEAD") return res.end();
     return createReadStream(file).pipe(res);
   }
@@ -76,6 +76,6 @@ export function sendFile(req, res, file, headers) {
         : gzipSync(raw, { level: 6 });
     remember(key, body);
   }
-  res.writeHead(200, { ...base, "Content-Encoding": encoding, "Content-Length": body.length });
+  res.writeHead(status, { ...base, "Content-Encoding": encoding, "Content-Length": body.length });
   res.end(req.method === "HEAD" ? undefined : body);
 }

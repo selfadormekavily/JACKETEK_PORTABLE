@@ -64,6 +64,7 @@ import { handleDevelopmentTechPack } from "./techpack/routes.mjs";
 import { clientIp, closeAfterResponse, HttpError, readJsonBody, send } from "./http.mjs";
 import { logUploadDiag } from "./uploadDiag.mjs";
 import { sendFile } from "./staticFiles.mjs";
+import { createSeoRouter } from "./seoRoutes.mjs";
 import { handleGroups } from "./groupRoutes.mjs";
 import { afterOrderPlaced, checkoutApprovals, handleProductionTechPack } from "./productionTechpack/routes.mjs";
 import {
@@ -96,6 +97,12 @@ function rfqSummary(order) {
   });
 }
 const DIST = join(ROOT, "dist");
+const seoRouter = createSeoRouter(DIST);
+/** "?a=1" of a raw request URL, or "" (kept on canonical redirects: UTM links stay intact). */
+const rawQuery = (url = "") => {
+  const i = url.indexOf("?");
+  return i === -1 ? "" : url.slice(i);
+};
 const PORT = Number(process.env.PORT ?? 8787);
 /** HOST=127.0.0.1 in production: only the local reverse proxy can reach Node. Unset: every interface (development). */
 const HOST = process.env.HOST?.trim() || undefined;
@@ -358,6 +365,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml",
   ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".glb": "model/gltf-binary", ".json": "application/json",
   ".woff2": "font/woff2", ".ttf": "font/ttf", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".mp4": "video/mp4",
+  ".txt": "text/plain; charset=utf-8", ".xml": "application/xml; charset=utf-8", ".avif": "image/avif",
 };
 
 /** Files whose name carries a content hash never change: hashed build files (dist/assets/) and hashed model files (name.web-<hash>.glb). */
@@ -380,13 +388,42 @@ function serveStatic(req, res, path) {
     });
   }
   if (!existsSync(DIST)) return send(res, 404, { error: "Not found. (Run `npm run build` to serve the site from here.)" });
+  // Pages (seoRoutes.mjs): prerendered public pages, the noindex app shell for private routes,
+  // canonical redirects and real 404s. Files with an extension are served as files below.
+  const hasExtension = /\.[a-z0-9]{1,12}$/i.test(path) && !path.endsWith(".html");
+  // Build internals (the route manifest, the prerendered page files) are never served by URL.
+  if (path === "/seo-routes.json" || path.startsWith("/_pages/")) return send(res, 404, { error: "Not found." });
+  if (!hasExtension) {
+    const page = seoRouter.resolve(path);
+    if (page?.redirect) {
+      const query = rawQuery(req.url);
+      res.writeHead(301, { Location: `${page.redirect}${query}`, "Cache-Control": "public, max-age=3600" });
+      return res.end();
+    }
+    if (page?.file) {
+      return sendFile(
+        req,
+        res,
+        page.file,
+        {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-cache",
+          "X-Content-Type-Options": "nosniff",
+          ...(page.robots ? { "X-Robots-Tag": page.robots } : {}),
+          // The cashier page's address holds the payment token: never sent on as a referrer.
+          ...(path.startsWith("/cash-payment") ? { "Referrer-Policy": "no-referrer", "Cache-Control": "no-store" } : {}),
+        },
+        page.status
+      );
+    }
+  }
   let file = resolve(DIST, `.${decodeURIComponent(path)}`);
   if (!file.startsWith(DIST + sep) && file !== DIST) return send(res, 403, { error: "Forbidden" });
   if (!existsSync(file) || statSync(file).isDirectory()) {
     // A missing file (a path with an extension: an old hashed asset, a typo) is a 404, never the
     // site page — a CDN or a loader must not take HTML for a script or a model.
-    if (/\.[a-z0-9]{1,12}$/i.test(path) && !path.endsWith(".html")) return send(res, 404, { error: "Not found." });
-    file = join(DIST, "index.html"); // client-side routes
+    if (hasExtension) return send(res, 404, { error: "Not found." });
+    file = join(DIST, "index.html"); // client-side routes (only without a route manifest)
   }
   // Hashed files (dist/assets/, hashed jacket models) never change: cached for a year. Everything else
   // (index.html, fonts, images) is revalidated on each visit — a 304 without a body while unchanged

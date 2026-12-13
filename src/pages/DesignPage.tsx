@@ -12,10 +12,13 @@ import { DesignTargetContext, type DesignTarget } from "@/features/groups/design
 import { useGroupError } from "@/features/groups/errors";
 import { draftSession, editKey, newJacketKey, type Loaded as Draft } from "@/features/groups/groupDraft";
 import type { GroupView, OwnGroupJacket } from "@/features/groups/types";
-import { useDocumentTitle, useI18n } from "@/i18n/useI18n";
+import { useI18n } from "@/i18n/useI18n";
 import { INDIVIDUAL_BASE_PRICE_IQD } from "@/features/cart/pricing";
 import { trackViewContent } from "@/lib/metaPixel";
 import { ROUTES } from "@/lib/routes";
+import { DESIGN_ABOUT } from "@/content/sections";
+import { PRODUCT_IMAGES } from "@/seo/images";
+import FactBlockSection from "@/sections/FactBlockSection";
 
 /**
  * /design — the jacket configurator. Loaded lazily from App so the
@@ -27,7 +30,6 @@ import { ROUTES } from "@/lib/routes";
  * personal draft and cart are untouched.
  */
 export default function DesignPage() {
-  useDocumentTitle("meta.title.design");
   const [params] = useSearchParams();
   const group = params.get("group");
   const item = params.get("item");
@@ -53,6 +55,8 @@ function Stage() {
       <Nav variant="stage" />
       <main>
         <ConfiguratorShell />
+        {/* Below the configurator: what the designer does and costs, in plain text (also in the prerendered page). */}
+        <FactBlockSection block={DESIGN_ABOUT} id="design-about" className="jk-facts--design" images={PRODUCT_IMAGES} />
       </main>
     </>
   );
