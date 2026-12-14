@@ -136,15 +136,18 @@ test("Product/Offer on /design matches the prices the shop charges", () => {
     const product = g.find((n) => n["@type"] === "Product");
     assert.ok(product, `${path}: Product`);
     assert.ok(product.image.length >= 1 && product.image.every((i) => existsSync(join(DIST, i.replace(SITE, "")))), "product images exist");
-    const prices = product.offers.map((o) => Number(o.price)).sort((a, b) => a - b);
-    assert.deepEqual(prices, [group, individual].sort((a, b) => a - b));
-    for (const o of product.offers) {
-      assert.equal(o.priceCurrency, "IQD");
-      assert.equal(o.availability, "https://schema.org/MadeToOrder");
-    }
-    assert.equal(product.offers.find((o) => Number(o.price) === group).eligibleQuantity.minValue, minimum);
+    // One Offer: the single-jacket price. The group price is not in the schema (Google has no
+    // quantity-conditional price), only on the visible page, with its minimum.
+    const offer = product.offers;
+    assert.ok(offer && !Array.isArray(offer), `${path}: exactly one Offer`);
+    assert.equal(Number(offer.price), individual);
+    assert.equal(offer.priceCurrency, "IQD");
+    assert.equal(offer.availability, "https://schema.org/MadeToOrder");
+    assert.ok(!("eligibleQuantity" in offer));
+    assert.ok(!JSON.stringify(g).includes(String(group)), `${path}: group price not in structured data`);
     const visible = text(rootOf(html(manifest.routes[path].file)));
     assert.ok(visible.includes(individual.toLocaleString("en-US")) && visible.includes(group.toLocaleString("en-US")), `${path}: prices are visible on the page`);
+    assert.ok(visible.includes(String(minimum)), `${path}: group minimum is visible`);
     assert.ok(!JSON.stringify(product).includes("aggregateRating"));
   }
 });

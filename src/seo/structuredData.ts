@@ -4,10 +4,12 @@
  *     contactPoint (no public phone/e-mail approved yet), sameAs = official profiles only.
  *   - WebSite: home only, no SearchAction (the site has no search).
  *   - BreadcrumbList: every inner page (the breadcrumb is also visible on the page).
- *   - Product + Offer: /design, the page where the jacket is bought. Made to order; the
- *     individual price and the group price ({groupMin}+ jackets) as two offers; the flat
- *     delivery fee in Iraq. No ratings or reviews (none exist). No return policy until the
- *     owner approves one.
+ *   - Product + Offer: /design, the page where the jacket is bought. Made to order; one Offer,
+ *     the individual price anyone can buy a single jacket for, with the flat delivery fee in
+ *     Iraq. The group price ({groupMin}+ jackets in one group order) is shown in the visible page
+ *     only: Google's Product rules have no quantity-conditional price, and a second Offer could be
+ *     shown as a single-jacket price (owner rule, 2026-12-14). No ratings or reviews (none exist).
+ *     No return policy until the owner approves one.
  * FAQPage is not used: Google stopped showing FAQ rich results (May 2026); the FAQ stays as text.
  */
 import type { Locale } from "@/i18n/config";
@@ -110,17 +112,6 @@ export function product(locale: Locale): Json {
       handlingTime: { "@type": "QuantitativeValue", minValue: 30, maxValue: 45, unitCode: "DAY" },
     },
   };
-  const offer = (price: number, extra: Json = {}): Json => ({
-    "@type": "Offer",
-    url,
-    price,
-    priceCurrency: "IQD",
-    availability: "https://schema.org/MadeToOrder",
-    itemCondition: "https://schema.org/NewCondition",
-    seller: { "@id": ORG_ID },
-    shippingDetails: shipping,
-    ...extra,
-  });
   return {
     "@type": "Product",
     "@id": `${url}#product`,
@@ -129,12 +120,16 @@ export function product(locale: Locale): Json {
     image: PRODUCT_IMAGES.map((img) => absoluteUrl(img.src)),
     brand: { "@type": "Brand", name: BRAND },
     material: text.material,
-    offers: [
-      offer(FACTS.individualPrice),
-      offer(FACTS.groupPrice, {
-        eligibleQuantity: { "@type": "QuantitativeValue", minValue: FACTS.groupMinimum, unitText: locale === "en" ? "jackets in one group order" : "جاكيتات بطلب جماعي واحد" },
-      }),
-    ],
+    offers: {
+      "@type": "Offer",
+      url,
+      price: FACTS.individualPrice,
+      priceCurrency: "IQD",
+      availability: "https://schema.org/MadeToOrder",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@id": ORG_ID },
+      shippingDetails: shipping,
+    },
   };
 }
 
