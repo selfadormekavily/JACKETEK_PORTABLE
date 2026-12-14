@@ -142,7 +142,7 @@ test("Product/Offer on /design matches the prices the shop charges", () => {
     assert.ok(offer && !Array.isArray(offer), `${path}: exactly one Offer`);
     assert.equal(Number(offer.price), individual);
     assert.equal(offer.priceCurrency, "IQD");
-    assert.equal(offer.availability, "https://schema.org/MadeToOrder");
+    assert.ok(!("availability" in offer), `${path}: no availability (no supported value fits made-to-order)`);
     assert.ok(!("eligibleQuantity" in offer));
     assert.ok(!JSON.stringify(g).includes(String(group)), `${path}: group price not in structured data`);
     const visible = text(rootOf(html(manifest.routes[path].file)));

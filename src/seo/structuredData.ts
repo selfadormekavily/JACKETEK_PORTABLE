@@ -125,7 +125,9 @@ export function product(locale: Locale): Json {
       url,
       price: FACTS.individualPrice,
       priceCurrency: "IQD",
-      availability: "https://schema.org/MadeToOrder",
+      // No `availability`: Google supports only InStock, PreOrder, BackOrder, etc. None describes a
+      // released jacket made to each order (PreOrder = not yet released; BackOrder = out of stock),
+      // and the property is recommended, not required. Owner rule 2026-12-14: omit, never force one.
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": ORG_ID },
       shippingDetails: shipping,
